@@ -1,0 +1,25 @@
+# secrets
+.env
+*.env
+.env.*
+*.p8
+*.p12
+*.jks
+*.key
+*.mobileprovision
+
+# dependencies and build output
+node_modules/
+app/.expo/
+app/dist/
+app/ios/
+app/android/
+
+# server cache, images, Apple/TestFlight case files (local only)
+server/data/
+
+# third-party app screenshots used for design research
+research/
+
+.DS_Store
+*.log

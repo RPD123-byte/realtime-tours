@@ -1,0 +1,11 @@
+{
+  "name": "realtime-tours-server",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "sim": "bun run src/sim.ts",
+    "tile": "bun run src/tile-cli.ts",
+    "prewarm": "bun run src/prewarm.ts"
+  },
+  "type": "module"
+}
