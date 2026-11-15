@@ -1,0 +1,52 @@
+diff --git a/lib/module/extensions/speech/tasks/kokoroTextToSpeech.js b/lib/module/extensions/speech/tasks/kokoroTextToSpeech.js
+index 917db3a6a612be688f060de699fd931610059bc3..1cb4a3990e4f43e82b6cb7f939aab30d27d81ea3 100644
+--- a/lib/module/extensions/speech/tasks/kokoroTextToSpeech.js
++++ b/lib/module/extensions/speech/tasks/kokoroTextToSpeech.js
+@@ -386,7 +386,7 @@ export async function createKokoroTextToSpeech(config, runtime) {
+           words
+         } = options.phonemize === false ? splitWords(text) : await phonemize(text);
+         const chunks = partition(phonemes, maxChunkLength, {
+-          prioritizeInitialTtfa: true
++          prioritizeInitialTtfa: false /* realtime-tours: never cut the first sentence short */
+         });
+ 
+         // Start and end time of each phoneme, by its UTF-16 offset in `phonemes`
+diff --git a/lib/module/extensions/speech/utils/textPartitioner.js b/lib/module/extensions/speech/utils/textPartitioner.js
+index 84bdff3808db901b021ca2f4fb5d0fbc0a73b7e0..55eb12e6ed62c76cdc548a6cc886697796527bfb 100644
+--- a/lib/module/extensions/speech/utils/textPartitioner.js
++++ b/lib/module/extensions/speech/utils/textPartitioner.js
+@@ -15,7 +15,7 @@ const WHITESPACE_PATTERN = /\s/;
+ const MAX_TARGET_PHRASE_LENGTH = 120;
+ const MIN_PARTITION_LIMIT = 10;
+ const DEVIATION_SCALING = 0.01;
+-const TARGET_LENGTH_RATIO = 0.5;
++const TARGET_LENGTH_RATIO = 0.75; // realtime-tours: whole sentences, still under the 7.4 s the model can say at once
+ 
+ // TTFA Optimization Constants
+ const INITIAL_TARGET_LENGTH_RATIO = 0.15;
+diff --git a/src/extensions/speech/tasks/kokoroTextToSpeech.ts b/src/extensions/speech/tasks/kokoroTextToSpeech.ts
+index 8e99526514e38f16ff9471516addc1920ade3e7c..e319c95266ec9f3c4fd211846d896b6f370c908f 100644
+--- a/src/extensions/speech/tasks/kokoroTextToSpeech.ts
++++ b/src/extensions/speech/tasks/kokoroTextToSpeech.ts
+@@ -539,7 +539,7 @@ export async function createKokoroTextToSpeech<K extends PropertyKey>(
+         // then guaranteed to fit the models' token limit.
+         const { phonemes, words } =
+           options.phonemize === false ? splitWords(text) : await phonemize(text);
+-        const chunks = partition(phonemes, maxChunkLength, { prioritizeInitialTtfa: true });
++        const chunks = partition(phonemes, maxChunkLength, { prioritizeInitialTtfa: false /* realtime-tours: never cut the first sentence short */ });
+ 
+         // Start and end time of each phoneme, by its UTF-16 offset in `phonemes`
+         const phonemeStarts = new Float64Array(phonemes.length).fill(NaN);
+diff --git a/src/extensions/speech/utils/textPartitioner.ts b/src/extensions/speech/utils/textPartitioner.ts
+index 6651beaa349a298a0648216bbef4e1866325d33d..9b7d044a5271cea92b094e8750243b2bc035a08b 100644
+--- a/src/extensions/speech/utils/textPartitioner.ts
++++ b/src/extensions/speech/utils/textPartitioner.ts
+@@ -15,7 +15,7 @@ const WHITESPACE_PATTERN = /\s/;
+ const MAX_TARGET_PHRASE_LENGTH = 120;
+ const MIN_PARTITION_LIMIT = 10;
+ const DEVIATION_SCALING = 0.01;
+-const TARGET_LENGTH_RATIO = 0.5;
++const TARGET_LENGTH_RATIO = 0.75; // realtime-tours: whole sentences, still under the 7.4 s the model can say at once
+ 
+ // TTFA Optimization Constants
+ const INITIAL_TARGET_LENGTH_RATIO = 0.15;

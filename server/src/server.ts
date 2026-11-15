@@ -2,10 +2,10 @@ import type { ClientMsg, ServerMsg } from "../../shared/types";
 import { tileIdAt } from "../../shared/geo";
 import { getTile, placesNear, recentTiles, stats } from "./db";
 import { lookAround } from "./lookaround";
-import { requestPlaces } from "./lazy";
 import { parseTileKey, providerFor, SERVER_DEFAULT, tileKey } from "./providers";
 import type { ProviderId } from "../../shared/providers";
 import { queueInfo, requestTile, unsubscribeAll, type Listener } from "./pipeline";
+import { walkingRoute } from "./directions";
 
 const PORT = Number(process.env.PORT || 8787);
 const TOKEN = process.env.TOURS_TOKEN;
@@ -64,7 +64,7 @@ const server = Bun.serve<Session, {}>({
           return ws.close(4001, "invalid device id");
         ws.data.authed = true;
         ws.data.deviceId = msg.device_id;
-        ws.data.provider = providerFor(msg.map_source); // older Android builds send "osm"; no field = server default (Apple Maps)
+        ws.data.provider = providerFor(msg.map_source); // no field = server default (Apple Maps)
         send(ws, { t: "welcome", device_id: msg.device_id, server_time: Date.now() });
         console.log(`device ${msg.device_id} connected (${sessions.size} open)`);
         if (typeof msg.tile_id === "string" && /^-?\d{1,8}:-?\d{1,8}$/.test(msg.tile_id)) requestTile(tileKey(ws.data.provider, msg.tile_id), "high", ws.data.listener);
@@ -75,9 +75,9 @@ const server = Bun.serve<Session, {}>({
         if (Number.isFinite(msg.lat) && Number.isFinite(msg.lng) && Math.abs(msg.lat) <= 90 && Math.abs(msg.lng) <= 180 && Number.isFinite(msg.ts)) ws.data.lastFix = msg;
         return;
       }
-      if (msg.t === "place_request" && typeof msg.tile_id === "string" && /^-?\d{1,8}:-?\d{1,8}$/.test(msg.tile_id)
-        && Array.isArray(msg.place_ids) && msg.place_ids.length <= 20 && msg.place_ids.every((id) => typeof id === "string" && id.length <= 200)) {
-        requestPlaces(tileKey(ws.data.provider, msg.tile_id), msg.place_ids, ws.data.listener);
+      if (msg.t === "route_request" && typeof msg.id === "string" && msg.id.length <= 64 && msg.from && msg.to) {
+        const id = msg.id;
+        walkingRoute(msg.from, msg.to).catch(() => null).then((steps) => send(ws, { t: "route", id, steps }));
         return;
       }
       if (msg.t === "tile_request" && typeof msg.tile_id === "string" && /^-?\d{1,8}:-?\d{1,8}$/.test(msg.tile_id)) {

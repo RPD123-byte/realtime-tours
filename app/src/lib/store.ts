@@ -1,8 +1,8 @@
 import { cacheGuide, cachedGuides, deviceId } from "./cache";
 import Constants from "expo-constants";
 import { useSyncExternalStore } from "react";
-import { distanceM, tileIdAt, tilesWanted, TRIGGER, type Fix } from "../../shared/geo";
-import type { ServerMsg, TileGuide, TileState } from "../../shared/types";
+import { tileIdAt, tilesWanted, TRIGGER, type Fix } from "../../shared/geo";
+import type { RouteStep, ServerMsg, TileGuide, TileState } from "../../shared/types";
 import { MAP_SOURCE } from "./mapSource";
 
 const extra = (Constants.expoConfig?.extra ?? {}) as { serverUrl?: string; token?: string };
@@ -111,10 +111,37 @@ export function connect() {
   sock.onerror = () => {};
 }
 
+// Walking routes come from Apple Maps on the server (the narrator asks for one when a narrative hands off to a nearby place).
+const routeWaiters = new Map<string, (steps: RouteStep[] | null) => void>();
+let routeSeq = 0;
+export function requestRoute(from: { lat: number; lng: number }, to: { lat: number; lng: number }): Promise<RouteStep[] | null> {
+  const id = `r${++routeSeq}`;
+  return new Promise((resolve) => {
+    if (!send({ t: "route_request", id, from: { lat: from.lat, lng: from.lng }, to: { lat: to.lat, lng: to.lng } })) return resolve(null);
+    const timer = setTimeout(() => { routeWaiters.delete(id); resolve(null); }, 10_000);
+    routeWaiters.set(id, (steps) => { clearTimeout(timer); routeWaiters.delete(id); resolve(steps); });
+  });
+}
+
 function onMessage(m: ServerMsg) {
+  if (m.t === "route") { routeWaiters.get(m.id)?.(m.steps); return; }
+  if (m.t === "story_part") {
+    // a part of the narrative, sent the moment it was written: add it so the narrator can start on it
+    const g = state.tiles[m.tile_id]?.guide;
+    if (!g) return;
+    const parts = [...(g.story ?? [])];
+    parts[m.index] = m.part;
+    patchTile(m.tile_id, { guide: { ...g, story: parts, streaming: true } });
+    if (m.index === 0) log(`story ${m.tile_id} first part`);
+    return;
+  }
   if (m.t === "tile_ready") {
     if ((m.guide.place_source ?? "osm") !== MAP_SOURCE) return;
     const prev = state.tiles[m.tile_id]?.guide;
+    // a guide update sent mid-stream (the quick guide re-sent) doesn't carry the parts streamed so far: keep them
+    if (prev?.streaming && !m.guide.story?.length && prev.story?.length) {
+      m = { ...m, guide: { ...m.guide, story: prev.story, streaming: true } };
+    }
     if (prev && (prev.place_source ?? "osm") === (m.guide.place_source ?? "osm") && (prev.content_version ?? 0) >= (m.guide.content_version ?? 0) && !prev.draft && m.guide.draft) return;
     try { cacheGuide(m.guide); } catch { /* online guide remains usable */ }
     const req = state.tiles[m.tile_id]?.requestedAt;
@@ -146,21 +173,6 @@ function requestFor(fix: Fix) {
   }
 }
 
-// On-demand research for a block's second tier (places 21–70): asked once per place, when tapped or walked up to.
-const LAZY_NEAR_M = 80;
-const askedPlaces = new Set<string>();
-export function researchPlaces(tileId: string, ids: string[]) {
-  const fresh = ids.filter((id) => !askedPlaces.has(id)).slice(0, 12);
-  if (!fresh.length) return;
-  if (send({ t: "place_request", tile_id: tileId, place_ids: fresh })) fresh.forEach((id) => askedPlaces.add(id));
-}
-export function researchIfLazy(place: { id: string; tier?: string; unresearched?: boolean }) {
-  const tileId = state.tileId;
-  const g = tileId ? state.tiles[tileId]?.guide : undefined;
-  if (!tileId || !g || g.draft || place.tier !== "lazy" || !place.unresearched) return;
-  if (g.places.some((p) => p.id === place.id)) researchPlaces(tileId, [place.id]);
-}
-
 let lastFixSent = 0;
 export function handleFix(fix: Fix): boolean {
   if (!Number.isFinite(fix.lat) || !Number.isFinite(fix.lng) || Math.abs(fix.lat) >= 90 || Math.abs(fix.lng) > 180 ||
@@ -179,11 +191,6 @@ export function handleFix(fix: Fix): boolean {
     }
   } else set({ fix });
   requestFor(fix);
-  const g = state.tiles[tileId]?.guide;
-  if (g && !g.draft && (fix.acc == null || fix.acc <= 30)) {
-    const near = g.places.filter((p) => p.tier === "lazy" && p.unresearched && distanceM(fix, p) <= LAZY_NEAR_M).map((p) => p.id);
-    if (near.length) researchPlaces(tileId, near);
-  }
   if (Date.now() - lastFixSent > 3000) {
     lastFixSent = Date.now();
     send({ t: "fix", lat: fix.lat, lng: fix.lng, acc: fix.acc, heading: fix.heading, speed: fix.speed, ts: fix.ts });

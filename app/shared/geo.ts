@@ -62,7 +62,8 @@ export function bearing(a: LatLng, b: LatLng): number {
 
 // ---------------------------------------------------------------- trigger logic
 
-export type Fix = LatLng & { acc?: number | null; heading?: number | null; speed?: number | null; ts: number };
+export type Fix = LatLng & { acc?: number | null; heading?: number | null; speed?: number | null; ts: number;
+  alt?: number | null; altAcc?: number | null }; // GPS altitude (m above sea level) and its accuracy
 
 export const TRIGGER = {
   edgeM: 40, // request the neighbour when this close to an edge (spec said 20 m; 40 m gives cold tiles more lead time)

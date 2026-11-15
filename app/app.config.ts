@@ -29,30 +29,21 @@ const config: ExpoConfig = {
       ITSAppUsesNonExemptEncryption: false,
     },
   },
-  android: {
-    package: "com.realtimetours.app",
-    adaptiveIcon: {
-      backgroundColor: "#FAF8F4",
-      foregroundImage: "./assets/android-icon-foreground.png",
-      backgroundImage: "./assets/android-icon-background.png",
-      monochromeImage: "./assets/android-icon-monochrome.png",
-    },
-    permissions: ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_LOCATION"],
-    // react-native-maps on Android needs a Google Maps SDK key (iOS uses Apple Maps, no key)
-    config: process.env.GOOGLE_MAPS_ANDROID_KEY ? { googleMaps: { apiKey: process.env.GOOGLE_MAPS_ANDROID_KEY } } : undefined,
-  },
   plugins: [
     "expo-image",
     "expo-sqlite",
     "expo-font",
     "expo-asset",
     "expo-audio",
+    // Kokoro voice: on-device model runtime, model downloads, and raw audio playback
+    "react-native-blob-util",
+    "@kesha-antonov/react-native-background-downloader",
+    "react-native-audio-api",
+    ["expo-build-properties", { ios: { deploymentTarget: "17.0" } }], // react-native-executorch needs iOS 17
     [
       "expo-location",
       {
         isIosBackgroundLocationEnabled: true,
-        isAndroidBackgroundLocationEnabled: true,
-        isAndroidForegroundServiceEnabled: true,
       },
     ],
   ],

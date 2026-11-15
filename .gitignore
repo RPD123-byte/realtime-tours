@@ -23,3 +23,5 @@ research/
 
 .DS_Store
 *.log
+expo-go-qr.svg
+__pycache__/

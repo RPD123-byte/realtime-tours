@@ -1,8 +1,6 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { WebView } from "react-native-webview";
-import { mapDocument } from "./mapDocument";
+import { useMemo, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, PROVIDER_DEFAULT } from "react-native-maps";
 import type { GuidePlace } from "../../shared/types";
 import { C, ICON, S } from "../theme";
@@ -22,8 +20,6 @@ export function MapBlock({ places, accent, you, onOpen, height = 320, inset = tr
       longitudeDelta: Math.max(0.0035, Math.max(...lngs) - Math.min(...lngs) + pad * 3),
     };
   }, [places, you]);
-
-  if (Platform.OS === "android") return <OsmMap places={places} accent={accent} you={you} onOpen={onOpen} height={height} inset={inset} />;
 
   return <AppleMap places={places} accent={accent} you={you} onOpen={onOpen} height={height} inset={inset} region={region} />;
 }
@@ -143,28 +139,3 @@ const st = StyleSheet.create({
   youHalo: { width: 26, height: 26, borderRadius: 13, backgroundColor: "rgba(10,132,255,0.2)", alignItems: "center", justifyContent: "center" },
   you: { width: 14, height: 14, borderRadius: 7, backgroundColor: "#0A84FF", borderWidth: 2.5, borderColor: "#fff" },
 });
-
-function OsmMap({ places, accent, you, onOpen, height, inset }: MapProps) {
-  const web = useRef<WebView<object>>(null);
-  const serializedPlaces = JSON.stringify(places.map(({ id, name, lat, lng }) => ({ id, name, lat, lng })));
-  const html = useMemo(() => mapDocument(JSON.parse(serializedPlaces), accent, null), [serializedPlaces, accent]);
-  const update = () => web.current?.injectJavaScript(`window.updateYou?.(${JSON.stringify(you)});true;`);
-  useEffect(() => { web.current?.injectJavaScript(`window.updateYou?.(${JSON.stringify(you)});true;`); }, [you]);
-  return <View style={[{ height, overflow: "hidden" }, inset && { marginHorizontal: S.gutter, borderRadius: S.radius }]}>
-    <WebView<object> ref={web} source={{ html, baseUrl: "https://www.openstreetmap.org" }}
-      style={StyleSheet.absoluteFill} originWhitelist={["*"]} scrollEnabled={false}
-      onLoadEnd={update} applicationNameForUserAgent="RealtimeTours/0.1"
-      onShouldStartLoadWithRequest={(request) => {
-        if (request.url === "about:blank" || request.url.replace(/\/$/, "") === "https://www.openstreetmap.org") return true;
-        if (request.navigationType === "click" && request.url.startsWith("https://www.openstreetmap.org/")) void Linking.openURL(request.url);
-        return false;
-      }}
-      onMessage={(event) => {
-        try {
-          const { id } = JSON.parse(event.nativeEvent.data);
-          const place = places.find((p) => p.id === id);
-          if (place) onOpen(place);
-        } catch { /* ignore messages without a known place */ }
-      }} />
-  </View>;
-}

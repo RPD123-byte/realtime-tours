@@ -4,8 +4,9 @@ import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { lookAroundUrl } from "../lib/store";
 import type { Block, GuidePlace, TileGuide } from "../../shared/types";
-import { C, ICON, S } from "../theme";
+import { C, F, ICON, S } from "../theme";
 import { MapBlock } from "./MapBlock";
+import { RichText, stripIcons } from "./RichText";
 
 type Props = { guide: TileGuide; onOpen: (p: GuidePlace) => void; you: { lat: number; lng: number } | null };
 
@@ -21,14 +22,12 @@ export function Blocks({ guide, onOpen, you }: Props) {
 }
 
 function BlockView({ b, guide, byId, onOpen, you }: { b: Block; byId: Map<string, GuidePlace> } & Props) {
-  if (b.type === "lede") return <Lede text={b.text} highlight={[...b.highlight, ...guide.places.filter((p) => p.importance >= 4).map((p) => p.name)]} color={guide.theme.highlight} />;
-  if (b.type === "take")
-    return (
-      <View style={st.section}>
-        <Text style={st.h2}>{b.title}</Text>
-        <Text style={st.take}>{b.text}</Text>
-      </View>
-    );
+  if (b.type === "lede") {
+    const highlight = [...b.highlight, ...guide.places.filter((p) => p.importance >= 4).map((p) => p.name)];
+    return <RichText text={b.text} style={st.lede} size={26} accent={guide.theme.accent} maxIcons={3} places={guide.places}
+      highlight={highlight} highlightStyle={{ backgroundColor: guide.theme.highlight }} />;
+  }
+  if (!("place_ids" in b)) return null; // older guides' "take" section is no longer shown
   const places = b.place_ids.map((id) => byId.get(id)).filter(Boolean) as GuidePlace[];
   if (b.type === "carousel") return <Carousel title={b.title} size={b.size} places={places} onOpen={onOpen} accent={guide.theme.accent} />;
   return (
@@ -36,30 +35,6 @@ function BlockView({ b, guide, byId, onOpen, you }: { b: Block; byId: Map<string
       <Text style={st.h2}>{b.title}</Text>
       <MapBlock places={places} accent={guide.theme.accent} you={you} onOpen={onOpen} />
     </View>
-  );
-}
-
-function Lede({ text, highlight, color }: { text: string; highlight: string[]; color: string }) {
-  // split text on highlighted names, longest first so "Rosenborg Castle" wins over "Rosenborg"
-  const names = [...highlight].filter(Boolean).sort((a, b) => b.length - a.length);
-  const parts: { t: string; hl: boolean }[] = [];
-  let rest = text;
-  while (rest.length) {
-    let hit: { i: number; n: string } | null = null;
-    const lower = rest.toLowerCase();
-    for (const n of names) {
-      const i = lower.indexOf(n.toLowerCase());
-      if (i >= 0 && (!hit || i < hit.i)) hit = { i, n };
-    }
-    if (!hit) { parts.push({ t: rest, hl: false }); break; }
-    if (hit.i) parts.push({ t: rest.slice(0, hit.i), hl: false });
-    parts.push({ t: rest.slice(hit.i, hit.i + hit.n.length), hl: true });
-    rest = rest.slice(hit.i + hit.n.length);
-  }
-  return (
-    <Text style={st.lede}>
-      {parts.map((p, i) => (p.hl ? <Text key={i} style={{ backgroundColor: color }}>{p.t}</Text> : p.t))}
-    </Text>
   );
 }
 
@@ -81,9 +56,8 @@ function Carousel({ title, size, places, onOpen, accent }: { title: string; size
         renderItem={({ item: p }) => (
           <Pressable onPress={() => onOpen(p)} style={({ pressed }) => [{ width: w, opacity: pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
             <Photo place={p} w={w} h={h} accent={accent} />
-            <Text style={[st.cardTitle, size === "small" && { fontSize: 17 }]} numberOfLines={1}>{p.name}</Text>
-            <Text style={st.cardDesc} numberOfLines={2}>{p.one_liner}</Text>
-            {size === "large" && p.tags.length > 0 && <Text style={st.cardTags} numberOfLines={1}>{p.tags.map(cap).join(" · ")}</Text>}
+            <Text style={[st.cardTitle, size === "small" && { fontSize: 18 }]} numberOfLines={1}>{p.name}</Text>
+            {describes(p) && <Text style={st.cardDesc} numberOfLines={2}>{stripIcons(p.one_liner)}</Text>}
           </Pressable>
         )}
       />
@@ -91,7 +65,11 @@ function Carousel({ title, size, places, onOpen, accent }: { title: string; size
   );
 }
 
-const cap = (s: string) => s.replace(/^\w/, (c) => c.toUpperCase());
+/** A one-liner worth showing: a real description ("square in Copenhagen"), not just the category ("Restaurant", "Place"). */
+const describes = (p: { one_liner: string; tags: string[] }) => {
+  const t = stripIcons(p.one_liner).trim().toLowerCase();
+  return t.split(/\s+/).length > 2 && !p.tags.some((g) => g.toLowerCase() === t);
+};
 
 export function Photo({ place, w, h, radius = S.radius, accent = C.accent }: { place: GuidePlace; w: number | "100%"; h: number; radius?: number; accent?: string }) {
   const [failed, setFailed] = useState<string | null>(null);
@@ -113,11 +91,9 @@ export function Photo({ place, w, h, radius = S.radius, accent = C.accent }: { p
 
 const st = StyleSheet.create({
   section: { marginTop: 34 },
-  h2: { fontSize: 25, fontWeight: "700", color: C.ink, letterSpacing: -0.4, marginBottom: 14, paddingHorizontal: S.gutter },
-  lede: { fontSize: 26, lineHeight: 34, color: C.ink, letterSpacing: -0.5, paddingHorizontal: S.gutter, fontWeight: "400" },
-  take: { fontSize: 18, lineHeight: 27, color: C.ink, paddingHorizontal: S.gutter },
-  cardTitle: { fontSize: 19, fontWeight: "600", color: C.ink, marginTop: 12 },
-  cardDesc: { fontSize: 16, lineHeight: 21, color: C.gray, marginTop: 4 },
-  cardTags: { fontSize: 16, color: C.gray, marginTop: 6 },
+  lede: { fontFamily: F.regular, fontSize: 27, lineHeight: 35, color: C.ink, letterSpacing: -0.3, paddingHorizontal: S.gutter },
+  h2: { fontFamily: F.semibold, fontSize: 26, color: C.ink, letterSpacing: -0.3, marginBottom: 14, paddingHorizontal: S.gutter },
+  cardTitle: { fontFamily: F.semibold, fontSize: 20, color: C.ink, marginTop: 12 },
+  cardDesc: { fontFamily: F.regular, fontSize: 17, lineHeight: 22, color: C.gray, marginTop: 4 },
   noPhoto: { flex: 1, alignItems: "center", justifyContent: "center" },
 });

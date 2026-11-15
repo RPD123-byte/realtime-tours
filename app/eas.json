@@ -7,7 +7,6 @@
     "preview": {
       "extends": "base",
       "distribution": "internal",
-      "android": { "buildType": "apk" },
       "environment": "preview"
     },
     "production": {

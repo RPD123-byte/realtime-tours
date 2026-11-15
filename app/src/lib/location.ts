@@ -38,6 +38,7 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(TASK, async ({ 
     emit({
       lat: l.coords.latitude, lng: l.coords.longitude, acc: l.coords.accuracy,
       heading: l.coords.heading, speed: l.coords.speed, ts: l.timestamp,
+        alt: l.coords.altitude, altAcc: l.coords.altitudeAccuracy,
     });
   }
 });
@@ -60,7 +61,8 @@ export function startGps(): Promise<string | null> {
     }, (l) => {
       if (generation !== gpsGeneration) return;
       emit({ lat: l.coords.latitude, lng: l.coords.longitude, acc: l.coords.accuracy,
-        heading: l.coords.heading, speed: l.coords.speed, ts: l.timestamp });
+        heading: l.coords.heading, speed: l.coords.speed, ts: l.timestamp,
+        alt: l.coords.altitude, altAcc: l.coords.altitudeAccuracy });
     });
     if (generation !== gpsGeneration) { sub.remove(); return null; }
     foregroundSub = sub;

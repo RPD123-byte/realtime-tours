@@ -1,19 +1,17 @@
 import { expect, test } from "bun:test";
 import { appleToPlace } from "../src/apple-places";
-import { buildDraft, buildPrompt, finalizeGuide } from "../src/guide";
+import { buildDraft } from "../src/guide";
+import { researchPrompt } from "../src/story";
 const apple = { id: "apple:test", name: "Local restaurant", lat: 55.682, lng: 12.574, category: "Restaurant", website: "https://example.com/menu", phone: "+45 12345678", address: "Example Street 1", mapURL: "https://maps.apple.com/?q=Local+restaurant" };
-test("Apple identity, coordinates and restaurant details survive guide creation", () => {
+test("Apple identity, coordinates and the place's website survive into the guide and the research call", () => {
   const p = appleToPlace(apple);
   expect(p.id).toBe(apple.id);
   expect(p.icon).toBe("food");
   expect(p.tags["addr:full"]).toBe(apple.address);
   const draft = buildDraft("3945:30992", [p], new Map());
   expect(draft.places[0].sources).toContain(apple.mapURL);
-  expect(buildPrompt("3945:30992", [p], new Map(), "Friday")).toContain(apple.website);
-  const raw = { ...draft, places: draft.places.map((p) => ({ ...p, lat: 0 })) };
-  const guide = finalizeGuide("3945:30992", raw, [p], new Map(), 1);
-  expect(guide.places[0].lat).toBe(apple.lat);
-  expect(guide.places[0].sources).toContain(apple.mapURL);
+  expect(draft.places[0].lat).toBe(apple.lat);
+  expect(researchPrompt("3945:30992", [p], new Map())).toContain(apple.website);
 });
 test("Apple categories preserve useful icons rather than treating every POI as a shop", () => {
   expect(appleToPlace({ ...apple, category: "Cafe" }).icon).toBe("coffee");

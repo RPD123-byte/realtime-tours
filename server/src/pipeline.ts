@@ -2,9 +2,10 @@ import type { ServerMsg, TileGuide } from "../../shared/types";
 import { getTile, markFailed, saveDraft, saveGuide, upsertPlaces } from "./db";
 import type { OsmPlace } from "./osm";
 import { enrich, type Enriched } from "./enrich";
-import { NOTABLE_N, rankByNotability } from "./notability";
+import { rankByNotability } from "./notability";
 import { buildDraft } from "./guide";
-import { generateGuide } from "./generate";
+import { NARRATIVE_MODEL, NARRATIVE_PLACES, writeNarrative } from "./story";
+import { nearbyPlaces } from "./nearby";
 import { parseTileKey, provider } from "./providers";
 
 const gridId = (key: string) => parseTileKey(key).gridId;
@@ -13,12 +14,11 @@ const providerOf = (key: string) => provider(parseTileKey(key).provider);
 export type Listener = (msg: ServerMsg) => void;
 
 const CONCURRENCY = Number(process.env.CLAUDE_CONCURRENCY || 2);
-const MODEL = process.env.CLAUDE_MODEL || "sonnet";
 
 const subscribers = new Map<string, Set<Listener>>(); // tile_id -> listeners waiting on it
 const inflight = new Set<string>();
 const wantHigh = new Set<string>(); // a phone is standing in this tile
-type Job = { tileId: string; priority: number; osm: OsmPlace[]; enr: Map<string, Enriched>; t0: number; tDraft: number; complete: boolean; prior: TileGuide | null };
+type Job = { tileId: string; priority: number; osm: OsmPlace[]; enr: Map<string, Enriched>; t0: number; tDraft: number; complete: boolean };
 const queue: Job[] = [];
 let running = 0;
 let avgClaudeMs = 60_000;
@@ -66,7 +66,6 @@ async function prepare(tileId: string, priority: number) {
     const source = providerOf(tileId);
     const { places: osm, areaCached, complete } = await source.discover(gridId(tileId), priority === 0 || wantHigh.has(tileId));
     source.supplement?.(gridId(tileId), osm);
-    const prior = getTile(tileId)?.draft ?? null; // partial research survives restarts
     const enr = await enrich(osm);
     rankByNotability(osm, enr); // sets each place's 0–100 notability score and sorts most notable first
     upsertPlaces(tileId, osm.map((p) => ({ ...p, enriched: enr.get(p.id) })));
@@ -85,7 +84,7 @@ async function prepare(tileId: string, priority: number) {
       emit(tileId, { t: "tile_ready", tile_id: tileId, guide: { ...draft, draft: !complete } });
       return done(tileId);
     }
-    queue.push({ tileId, priority: wantHigh.has(tileId) ? 0 : priority, osm, enr, t0, tDraft, complete, prior });
+    queue.push({ tileId, priority: wantHigh.has(tileId) ? 0 : priority, osm, enr, t0, tDraft, complete });
     queue.sort((a, b) => a.priority - b.priority || a.t0 - b.t0);
     emit(tileId, { t: "tile_status", tile_id: tileId, state: "queued", eta_s: Math.round(((queue.length / CONCURRENCY) + 1) * avgClaudeMs / 1000) });
     pump();
@@ -109,22 +108,21 @@ function pump() {
 async function runJob(job: Job) {
   const { tileId, osm, enr } = job;
   emit(tileId, { t: "tile_status", tile_id: tileId, state: "running", detail: "claude", eta_s: Math.round(avgClaudeMs / 1000) });
-  const localTime = new Date().toLocaleString("en-GB", { timeZone: "Europe/Copenhagen", weekday: "long", hour: "2-digit", minute: "2-digit" });
   try {
-    const res = await generateGuide(gridId(tileId), osm, enr, localTime, undefined, (partial, researched) => {
-      const guide = { ...partial, place_source: placeSource(tileId), discovery_complete: job.complete, generated_ms: Date.now() - job.t0 };
-      saveDraft(tileId, guide, osm.map((p) => p.id).sort().join(","));
-      emit(tileId, { t: "tile_ready", tile_id: tileId, guide });
-      emit(tileId, { t: "tile_status", tile_id: tileId, state: "running", detail: `${researched}/${Math.min(osm.length, NOTABLE_N)} places researched` });
-    }, job.prior);
+    // the block's narrative: researched, then written; each part goes to any phone already on the block as it's written
+    const nearby = await nearbyPlaces(tileId, gridId(tileId), osm.slice(0, NARRATIVE_PLACES).map((p) => p.name));
+    const res = await writeNarrative(gridId(tileId), osm, enr,
+      (part, index) => emit(tileId, { t: "story_part", tile_id: tileId, index, part }), { nearby });
+    if (!res.parts.length) throw new Error("empty narrative");
     avgClaudeMs = avgClaudeMs * 0.7 + res.ms * 0.3;
     const total = Date.now() - job.t0;
-    // Partial source coverage stays a quick guide, so a future exhaustive draft can replace it.
-    const guide = { ...res.guide, place_source: placeSource(tileId), draft: !job.complete, generated_ms: total, discovery_complete: job.complete };
-    if (!guide.places.length || !guide.blocks.length) throw new Error("claude guide was empty after validation");
-    saveGuide(tileId, guide, MODEL, { draft_ms: job.tDraft, claude_ms: res.ms, total_ms: total, cost_usd: res.costUsd, turns: res.turns, web_searches: res.webSearches });
+    // the cards keep what Apple Maps and Wikipedia gave; partial place coverage stays a quick guide so it can be redone
+    const latest = getTile(tileId)?.draft;
+    if (!latest) throw new Error("draft vanished");
+    const guide: TileGuide = { ...latest, story: res.parts, handoff: res.handoff, draft: !job.complete, generated_ms: total };
+    saveGuide(tileId, guide, NARRATIVE_MODEL, { draft_ms: job.tDraft, claude_ms: res.ms, total_ms: total, cost_usd: res.costUsd, web_searches: res.webSearches });
     emit(tileId, { t: "tile_ready", tile_id: tileId, guide });
-    log(`final  ${tileId} claude ${res.ms} ms, total ${total} ms, ${guide.places.length} places, ${res.webSearches} searches, $${res.costUsd?.toFixed(3)}`);
+    log(`final  ${tileId} narrative ${res.parts.length} parts${res.handoff ? `, hands off to ${res.handoff.name}` : ""} (${nearby.length} nearby), total ${total} ms, ${res.webSearches} searches, $${res.costUsd.toFixed(3)}`);
   } catch (err) {
     log(`FAILED ${tileId} (claude)`, String(err).slice(0, 300));
     markFailed(tileId, String(err));

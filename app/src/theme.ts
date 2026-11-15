@@ -1,4 +1,3 @@
-import { Platform } from "react-native";
 import type { Icon } from "../shared/types";
 
 export const C = {
@@ -14,7 +13,11 @@ export const C = {
   highlight: "#FCEFA1",
 };
 
-export const serif = Platform.select({ ios: "Georgia", default: "serif" });
+/** Newsreader, the guidebook face used for everything a walker reads (loaded in App.tsx). Small UI labels stay in the system sans. */
+export const F = {
+  regular: "Newsreader_400Regular",
+  semibold: "Newsreader_600SemiBold",
+};
 
 export const S = { gutter: 20, radius: 22 };
 

@@ -11,6 +11,8 @@ function database() {
     db.execSync(`PRAGMA journal_mode = WAL;
       CREATE TABLE IF NOT EXISTS guides (tile_id TEXT PRIMARY KEY, draft INTEGER NOT NULL, json TEXT NOT NULL, updated_at INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
+    // guides from an older version are never shown again, so they don't stay on the phone either
+    db.runSync("DELETE FROM guides WHERE COALESCE(json_extract(json, '$.content_version'), 0) != ?", GUIDE_VERSION);
   }
   return db;
 }

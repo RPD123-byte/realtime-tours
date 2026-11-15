@@ -4,7 +4,7 @@ Walk around; the phone shows and narrates a guide to the 200 m block you're in. 
 local Claude Code login and reaches phones through ngrok. Design: [SPEC.md](SPEC.md), references: [research/patterns.md](research/patterns.md).
 
 ```
-app/      Expo app (iOS + Android): GPS or simulated walk → WebSocket → blocks UI + spoken narration
+app/      Expo app (iOS): GPS or simulated walk → WebSocket → blocks UI + spoken narration
 server/   Bun server: tile grid, SQLite cache, OpenStreetMap + Wikipedia, `claude -p` (Sonnet) queue, WebSocket
 app/shared/ tile math, trigger logic, Copenhagen test route, wire types (used by both)
 shared/     symlink to app/shared for the server
@@ -44,15 +44,33 @@ button switches between the simulated route and real GPS; the speaker mutes narr
 ## How a block gets built
 
 1. Phone sends `tile_request` for the block it's in (high priority), blocks within 40 m of an edge, and 80/160 m ahead.
-2. iPhone requests **Apple Maps place discovery** through the Mac's native MapKit helper (`scripts/apple-places.swift`), including Apple IDs, coordinates, categories, websites, phone numbers and addresses where available. Searches cover smaller cells inside the tile and subdivide dense responses; results are deduplicated by Apple ID, with no application result cap. This needs macOS 26+ and Xcode tools on the Mac, with no additional Maps API key. Android uses the existing OpenStreetMap/Wikipedia discovery. The providers have separate server caches; iPhone drops old OSM phone caches.
+2. iPhone requests **Apple Maps place discovery** through the Mac's native MapKit helper (`scripts/apple-places.swift`), including Apple IDs, coordinates, categories, websites, phone numbers and addresses where available. Searches cover smaller cells inside the tile and subdivide dense responses; results are deduplicated by Apple ID, with no application result cap. This needs macOS 26+ and Xcode tools on the Mac, with no additional Maps API key. The providers have separate server caches; the phone drops guides from a different provider.
 3. **Quick guide** includes every discovered place, including ordinary businesses and chains. Its timing depends on source refresh and enrichment.
-4. **Full guide**: `claude -p --model sonnet` sessions research every discovered place in batches of 12, using an exact-count/allowed-ID JSON schema. Missing records get one repair attempt; incomplete output is never saved as a complete guide. Every place is reachable through a card and the map. Each completed batch streams into the exhaustive quick guide while research continues, retaining the unresearched places. A phone standing in a block gets a reserved Claude slot. A measured 126-place tile took ~2 s for its quick guide and 7 min 15 s for all research; cached guides arrive immediately.
+4. **The narrative** (15 Nov 2026): one spoken narrative per block, made for the blocks around you before you reach them, and stored with the guide. A block that already has one is never regenerated; the phone just plays it. See "Narration" below. The cards are no longer researched: they show what Apple Maps and Wikipedia give (name, photo, category, a short listing line or Wikipedia summary). A phone standing in a block gets a reserved Claude slot.
 
 Discovery includes all named OSM shops, amenities, offices, crafts, tourism, historic, leisure, building and man-made features, plus features with Wikidata. It has no result-count cap. This covers mapped features, not a guarantee of every real-world business. Old narrow discovery areas and capped guide caches are versioned out. If Overpass is unavailable, cached/Wikipedia coverage is marked partial and retried rather than treated as exhaustive.
 
 The iPhone map uses native Apple Maps and shows an **APPLE MAPS** source label. A place sheet refreshes when richer details arrive. Apple search results can contain multiple listings at one address and are still subject to Apple's search coverage; neither provider guarantees an exhaustive list of real-world businesses.
 
 **Photos, map and resilience (13 Nov 2026).** Apple places use their Wikimedia photo when a same-named OpenStreetMap feature within ~150 m links to Wikidata (landmarks). Otherwise they use an Apple **Look Around** street view framed on the place. The Mac renders these on first request at `/img/apple/<id>.jpg` (`scripts/apple-lookaround.swift`, cached in `server/data/img`), and places without coverage fall back to the icon tile. The place sheet's main text is exactly what is spoken, with the written facts under "Details". On iPhone, overlapping pins merge into count bubbles: a tap zooms in, or for small or same-address groups lists the places. Apple's own POIs are hidden. MapKit throttles searches per app (`MKError` 3), so the helper waits and retries, and the block a phone stands in jumps the search queue. Full-guide research resumes from the saved partial guide after a restart, so finished batches are not redone. Uncategorised Apple listings (offices, sole traders, housing associations) rank last and are not announced unless research rates them importance 2 or higher.
+
+### Reading icons and indoor detection (13 Nov 2026)
+
+**Reading icons.** Text shows small 3D icons in front of key words, e.g. "built as a ⛪ church". The icons are Microsoft Fluent Emoji 3D (MIT licence), 44 of them in `app/assets/icons`, defined in `shared/icons.ts`.
+- Claude wraps the words an icon belongs to, `[[coffee:coffee stop]]`, from that fixed list, so it works in any language without a translation API. (The older `[[id]] word` form put the icon on whatever word followed, which is how "stop" once got a coffee cup; it is still read for old guides.) Place names always get their place's icon.
+- Text with no markers (quick drafts, older guides) gets icons from each icon's English trigger words: at most one per sentence, each icon once.
+- Markers are stripped before speaking.
+
+**Up in a building.** The barometer (`expo-sensors`, with GPS altitude as a fallback) tracks your height relative to the street (`app/src/lib/level.ts`).
+- The baseline resets whenever you enter a new block, since you got there on foot.
+- Brisk walking with good GPS re-anchors the baseline, so sloped streets don't count.
+- "Up" needs at least 4 m of climb that is steeper than any street (stairs, lifts).
+- While up (or below street level), the narrator says nothing about being indoors. The simulator has no barometer: test indoors with the dev sheet's "Pretend upstairs" switch (development builds only). Stories just start without left/right or compass directions, and nothing snaps to nearby places. Back at street level, directions return.
+
+**Narration fixes.**
+- A story is cut only after you've walked away from it.
+- Places scoring under 15 (the shops that pad a block's top 20) are never narrated.
+- A café opens at most one story every 10 minutes.
 
 ### Place providers (13 Nov 2026)
 
@@ -67,7 +85,7 @@ Choosing a provider:
 - **App:** a build asks for one with `PLACE_PROVIDER=apple|osm` at build time (`app.config.ts`, defaults to `apple`).
 - **Adding one** (e.g. Google Places): write `server/src/providers/<name>.ts`, register it in `server/src/providers/index.ts`, and add it to `shared/providers.ts`.
 
-**Android builds are paused.** iOS (TestFlight) is the target for now. If Android resumes, it uses Apple Maps places on its Leaflet map.
+**iOS only.** The Android code was removed on 15 Nov 2026; iOS (TestFlight) is the target.
 
 MapKit has no API for Wikipedia text, photos or building heights. Apple draws 3D buildings on its own maps but doesn't expose their heights. So those facts come from the shared enrichment step (Wikidata, Wikipedia, and OSM tags matched by name and location), whatever the provider.
 
@@ -80,11 +98,10 @@ Every place in a block gets a notability score (0–100) on the server, in `serv
 - **Penalties:** chains, hotels and transit stops lose points.
 
 The tiers:
-- **Top 20 ("notable"):** Claude writes these in two batches of 10. A full guide for a 481-place block takes about 75 s.
-- **Next 50 ("lazy"):** written only when you tap one or walk within 80 m (`place_request` → `server/src/lazy.ts`), then merged into the saved guide.
+- **Top 20 ("notable")** and **next 50 ("lazy")**: these 70 go into the block's narrative, most notable first.
 - **The rest ("minor"):** keep their map facts and are never sent to Claude.
 
-The narrator only tells stories about notable places, plus lazy ones once written. Shops and cafés are never narrated alone and never interrupt a story. A story is cut only when a new notable place is within 40 m and the one playing is not. Stories open from a café you can see, for example: "To your right is Café Norden. Just around the corner, about 60 metres to your left, is the Round Tower."
+When a block has no narrative yet, the narrator falls back to notable places only. Shops and cafés are never narrated alone and never interrupt a story. A story is cut only when a new notable place is within 40 m and the one playing is not. Stories open from a café you can see, for example: "To your right is Café Norden. Just around the corner, about 60 metres to your left, is the Round Tower."
 
 **Which way you face.** Directions are relative to you and also give the compass point, for example "About 60 metres ahead to your right, to the northeast, is …". The app picks "facing" like this:
 - While the app is open on screen, it uses the way the phone points (the compass), ignoring readings from an uncalibrated compass.
@@ -95,7 +112,7 @@ The narrator only tells stories about notable places, plus lazy ones once writte
 - **Your location:** the phone does report altitude, but the app doesn't use it to place you.
 - **Apple Maps places:** they're flat points with no floor, so an office upstairs and the shop at street level share one point.
 - **Buildings:** they do have height. The app takes it from Wikidata (height, P2048), then OpenStreetMap `height`, then `building:levels` × 3 m.
-  - Tall places (15 m or more, within 150 m) open with "Look up: it rises about N metres."
+  - In the quick fallback, tall places (15 m or more, within 150 m) open with "Look up: it rises about N metres." The narrative doesn't add this.
   - Claude gets the height as a fact. To stop "You're right at …" firing when you're only near something, it now needs a fix accurate to 10 m. Fixes worse than 30 m (indoors, upstairs) never snap to anything nearby.
 
 ## Offline and GPS behavior
@@ -112,19 +129,29 @@ needs confirmation on a physical phone.
 
 ## Narration (on the phone)
 
-- Entering a block: a short intro (full guide only), then its 3 most important places (Claude's importance, else OSM/Wikipedia score).
-- Passing within 10 m of any place jumps the queue, including low-importance businesses and places already queued. This is a proximity trigger, not a limit on what appears in the guide. Ten metres is about 33 feet; the previous proposed 20 m would be about 66 feet. Coordinates can represent building centres and GPS has uncertainty, so every card and map pin remains available for manual selection.
-- Each place starts with a live direction from your course (or the compass when standing still): "To your left is …",
-  "Ahead to your right is …", "You're right at …".
+- **One narrative per block (15 Nov 2026)** (`TileGuide.story`, `server/src/story.ts`), as long as the block deserves: a plain block gets one or two short parts, a block with real stories four or five (each part two to four sentences, at most 80 words; a block takes about 2.5 minutes to walk, and 934 words took 5 min 45 s with the iOS voice). Told as a story. There are no separate stories for single places, no continuation and no "honest take". It takes two Claude calls (Sonnet 5.5, `NARRATIVE_MODEL`):
+  1. **Research**: the block's top 70 places (with their map facts, Wikipedia extracts and own websites) go to Claude with web search. It returns up to 12 findings as JSON. Nothing from this call is streamed.
+  2. **Writing**: Claude writes the narrative from those findings with no tools. A tool-free call is one message, so all it can produce is the narrative. It's read as `claude -p --output-format stream-json --include-partial-messages`, and each part goes to any phone already on the block (`story_part`) the moment its `@@ <place id>` header closes it. Sonnet sometimes "thinks" 10–15 s before writing, and neither `MAX_THINKING_TOKENS=0` nor `--effort` stops it reliably; a line in the prompt ("start writing at once…") does.
+  - If research fails, the narrative is still written from the facts on hand.
+  - **What it says** is specified once in `server/src/storyspec.ts`: a story with a shape, not a ranked list. A two-or-three-sentence hook, then a few threads (an era, an event and what it led to, a person, the street's trade, the food), each told in order, with the interesting material woven in where it belongs: the detail to look for when the story reaches that building, the place to eat when a thread brings you there, a warning where it matters. Threads are linked by something real (the same fire, family, street), and it ends on something to see or do now. No addresses, heights, opening hours or filler, and a list of AI writing tells to avoid (contrast frames, lists of three, moral endings, puffery words, em dashes…), drawn from Wikipedia's "Signs of AI writing".
+  - Parts play in the order they were written: walking near a place doesn't reorder or cut the narrative. (Snapping to a nearby place only applies to the quick fallback.)
+  - No narrative 25 s after entering a block (it isn't written yet, or failed): a short intro and the 3 most notable places with a Wikipedia-length summary, until it arrives.
+  - **Models.** Haiku 5.5 was compared on an earlier version (`bun src/compare-models.ts <tile> haiku sonnet` now compares the narrative): it tagged no parts with places (so no directions) and put URLs and talk about its research into the spoken text.
+- **Where things are, inside the story** (`app/src/lib/inline.ts`). The narrative names places exactly as the guide does. Before a part is spoken, the phone finds the first mention of each place on the block (longest names first, whole words, not possessives, at most 3 per part) and splits the part right after each name. About 10 words before a name is reached, it reads your position and heading and adds where that place is: "…by morning Copenhagen Court House, ahead of you, stood…". The phrases are "right here", "ahead of you", "ahead to your right/left", "to your right/left", "behind you" and "around the block" (over 80 m, or behind you and over 40 m). The voice reports each word as it's spoken, and the next piece is queued straight behind the current one, so there's no gap. Up in a building, nothing is added.
+- **Handing off to a nearby block** (`server/src/nearby.ts`). The writer also gets the 3 most notable places in each block up to 3 blocks away (48 blocks): from places already stored for that block, else from one Wikipedia geosearch for the whole area, leaving out cities, events and organisations. It gets names and what they are, never where they are. A plain block may end with exactly "There will be more action at <name>." The server keeps it only if the name is on that list (it stores the place as `TileGuide.handoff`) and drops the sentence otherwise. When that part starts, the phone asks the server for Apple Maps walking directions (`route_request`, `scripts/apple-directions.swift`, about 1 s), and adds "To get to <name>, turn to your right and walk about 2 blocks, then turn left…" from your heading at that moment.
+- The quick fallback (before a block has a narrative) still opens each place with a live direction: "To your left is …", "You're right at …".
 - Dropped: anything you've walked 30 m farther from since it was queued, anything >120 m away, anything behind you
   and >60 m away, and the previous block's queue when you enter a new one. Same-named places aren't repeated within 10 min.
-- Android pause stops the current utterance; resume restarts that story because its native speech engine has no pause API.
-- Voice: best installed on-device voice (Premium > Enhanced). Download a Premium voice in iOS Settings › Accessibility ›
-  Spoken Content › Voices for a much more natural sound; the debug sheet shows which voice is in use.
+- **Voice: Kokoro on the phone** (`app/src/lib/voice.ts`, react-native-executorch), American English, voice `af_heart`.
+  The model downloads once on first launch and is cached; until then, in Expo Go, or if it fails to load, the best
+  installed system voice (Premium > Enhanced) narrates instead. It runs the CPU (XNNPACK) build so it keeps working with
+  the phone locked: iOS doesn't let a backgrounded app use the GPU. Audio plays through react-native-audio-api, each
+  chunk scheduled straight after the last; the word timings drive the transcript and the next piece's directions.
+  Kokoro needs a development or TestFlight build (`bunx expo run:ios`), not Expo Go. The debug sheet shows the voice.
 
 ## Install on phones
 
-Verified 13 November 2026: **iPhone 0.1.0 (12)** is VALID, IN_BETA_TESTING and in the Personal testing TestFlight group. [Build 12](https://expo.dev/accounts/rpd123byte/projects/realtime-tours/builds/41b93139-5f92-4e21-b193-1fa0a405847b) includes Apple Maps place discovery, exhaustive results and the 10 m trigger. Builds 10 and 11 have also completed processing. The matching [Android build](https://expo.dev/accounts/rpd123byte/projects/realtime-tours/builds/b4d65962-d28d-4ac7-8bfa-7197c22e7681) is complete and uses OSM discovery.
+Verified 13 November 2026: **iPhone 0.1.0 (12)** is VALID, IN_BETA_TESTING and in the Personal testing TestFlight group. [Build 12](https://expo.dev/accounts/rpd123byte/projects/realtime-tours/builds/41b93139-5f92-4e21-b193-1fa0a405847b) includes Apple Maps place discovery, exhaustive results and the 10 m trigger. Builds 10 and 11 have also completed processing.
 
 The upload audit found a false-success bug: a failed upload plus a Processing API record was previously treated as success. The uploader now requires actual TestFlight readiness. Original IPAs pass strict signature, profile, certificate and identity checks; a deliberately altered signed resource is rejected. Earlier IPA repacking omitted Symbols and added Mac metadata, so uploads now preserve Expo's original IPA, although earlier successful builds used the repacking too and it is not a proven cause of the stall.
 
@@ -141,12 +168,9 @@ The submission profile references that local path; another build machine needs i
 ```bash
 cd app
 bunx eas-cli build -p ios --profile production --auto-submit
-bunx eas-cli build -p android --profile preview
 ```
 
-On iPhone, install through the TestFlight invitation for your Apple account. On Android, open the APK build link
-and allow installation from your browser. **No Google Maps key is needed:** iPhone uses Apple Maps, and Android
-uses OpenStreetMap with a bundled Leaflet renderer and tappable place pins.
+Install through the TestFlight invitation for your Apple account. The app uses Apple Maps, so no Google Maps key is needed.
 
 The direct uploader uses Apple's installed altool with the existing API key and Expo's unmodified IPA. An optional `--uploader=transporter` uses the privately installed standalone Transporter for diagnostics. Before upload, it checks ZIP integrity, bundle/build identity, strict code signatures, profile expiration, App Store entitlements and signing-certificate membership. It skips duplicate uploads already accepted by Apple and only reports success after the build is VALID, IN_BETA_TESTING and in Personal testing. Processing timeouts and validation failures exit nonzero. Reaching Processing alone is never success. The Transporter installer verifies Apple's installer signature and installs privately without root access.
 
@@ -182,9 +206,9 @@ both locally and through ngrok. `verify-live.ts` chooses one uncached Copenhagen
 and full guide for two phones; it makes one real Claude generation and uses subscription capacity.
 `verify-exhaustive.ts` checks both phones receive exactly every currently discovered ID in the quick guide, final guide, cards and map. It researches every batch for the tile and uses more subscription capacity than the old curated guide.
 
-Automated checks cover foreground permission fallback, queue promotion and pruning, Android pause, stale speech
-callbacks, SQLite guide persistence, stable device identity, and connection recovery. Both production JavaScript
-bundles are checked with `bunx expo export --platform ios|android`.
+Automated checks cover foreground permission fallback, queue promotion and pruning, pause, stale speech
+callbacks, SQLite guide persistence, stable device identity, and connection recovery. The production JavaScript
+bundle is checked with `bunx expo export --platform ios`.
 
 Before relying on it during a walk, check GPS and relative directions on the phone, lock the screen during narration,
 walk away from a queued place, and briefly disable data to confirm a saved guide remains available. Those physical

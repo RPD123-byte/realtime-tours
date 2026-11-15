@@ -119,6 +119,14 @@ export function placesNear(lat: number, lng: number, radiusM: number) {
     .all(lat - dLat, lat + dLat, lng - dLng, lng + dLng);
 }
 
+/** Every stored place in a lat/lng box, with its map tags and enrichment, whatever guide version its block has. */
+export function placesInBox(south: number, west: number, north: number, east: number) {
+  return (db.query(`SELECT p.id, p.name, p.lat, p.lng, p.osm_json, p.enriched_json FROM places_rtree r JOIN places p ON p.rowid = r.rid
+                    WHERE r.min_lat >= ? AND r.max_lat <= ? AND r.min_lng >= ? AND r.max_lng <= ?`).all(south, north, west, east) as any[])
+    .map((r) => ({ id: r.id as string, name: r.name as string, lat: r.lat as number, lng: r.lng as number,
+      tags: (r.osm_json ? JSON.parse(r.osm_json) : {}) as Record<string, string>, enriched: r.enriched_json ? JSON.parse(r.enriched_json) : undefined }));
+}
+
 export function stats() {
   return db.query(`SELECT status, COUNT(*) AS n FROM tiles GROUP BY status`).all();
 }
@@ -127,14 +135,9 @@ export function recentTiles(limit = 20) {
   return db.query(`SELECT tile_id, status, model, timings_json, error, updated_at FROM tiles ORDER BY updated_at DESC LIMIT ?`).all(limit);
 }
 
-/** Stored map tags and enrichment for places (used to research a "lazy" place on demand). */
+/** Stored map tags and enrichment for places. */
 export function placeSources(ids: string[]): { id: string; tags: Record<string, string>; enriched: any }[] {
   if (!ids.length) return [];
   return (db.query(`SELECT id, osm_json, enriched_json FROM places WHERE id IN (${ids.map(() => "?").join(",")})`).all(...ids) as any[])
     .map((r) => ({ id: r.id, tags: r.osm_json ? JSON.parse(r.osm_json) : {}, enriched: r.enriched_json ? JSON.parse(r.enriched_json) : undefined }));
-}
-
-/** Replace the saved full guide in place (on-demand research adds places to it). */
-export function updateGuide(tileId: string, guide: TileGuide) {
-  db.query(`UPDATE tiles SET guide_json = ?, updated_at = ? WHERE tile_id = ? AND status = 'ready'`).run(JSON.stringify(guide), Date.now(), tileId);
 }
