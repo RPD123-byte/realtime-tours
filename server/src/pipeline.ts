@@ -1,4 +1,7 @@
-import type { ServerMsg, TileGuide } from "../../shared/types";
+import { ResearchQueue } from "./research-queue";
+import { getArea, distanceToArea } from "../../shared/areas";
+import { audit } from "./audit";
+import type { ServerMsg, StoryPart, TileGuide } from "../../shared/types";
 import { getTile, markFailed, saveDraft, saveGuide, upsertPlaces } from "./db";
 import type { OsmPlace } from "./osm";
 import { enrich, type Enriched } from "./enrich";
@@ -16,14 +19,21 @@ export type Listener = (msg: ServerMsg) => void;
 const CONCURRENCY = Number(process.env.CLAUDE_CONCURRENCY || 2);
 
 const subscribers = new Map<string, Set<Listener>>(); // tile_id -> listeners waiting on it
-const inflight = new Set<string>();
-const wantHigh = new Set<string>(); // a phone is standing in this tile
-type Job = { tileId: string; priority: number; osm: OsmPlace[]; enr: Map<string, Enriched>; t0: number; tDraft: number; complete: boolean };
-const queue: Job[] = [];
-let running = 0;
+const streamed = new Map<string, StoryPart[]>();
+const queue = new ResearchQueue<Listener>(prepare, tileId => {
+  streamed.delete(tileId);
+  subscribers.delete(tileId);
+  audit("generation.cancelled", { tileId, reason: "no current client plan needs this queued block" });
+}, CONCURRENCY);
 let avgClaudeMs = 60_000;
 
 function emit(tileId: string, msg: ServerMsg) {
+  audit("generation.progress", { tileId, message: msg });
+  if (msg.t === "story_part") {
+    const parts = streamed.get(tileId) ?? [];
+    parts[msg.index] = msg.part;
+    streamed.set(tileId, parts);
+  }
   for (const l of subscribers.get(tileId) ?? []) {
     try { l(msg); } catch { /* socket gone */ }
   }
@@ -31,45 +41,65 @@ function emit(tileId: string, msg: ServerMsg) {
 
 export function unsubscribeAll(l: Listener) {
   for (const set of subscribers.values()) set.delete(l);
+  queue.remove(l);
 }
 
 function log(...a: unknown[]) {
   console.log(new Date().toISOString().slice(11, 23), ...a);
 }
 
-export function requestTile(tileId: string, priority: "high" | "normal", l: Listener) {
+/** Would asking for this tile start new work (it isn't written yet and nobody is writing it)? */
+export function needsWork(tileId: string): boolean {
+  const row = getTile(tileId);
+  return !(row?.status === "ready" && row.guide) && !queue.has(tileId);
+}
+
+function subscribe(tileId: string, l: Listener): boolean {
   const row = getTile(tileId);
   if (row?.status === "ready" && row.guide) {
     l({ t: "tile_status", tile_id: tileId, state: "cached" });
     l({ t: "tile_ready", tile_id: tileId, guide: row.guide });
-    return;
+    return false;
   }
   if (!subscribers.has(tileId)) subscribers.set(tileId, new Set());
   subscribers.get(tileId)!.add(l);
   if (row?.draft) l({ t: "tile_ready", tile_id: tileId, guide: row.draft });
+  for (const [index, part] of (streamed.get(tileId) ?? []).entries()) l({ t: "story_part", tile_id: tileId, index, part });
+  return true;
+}
 
-  if (inflight.has(tileId)) {
-    // bump priority if a phone is now standing in it
-    const j = queue.find((q) => q.tileId === tileId);
-    if (priority === "high") { wantHigh.add(tileId); providerOf(tileId).promote?.(gridId(tileId)); if (j) { j.priority = 0; queue.sort((a, b) => a.priority - b.priority || a.t0 - b.t0); pump(); } }
-    l({ t: "tile_status", tile_id: tileId, state: j ? "queued" : "running", eta_s: Math.round(avgClaudeMs / 1000) });
-    return;
-  }
-  inflight.add(tileId);
-  void prepare(tileId, priority === "high" ? 0 : 1);
+/** Legacy clients can still ask for individual blocks. Updated clients replace their complete plan below. */
+export function requestTile(tileId: string, priority: "high" | "normal", l: Listener) {
+  if (!subscribe(tileId, l)) return;
+  if (priority === "high") providerOf(tileId).promote?.(gridId(tileId));
+  queue.append(l, { id: tileId, priority: priority === "high" ? 0 : 1 });
+}
+
+export function replaceTilePlan(tileIds: string[], l: Listener, current = tileIds[0]) {
+  const wanted = new Set(tileIds);
+  for (const [id, set] of subscribers) if (!wanted.has(id)) set.delete(l);
+  const requests = tileIds.flatMap((id, index) => subscribe(id, l) ? [{ id, priority: id === current ? 0 : Math.max(1, index) }] : []);
+  if (current) providerOf(current).promote?.(gridId(current));
+  queue.replace(l, requests);
+  const queued = new Set(queue.info().queued);
+  for (const { id } of requests) if (queued.has(id)) l({ t: "tile_status", tile_id: id, state: "queued" });
 }
 
 async function prepare(tileId: string, priority: number) {
   const t0 = Date.now();
+  audit("generation.start", { tileId, priority });
   emit(tileId, { t: "tile_status", tile_id: tileId, state: "running", detail: "places" });
   try {
     const source = providerOf(tileId);
-    const { places: osm, areaCached, complete } = await source.discover(gridId(tileId), priority === 0 || wantHigh.has(tileId));
+    const { places: discovered, areaCached, complete } = await source.discover(gridId(tileId), priority === 0);
+    const area = getArea(gridId(tileId));
+    const osm = area ? discovered.filter(p => distanceToArea(area, p) <= 10) : discovered;
     source.supplement?.(gridId(tileId), osm);
     const enr = await enrich(osm);
     rankByNotability(osm, enr); // sets each place's 0–100 notability score and sorts most notable first
     upsertPlaces(tileId, osm.map((p) => ({ ...p, enriched: enr.get(p.id) })));
     const draft = buildDraft(gridId(tileId), osm, enr);
+    draft.area = area;
     draft.place_source = source.id;
     draft.discovery_complete = complete;
     draft.generated_ms = Date.now() - t0;
@@ -82,28 +112,17 @@ async function prepare(tileId: string, priority: number) {
       // nothing to write about: the draft is the final answer
       saveGuide(tileId, { ...draft, draft: !complete }, "none", { draft_ms: tDraft });
       emit(tileId, { t: "tile_ready", tile_id: tileId, guide: { ...draft, draft: !complete } });
-      return done(tileId);
+      return;
     }
-    queue.push({ tileId, priority: wantHigh.has(tileId) ? 0 : priority, osm, enr, t0, tDraft, complete });
-    queue.sort((a, b) => a.priority - b.priority || a.t0 - b.t0);
-    emit(tileId, { t: "tile_status", tile_id: tileId, state: "queued", eta_s: Math.round(((queue.length / CONCURRENCY) + 1) * avgClaudeMs / 1000) });
-    pump();
+    await runJob({ tileId, osm, enr, t0, tDraft, complete });
   } catch (err) {
     log(`FAILED ${tileId} (places)`, String(err));
     markFailed(tileId, String(err));
     emit(tileId, { t: "tile_status", tile_id: tileId, state: "failed", detail: String(err).slice(0, 200) });
-    done(tileId);
-  }
+  } finally { done(tileId); }
 }
 
-function pump() {
-  // one extra slot is reserved for the block a phone is standing in (priority 0), so prefetches never block it
-  while (queue.length && (running < CONCURRENCY || (queue[0].priority === 0 && running < CONCURRENCY + 1))) {
-    const job = queue.shift()!;
-    running++;
-    void runJob(job).finally(() => { running--; pump(); });
-  }
-}
+type Job = { tileId: string; osm: OsmPlace[]; enr: Map<string, Enriched>; t0: number; tDraft: number; complete: boolean };
 
 async function runJob(job: Job) {
   const { tileId, osm, enr } = job;
@@ -133,11 +152,10 @@ async function runJob(job: Job) {
 }
 
 function done(tileId: string) {
-  inflight.delete(tileId);
-  wantHigh.delete(tileId);
+  streamed.delete(tileId);
   subscribers.delete(tileId);
 }
 
 export function queueInfo() {
-  return { running, queued: queue.map((q) => q.tileId), inflight: [...inflight], avgClaudeMs: Math.round(avgClaudeMs) };
+  return { ...queue.info(), avgClaudeMs: Math.round(avgClaudeMs) };
 }

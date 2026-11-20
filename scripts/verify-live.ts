@@ -1,8 +1,6 @@
 import { Database } from "bun:sqlite";
 import { tileIdAt } from "../app/shared/geo";
 import { strict as assert } from "node:assert";
-const token = process.env.TOURS_TOKEN;
-if (!token) throw new Error("Run with --env-file=server/.env");
 const db = new Database(new URL("../server/data/tours.sqlite", import.meta.url).pathname, { readonly: true });
 const positions = db.query("SELECT lat, lng FROM osm_raw WHERE lat BETWEEN 55.675 AND 55.69 AND lng BETWEEN 12.57 AND 12.59 LIMIT 3000").all() as {lat:number;lng:number}[];
 const ids = [...new Set(positions.map(p => tileIdAt(p.lat,p.lng)))];
@@ -14,7 +12,7 @@ function phone(device: string) {
     const ws = new WebSocket("ws://127.0.0.1:8787/ws");
     let quick = 0;
     const timeout = setTimeout(() => { ws.close(); reject(new Error('Full guide timed out')); }, 300_000);
-    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',device_id:device,token,tile_id:id}));
+    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',device_id:device,tile_id:id}));
     ws.onmessage=event=>{
       const m=JSON.parse(String(event.data));
       if(m.t==='tile_ready') {

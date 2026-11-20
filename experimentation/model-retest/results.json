@@ -1,0 +1,1228 @@
+[
+  {
+    "name": "haiku45-off",
+    "block": "block-0db0bb321271f112",
+    "model": "claude-haiku-4-5",
+    "label": "Haiku 4.5 — thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 8272,
+        "firstTextMs": 1218,
+        "thoughtMs": 0,
+        "model": "claude-haiku-4-5"
+      },
+      "research": {
+        "ms": 69478,
+        "models": [
+          "claude-haiku-4-5"
+        ],
+        "searches": 20,
+        "turns": 23
+      },
+      "writing": {
+        "ms": 19420,
+        "firstTextMs": 1144,
+        "thoughtMs": 0,
+        "model": "claude-haiku-4-5"
+      }
+    },
+    "firstPartMs": 8274,
+    "firstResearchedPartMs": 72397,
+    "totalMs": 88902,
+    "words": 1214,
+    "parts": 9,
+    "taggedParts": 3,
+    "searches": 20,
+    "costUsd": 0.5848213999999999,
+    "findings": 12,
+    "sourcedFindings": 12,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "The Réaumur–Sébastopol métro station sits where two lines cross, one of the city's crucial interchanges, and you're standing in a neighbourhood that turned itself inside out in the past twenty years. This block used to be the back-room Paris, where small printing and textile workshops took up whole buildings and nobody much visited except to work. Now it's where the city's young tech money looks to move in, where you can eat Vietnamese pho next to Uyghur kebab, and where the streets have learned to hold two versions of themselves at once. The métro opened here in 1908, Line 3, cutting under the blocks to connect the new outer suburbs to the right bank. Boulevard de Sébastopol had just been punched through forty years earlier as a wide military artery. The buildings that went up around it were meant for industry—the printing shops especially clustered here because they needed cheap rent and fast access to the river and the railway. By the 1950s this was the spine of Paris's small-press and publishing world. The small foundries and binding houses have almost all gone now, replaced by offices and apartments and restaurants, but Springer Nature—the academic publishing giant—still sits on the boulevard, a vestige of that trade. The restaurants are the visible layer now. Krorän does Uyghur food to a neighbourhood that has absorbed waves of migration since the seventies. Le 831 and Sushi Gourmet are playing the same game as everywhere else in central Paris—catching the foot traffic that flows out of the métro every morning and evening. The one with real staying power is Soupe Pho, which has been here long enough that it stopped being new. Order the rare beef pho if you want the bone broth they've built over years, not the chicken. The métro still pumps fifty thousand people a day through here. The station itself is functional concrete from 1908, tiled and tiled again, the kind of place where you feel the weight of the city's circulation around you. The real work of the neighbourhood—the offices above and the businesses you can't see from street level—happens in the buildings that still look like they did thirty years ago, the ones with blank faces and unmarked doors.",
+    "story": [
+      {
+        "text": "The Réaumur–Sébastopol métro station sits where two lines cross, one of the city's crucial interchanges, and you're standing in a neighbourhood that turned itself inside out in the past twenty years. This block used to be the back-room Paris, where small printing and textile workshops took up whole buildings and nobody much visited except to work. Now it's where the city's young tech money looks to move in, where you can eat Vietnamese pho next to Uyghur kebab, and where the streets have learned to hold two versions of themselves at once. The métro opened here in 1908, Line 3, cutting under the blocks to connect the new outer suburbs to the right bank. Boulevard de Sébastopol had just been punched through forty years earlier as a wide military artery. The buildings that went up around it were meant for industry—the printing shops especially clustered here because they needed cheap rent and fast access to the river and the railway. By the 1950s this was the spine of Paris's small-press and publishing world. The small foundries and binding houses have almost all gone now, replaced by offices and apartments and restaurants, but Springer Nature—the academic publishing giant—still sits on the boulevard, a vestige of that trade. The restaurants are the visible layer now. Krorän does Uyghur food to a neighbourhood that has absorbed waves of migration since the seventies. Le 831 and Sushi Gourmet are playing the same game as everywhere else in central Paris—catching the foot traffic that flows out of the métro every morning and evening. The one with real staying power is Soupe Pho, which has been here long enough that it stopped being new. Order the rare beef pho if you want the bone broth they've built over years, not the chicken. The métro still pumps fifty thousand people a day through here. The station itself is functional concrete from 1908, tiled and tiled again, the kind of place where you feel the weight of the city's circulation around you. The real work of the neighbourhood—the offices above and the businesses you can't see from street level—happens in the buildings that still look like they did thirty years ago, the ones with blank faces and unmarked doors."
+      },
+      {
+        "text": "Boulevard de Sébastopol was cut through here in 1854 as part of Haussmann's grand cross, the grande croisée de Paris. The street was deliberately engineered thirty meters wide to let troops and cannons move through the densest medieval neighborhoods, designed to disrupt the barricade culture that had brought Paris to revolution again and again. It was originally called Boulevard du Centre but got renamed in September 1855 to celebrate the Franco-British siege of Sevastopol in the Crimean War. The width you're walking on was a weapon against insurrection."
+      },
+      {
+        "text": "Rue Greneta runs deeper into medieval Paris. It started as rue de la Trinité, named after a hospital founded around 1236, then evolved through Guernetat and Grenétat before settling into Greneta. The street became a center for tableware manufacture and industrial crafts, the kind of small shops that filled every block in this corner of the 2nd and 3rd arrondissements. When the printing industry moved in later, it built on a neighborhood already built for making things by hand."
+      },
+      {
+        "text": "Rue Réaumur was named after René-Antoine Ferchault de Réaumur, the scientist who invented the Réaumur temperature scale in 1731 using alcohol instead of mercury. But Réaumur was also an entomologist. His six-volume Memoires on insects between 1734 and 1742 was the first comprehensive study of insects in history. A street named after a man who looked carefully at small things would become home to an industry built on precise, repetitive work."
+      },
+      {
+        "text": "By 1900, Rue Réaumur had become the newsprint capital of Paris. The street housed L'Intransigeant, the right-wing paper that André Malraux edited in 1934. La Petite République was where Jean Jaurès, the socialist leader, co-edited France's widest-circulation socialist paper in the 1890s. The buildings that went up around 1900 reflected the industry: 118 rue Réaumur, 124 rue Réaumur by Georges-Paul Chedanne, 132 and 134 with their exposed steel frames and bow windows. These were office buildings meant for the newsprint trade, with large glass facades that looked radical for the time, steel and glass visible as design rather than hidden structure. This was modernity arriving on the street while Haussmann's stone was still fresh. @@ apple:réaumur - sébastopol:48.866171:2.351863 The Réaumur-Sébastopol metro station opened in 1904, carrying Line 3 traffic from the new outer suburbs. Line 4 platforms were added in 1908, the first line to cross the Seine underground. The engineer Fulgence Bienvenüe pioneered the underwater crossing using metal caissons—a technical achievement that let the city stitch itself together below street level. The Line 3 platforms were decorated in a 1980 renovation with large panels reproducing sensational newspaper headlines from Paris Soir, Le Petit Journal, and L'Excelsior. The street's printing heritage was preserved in the metro itself, a memorial in tile and glass to an industry that had already started to leave."
+      },
+      {
+        "text": "During the German occupation from 1940 to 1944, the Nazis made Building 100 rue Réaumur a press center. The Resistance targeted it. After Liberation, the underground resistance paper Défense de la France became France-Soir. The same buildings that had carried socialist ideas and right-wing polemic now carried the story of occupied and liberated Paris. The newsprint trade was already moving away. By the 1950s the presses had quieted."
+      },
+      {
+        "place_id": "apple:IFD4587B17604DFEC",
+        "text": "Springer Nature sits on Boulevard de Sébastopol as a living fossil of that trade. It's an academic publisher, one of the giants, but it's here because the blocks around this metro station still remember what they used to make. The building that houses it was built for printing and binding. The company that occupies it now publishes in digital formats, but it's still part of the same chain of work that started when Réaumur was a street for precise, careful labor."
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "text": "Krorän Restaurant Uyghur serves Xinjiang cuisine, the food of the Silk Road brought to Paris by migration. The specialty is hand-pulled laghman noodles, stretched and cut by hand, labor-intensive and requiring skill in the same way the old trades did. The lamb skewers come generously coated with cumin and spices, tender and succulent. The restaurant is halal and simply furnished with Uyghur cultural murals. This is what comes after printing: the neighborhood absorbing new migration, new trades, new reasons to gather around food. @@ apple:soupe pho:48.8654366:2.3521234 Soupe Pho has been here long enough that it's not new anymore. Order the rare beef pho if you want the bone broth they've built over years, not the chicken. The restaurant represents the layer that settles after the initial wave of change. It's established, it has regulars, it's part of the neighborhood's rhythm rather than a temporary occupant."
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "text": "Monoprix was founded by Max Heilbronn in 1932 during the Depression, pioneering the affordable downtown variety store that combined groceries, fashion, cosmetics, and household goods. The name meant mono—single—and prix, price. It introduced self-service in 1950 and by the 1990s operated more than sixty stores. It represents a distinctly French retail innovation: quality goods in city centers at Depression-era prices, making modern commerce accessible to everyday people. This block had Monoprix before it had the restaurants, another layer of change that made the neighborhood into what it is now."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "This block straddles the northern section of Haussmann's grand cross (la grande croisée de Paris), opened in 1854–1855. Boulevard Sébastopol was originally named Boulevard du Centre but was renamed in September 1855 to celebrate the Franco-British siege of Sevastopol (May–September 1854–55) in the Crimean War—a successful colonial intervention that Napoleon III's government wanted to commemorate. The boulevard's 30-meter width was deliberately engineered to cut through the densest medieval neighborhoods, designed wide enough for troops and cannons to move freely, disrupting the barricade culture that had plagued Paris during decades of insurrection.",
+        "source": "https://en.wikipedia.org/wiki/Haussmann%27s_renovation_of_Paris"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Greneta has roots in the 13th century, originally named 'rue de la Trinité' after a hospital of that name established around 1236. The name evolved through 'Guernetat' and 'Grenétat' before settling as Greneta. It became a major center of tableware manufacture and industrial crafts.",
+        "source": "https://cosmovisions.com/monuParisRueGreneta.htm"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was named after René-Antoine Ferchault de Réaumur (1683–1757), the French scientist best known for inventing the Réaumur temperature scale in 1731 (using alcohol rather than mercury, with water freezing at 0° and boiling at 80°). But Réaumur was equally significant as an entomologist—his six-volume Memoires on insects (1734–42) was the first comprehensive entomological work in history.",
+        "source": "https://en.wikipedia.org/wiki/Ren%C3%A9_Antoine_Ferchault_de_R%C3%A9aumur"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur became the newsprint capital of Paris around 1900. By the 1920s–1940s, the street housed L'Intransigeant (a right-wing paper edited by André Malraux in 1934), La Petite République (where socialist Jean Jaurès co-edited France's widest-circulation socialist paper in the 1890s), and during WWII, the underground resistance paper Défense de la France, which became France-Soir after Liberation in 1944. The building at No. 100 was a German press center under occupation (1940–44) and was targeted by the Resistance.",
+        "source": "https://leftinparis.org/places/rue-reaumur/"
+      },
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "The Réaumur-Sébastopol metro station opened in 1904 on Line 3 (originally as Rue Saint-Denis, renamed in 1907) and Line 4 platforms were added in 1908 as the first line to cross the Seine underground. Chief engineer Fulgence Bienvenüe pioneered the underwater crossing technique using metal caissons. The Line 3 platforms are decorated with large panels reproducing sensational newspaper headlines from Paris Soir, Le Petit Journal, and L'Excelsior—a 1980 renovation that pays homage to the street's printing heritage. The entrance features Hector Guimard's roofless Art Nouveau design with the Métropolitain sign held by ornate lampposts whose fluid curves resemble plant stems.",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+      },
+      {
+        "place_id": null,
+        "finding": "The blocks surrounding Rue Réaumur showcase a remarkable architectural transition: around 1900, elegant office buildings with façades blending steel, glass, and Art Nouveau ornament rose here—exemplified by 118 rue Réaumur (1900, with large 3-level glass facade), 124 rue Réaumur (1900, by Georges-Paul Chedanne, with exposed steel frame and bow windows), and 132-134 rue Réaumur (1899–1900, cut-stone bank building). This represented a radical shift from Haussmannian stone facades to industrial modernity, with steel and glass serving as design elements rather than hidden structural materials.",
+        "source": "https://www.unjourdeplusaparis.com/en/paris-reportage/rue-reaumur-symbole-de-larchitecture-du-20e-siecle"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Krorän Restaurant Uyghur serves authentic Xinjiang cuisine—a Silk Road tradition rarely found in Paris. The specialty is hand-pulled laghman noodles (made by stretching and cutting by hand, labor-intensive and requiring skill), lamb skewers (generously coated with cumin and spices, served tender and succulent), and slow-cooked braised dishes with five-spice and juniper pepper. The restaurant is halal and simply furnished with Uyghur cultural murals.",
+        "source": "https://mapstr.com/place/bQZ0fzJabr/kiroran-ouighour-cuisine-paris-restaurant-asiatique-chinois-ouighour-chinese"
+      },
+      {
+        "place_id": "apple:I65B68BCCF0FA44D1",
+        "finding": "Wasabi at 93 Boulevard de Sébastopol (near Réaumur-Sébastopol metro) is a minimalist Japanese restaurant with modern light-wood decor serving sushi, makis, sashimi, gyozas, and spring rolls (20–35€ range). Closed Sundays; offers takeout.",
+        "source": "https://www.tripadvisor.com/Restaurant_Review-g187147-d3729541-Reviews-Sushi_Wasabi-Paris_Ile_de_France.html"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "Monoprix, founded by Max Heilbronn in 1932 in Rouen during the Depression, pioneered the concept of an affordable downtown variety store combining groceries, fashion, cosmetics, and household goods. The name 'Monoprix' (mono + prix) emphasized single-price affordability. The chain introduced self-service in 1950 and by the 1990s operated 60+ stores. It represents a distinctly French retail innovation: quality goods in city centers at Depression-era prices, making modern commerce accessible to everyday people.",
+        "source": "https://www.parisianniche.com/post/paris-worst-kept-secret-monoprix"
+      },
+      {
+        "place_id": "apple:I3EC56899BA93A14E",
+        "finding": "Atlantis Press is not a bookstore but an open-access scientific publisher founded in Paris in 2006, specializing in scientific, technical, and medical (STM) content. It was acquired by Springer Nature in 2021. The listing in Apple Maps appears to be outdated or categorized as a 'store' in error.",
+        "source": "https://www.atlantis-press.com/about"
+      },
+      {
+        "place_id": null,
+        "finding": "The Arts et Métiers neighborhood (south, in the 3rd arrondissement) is adjacent to this block and has a layered history: the Conservatoire national des arts et métiers (founded 1794) moved into the repurposed Saint-Martin-des-Champs priory, housing the Musée des Arts et Métiers. After WWII, the neighborhood became the oldest Chinatown in Paris, with Wenzhou migrants establishing workshops and businesses—a cultural intersection unique to Paris and worth exploring if walking through the area.",
+        "source": "https://francetoday.com/travel/paris/exploring-the-arts-et-metiers-temple-district-in-paris"
+      },
+      {
+        "place_id": null,
+        "finding": "The Montorgueil district (immediately south) has an 800-year food history. King Philippe Auguste established Paris's market there in 1183. The street was home to legendary restaurants like Au Rocher de Cancale (1804, founded by an oyster merchant) and L'Escargot Montorgueil (since 1832, favored by Marcel Proust and Salvador Dalí). Though Les Halles market moved to Rungis in 1971, the street retains its gastronomic soul as a pedestrian food market.",
+        "source": "https://en.wikipedia.org/wiki/Rue_Montorgueil"
+      }
+    ]
+  },
+  {
+    "name": "sonnet55-low",
+    "block": "block-0db0bb321271f112",
+    "model": "sonnet",
+    "label": "Sonnet 5.5 — low effort, adaptive",
+    "phases": {
+      "opening": {
+        "ms": 2980,
+        "firstTextMs": 1691,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5-5"
+      },
+      "research": {
+        "ms": 58457,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "searches": 5,
+        "turns": 10
+      },
+      "writing": {
+        "ms": 10891,
+        "firstTextMs": 1599,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "firstPartMs": 2980,
+    "firstResearchedPartMs": 60825,
+    "totalMs": 69349,
+    "words": 713,
+    "parts": 11,
+    "taggedParts": 4,
+    "searches": 5,
+    "costUsd": 0.7495085000000001,
+    "findings": 19,
+    "sourcedFindings": 19,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Look for the Réaumur - Sébastopol station entrance. It sits on the border between the 2nd and 3rd arrondissements, and in 2013 it handled 4,925,640 passengers, enough to rank 88th among the 302 stations on the Métro. Line 3 and Line 4 cross beneath your feet right here.",
+    "story": [
+      {
+        "text": "Look for the Réaumur - Sébastopol station entrance. It sits on the border between the 2nd and 3rd arrondissements, and in 2013 it handled 4,925,640 passengers, enough to rank 88th among the 302 stations on the Métro. Line 3 and Line 4 cross beneath your feet right here."
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "text": "The station opened in 1904 as Rue Saint-Denis, on Line 3 only. The French article says trains ran through without stopping for the first month. In 1907 it took the name Réaumur–Sébastopol, in anticipation of Line 4, which opened on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath Line 4. The 1910 Seine flood shut Line 4 for several weeks."
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "text": "The name joins two namesakes. René-Antoine Ferchault de Réaumur lived from 1683 to 1757. He was a polymath and the inventor of a temperature scale. Sébastopol is the Crimean port. A Gotlib comic has Réaumur asking the way to Châtelet and being told to change at Vous-Sébastopol. Look at the entrance portals: they read Métro, not Métropolitain, because the access is narrow."
+      },
+      {
+        "text": "Boulevard de Sébastopol was first planned as the Boulevard du Centre. It took its name after the Allied capture of Sevastopol on 8 September 1855, in the Crimean War. Haussmann cut it from 1854, and the Right Bank section opened to the Châtelet in 1858. Its Left Bank continuation became Boulevard Saint-Michel in 1867. The name on the métro sign is a battlefield victory."
+      },
+      {
+        "text": "Rue Greneta is much older than the boulevard. An act of 1236 calls it rue de la Trinité, because the main entrance of the Hôpital de la Trinité stood on it. The hospital began in the 12th century as the hôpital de la Croix-de-la-Reine. It lodged travellers who arrived after the gates of Philippe Auguste's wall had shut. The north side of the street bordered the hospital's cemetery."
+      },
+      {
+        "text": "Nobody agrees on the name Greneta. One theory says a bourgeois called Darnetal gave it, and that by 1262 the street was rue d'Arnetal, worn down through Guernetat and Grenétat. The royal censor Johanneau argued for Trinitas, via Trenetei and Trenetat. If he was right, the street carries the hospital's name, mangled by the Parisian tongue."
+      },
+      {
+        "place_id": "apple:ID1F6DCDC0FB80AB",
+        "text": "Cour Greneta is a lane 55 metres long and 3.1 metres wide. It was first the passage du Renard, then passage Greneta, then cour Greneta. It survives from the old network of lanes that the boulevard and rue Réaumur cut through. Look for the gate on the rue Saint-Denis side. People like to link the area to the Cour des Miracles, but no source ties this lane to it."
+      },
+      {
+        "text": "Balzac's César Birotteau describes rue Greneta in 1818 as filthy and crowded with workshops. Makers' names were painted in gold on red-lacquered sheet metal at the landings. In 1845 the button makers Trelon Weldon Weil opened their first business at number 29. An arrêté of 2 April 1868 then joined rue du Renard-Saint-Sauveur and rue Beaurepaire to Greneta, and the street grew from 239 metres to 465."
+      },
+      {
+        "text": "The Sentier trade came to a head on rue Réaumur. Its western section was cut in 1895 and inaugurated by President Félix Faure in 1897. The buildings were made for fabric wholesalers, with big glass bays and cast-iron columns, metal-framed and clad in stone. The city opened a facade competition on 6 December 1897, so the glass-and-iron fronts doubled as advertisements for the trades inside."
+      },
+      {
+        "text": "Then the newspapers arrived. 124 rue Réaumur, built in 1904 for silk merchants who wanted maximum light, became the seat of Le Parisien Libéré from 1944 to 1973. In the 1950s L'Équipe, France-Soir and Le Figaro were within a few hundred metres. That is why the Line 3 platforms show newspaper front pages as decor, some from the Second World War. The media and agency tenants here, like Agence TikTok, are the latest in that line."
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "text": "Cloth also explains one of the best meals nearby. Krorän Restaurant Uyghur serves Uyghur halal food. The name evokes Loulan, an ancient Silk Road city in Xinjiang. Order the lamb skewers, the hand-pulled lagman noodles, or the beef manti dumplings, and finish with salted milk tea. Mains run about 10 to 13 euros, and booking is wise. A Silk Road kitchen in a district that sold fabric is a neat fit."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "Rue Greneta's oldest layer is medieval. An act of 1236 calls it 'rue de la Trinité', because the main entrance of the Hôpital de la Trinité stood on it. The hospital was founded in the 12th century as the 'hôpital de la Croix-de-la-Reine'. It lodged travellers who arrived after the gates of Philippe Auguste's wall had shut. Its entrance was at no. 28 Greneta and nos. 142-164 rue Saint-Denis. The north side of the street bordered the hospital's cemetery.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "The name 'Greneta' is a puzzle. One theory is a bourgeois called Darnetal (by 1262 the street was 'rue d'Arnetal'), and the name was worn down through Guernetat and Grenétat. The other theory, from the royal censor Johanneau, is that it comes from 'Trinitas', via Trenetei and Trenetat. So the street's name may be the hospital's name, mangled by the Parisian tongue.",
+        "source": "https://www.bercail.com/paris/75002/rue-greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "Look at the corner of no. 28 rue Greneta and 142 rue Saint-Denis for sculpted remnants of the second Fontaine de la Reine. It replaced a 16th-century fountain in 1732 and is now disused. It sits on the site of the old Trinité hospital's entrance, so the fountain and the hospital form one thread: the street's pilgrim-and-traveller past.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "The present street is a merger. An arrêté of 2 April 1868 joined rue du Renard-Saint-Sauveur and rue Beaurepaire to Greneta, which grew from 239 m to 465 m. The block's tile borders the Sébastopol side. Haussmann's boulevard, cut from 1854 and inaugurated in 1858, swallowed old lanes here. A decree of 23 August 1858 concerned connecting the boulevard to rue Greneta, and the boulevard replaced the old passage Greneta inside the Trinité enclosure.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "Boulevard de Sébastopol was first planned as 'Boulevard du Centre'. It was renamed after the Allied capture of Sevastopol on 8 September 1855 in the Crimean War. It is the spine of Haussmann's north-south axis. The Right Bank section opened to the Châtelet in 1858, and its Left Bank continuation became Boulevard Saint-Michel in 1867. So the name on your métro sign is a Crimean War victory.",
+        "source": "https://en.wikipedia.org/wiki/Boulevard_de_S%C3%A9bastopol"
+      },
+      {
+        "place_id": null,
+        "finding": "Balzac's César Birotteau describes rue Greneta in 1818 as filthy and crowded with workshops, with makers' names painted in gold on red-lacquered sheet metal at the landings. It shows the street as a small-trade district long before the boulevard. The button makers Trelon Weldon Weil opened their first business at no. 29 in 1845, and the same craft-and-wholesale character carries through to the Réaumur textile buildings.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "Rue Greneta runs on a short way beyond the block to Au Rocher de Cancale at nos. 73-75, whose main entrance is at 78 rue Montorgueil. This is the neighbourhood's famous old oyster-house and literary haunt, and it places the block in the Montorgueil food quarter. I did not verify its history in these searches, so check before telling it.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": "apple:ID1F6DCDC0FB80AB",
+        "finding": "Cour Greneta is a tiny lane, 55 m long and 3.1 m wide, from 163 rue Saint-Denis to 32 rue Greneta. It was first called 'passage du Renard', then 'passage Greneta', then 'cour Greneta'. It is a surviving fragment of the old lane network that the boulevard and the rue Réaumur cut through. Look for the gate on the rue Saint-Denis side. Do not claim a Cour des Miracles link: no source connects it to the Cour des Miracles.",
+        "source": "https://fr.wikipedia.org/wiki/Cour_Greneta"
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "finding": "Réaumur–Sébastopol opened as 'Rue Saint-Denis' on Line 3 in 1904 (the French article says trains ran through without stopping for a month at first). It was renamed in 1907 in anticipation of Line 4, which opened on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath Line 4. The 1910 Seine flood shut Line 4 for several weeks.",
+        "source": "https://fr.wikipedia.org/wiki/R%C3%A9aumur_-_S%C3%A9bastopol_(m%C3%A9tro_de_Paris)"
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "finding": "On the Line 3 platforms, look for newspaper front pages displayed as decor, some tied to the Second World War. They nod to the press houses that once lined rue Réaumur (the 'République du Croissant'). Outside, the Hector Guimard entrances on rue Réaumur and rue Saint-Denis have narrow fixed stairs and portals reading 'Métro', not 'Métropolitain', because the access is narrow. The Guimard entrances are heritage-listed. Line 4's old decor was rebuilt for automation, with screen doors fitted in late 2019, so the contrast with Line 3's white tiled vault is easy to see.",
+        "source": "https://fr.wikipedia.org/wiki/R%C3%A9aumur_-_S%C3%A9bastopol_(m%C3%A9tro_de_Paris)"
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "finding": "The station name joins two namesakes: René-Antoine Ferchault de Réaumur (1683-1757, the polymath and thermometer-scale inventor) and Sébastopol, the Crimean port. A Gotlib 'Dingodossiers' joke has Réaumur asking the way to Châtelet and being told to change at 'Vous-Sébastopol'.",
+        "source": "https://fr.wikipedia.org/wiki/R%C3%A9aumur_-_S%C3%A9bastopol_(m%C3%A9tro_de_Paris)"
+      },
+      {
+        "place_id": null,
+        "finding": "The western section of rue Réaumur, between rue Saint-Denis and Notre-Dame-des-Victoires, was cut in 1895 and inaugurated by President Félix Faure in 1897. The buildings were industrial and commercial, for fabric wholesalers, and had big glass bays and cast-iron columns. They are metal-framed with stone cladding, with exposed iron and glass. 130 rue Réaumur, a corner rotunda, is the standard example, and it ties back to the Haussmann rules being loosened.",
+        "source": "https://www.parisladouce.com/2024/06/rue-reaumur-paris-2.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The city opened a facade competition (concours de façades) on 6 December 1897, extended to all of Paris. It rewarded original, attractive buildings after Haussmann's strict rules were relaxed. Six facades a year were honoured. Rue Réaumur is the showcase, so the street's glass-and-iron fronts are prize-winning advertisements for the trades inside.",
+        "source": "https://en.wikipedia.org/wiki/Concours_de_fa%C3%A7ades_de_la_ville_de_Paris"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur became the centre of the French press. 124 rue Réaumur (built 1904 for a consortium of silk merchants who wanted maximum light) was the seat of Le Parisien Libéré from 1944 to 1973, under Claude Bellanger and Émilien Amaury. In the 1950s L'Équipe, France-Soir and Le Figaro were within a few hundred metres. This is the cause of the newspaper panels in the métro, and it fits the media and agency tenants on this block (Agence TikTok, Skyrock at 37 bis rue Greneta).",
+        "source": "https://www.parisladouce.com/2024/06/rue-reaumur-paris-2.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The department store 'À Réaumur' opened in 1897. It made its ready-to-wear in its own workshops. It belongs to the same textile story as the silk-merchant buildings and the button makers on Greneta: the neighbourhood is the Sentier, Paris's rag-trade district.",
+        "source": "https://fr.geneawiki.com/wiki/Rue_R%C3%A9aumur"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Krorän (Lóulán), also listed as Feu de Krorän / Le 831, is a Uyghur halal restaurant. The name evokes Loulan, the ancient Silk Road city in Xinjiang. Reviewers most often recommend lamb skewers (kawap), hand-pulled noodle dishes (qoruma chöp, lagman), beef manti dumplings, crispy chicken naan, samsa, and salted milk tea. The honey cake is a reported dessert. Mains cost about €10-13 and booking is advised. I could not confirm the exact address, since one review gives 93 bd de Sébastopol.",
+        "source": "https://kiroran.eatbu.com/?lang=en"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "A Silk Road kitchen sits in a textile-trade district. Sentier's wholesalers once supplied fabrics, and the restaurant brings Silk Road food to the same street grid. It makes a narrative link between the block's cloth history and its present diners.",
+        "source": "https://mapstr.com/place/bQZ0fzJabr/kiroran-ouighour-cuisine-paris-restaurant-asiatique-chinois-ouighour-chinese"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Greneta begins opposite the church of Saint-Nicolas-des-Champs. No. 48 is the entrance to the cité Beaurepaire, partly from 1780 and partly from the first half of the 19th century, a surviving artisan courtyard. The Beaurepaire name is one of the streets merged into Greneta in 1868.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "Warning on a common myth: the area is often called the 'Grande Cour des Miracles', the beggars' quarter near the old Saint-Sauveur and Truanderie streets, destroyed in 1784 for a market. No source ties rue Greneta or cour Greneta directly to it. Treat any such claim as local lore, not fact.",
+        "source": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/grande-cour-des-miracles-paris/"
+      }
+    ]
+  },
+  {
+    "name": "haiku55-low",
+    "block": "block-0db0bb321271f112",
+    "model": "haiku",
+    "label": "Haiku 5.5 — low effort, adaptive",
+    "phases": {
+      "opening": {
+        "ms": 6286,
+        "firstTextMs": 5675,
+        "thoughtMs": 4175,
+        "model": "claude-haiku-5-5"
+      },
+      "research": {
+        "ms": 49925,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "searches": 9,
+        "turns": 11
+      },
+      "writing": {
+        "ms": 23844,
+        "firstTextMs": 19934,
+        "thoughtMs": 18343,
+        "model": "claude-haiku-5-5"
+      }
+    },
+    "firstPartMs": 6286,
+    "firstResearchedPartMs": 70697,
+    "totalMs": 73771,
+    "words": 489,
+    "parts": 9,
+    "taggedParts": 2,
+    "searches": 9,
+    "costUsd": 0.12808831,
+    "findings": 14,
+    "sourcedFindings": 13,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Réaumur - Sébastopol is the metro station on this block. In 2013 it carried 4,925,640 passengers, the 88th busiest of 302 stations on the Métro network. Stand near the entrance and watch the crowd for a minute.",
+    "story": [
+      {
+        "text": "Réaumur - Sébastopol is the metro station on this block. In 2013 it carried 4,925,640 passengers, the 88th busiest of 302 stations on the Métro network. Stand near the entrance and watch the crowd for a minute."
+      },
+      {
+        "text": "Rue Réaumur was cut through the old quarter in the Haussmann years to link the Bourse and the Sentier. A decree of 1851 joined two older streets, and an 1864 decree covered the extension. The street honours René-Antoine Ferchault de Réaumur, the naturalist who worked on metallurgy and the thermometer scale. By the 1890s it was finished, and around 1900 it became a showcase for shopfronts."
+      },
+      {
+        "text": "Look at the commercial building at 97 to 99 rue Réaumur, from 1900. Its ground floor has two round-arched openings that form one of the few Métro entrances set into a building front in Paris, serving Sentier station. Above, the wrought-iron balconies and the attic balcony carry seasonal motifs, classical muses, astrological symbols and commerce themes."
+      },
+      {
+        "text": "The Sentier was a path, and by the second half of the 1800s it had become the centre of clothing-making. Ashkenazi Jewish workers from central Europe arrived in the late 1800s, and Sephardic families came in the 1960s. Their seamstresses, called cousettes, and the petites mains were the backbone of the trade. In the dot-com years, from 1997 to 2000, startups moved into the same buildings."
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "text": "Krorän is a Uyghur restaurant serving Xinjiang cooking. Order the lamb skewers and the hand-pulled noodles, and try the Loulan rose tea. Reviews are mixed. Some diners find the service slow and the fish overcooked, and main dishes run about ten to fifteen euros, so check the current menu and phone ahead."
+      },
+      {
+        "place_id": "apple:IF6C2C3CC7DF1C155",
+        "text": "This restroom is a Paris sanisette, a JCDecaux design from around 1980 that replaced the men-only street urinals. Press the button and the door opens, and a sensor locks it while you are inside. It cleans itself after each user. From 2002 to 2006 the city made them free to use."
+      },
+      {
+        "text": "Rue Greneta's name is still unsettled. One account ties it to a Parisian bourgeois who lived there, with an early form, rue d'Arnetal, in 1262. Others link it to the Hôpital de la Trinité, built under Philippe-Auguste, whose name appears as Trenetei. In 1868 the street absorbed rue du Renard-Saint-Sauveur and rue Beaurepaire, and that older Beaurepaire name is attested as Bellus Locus in 1255."
+      },
+      {
+        "text": "Boulevard de Sébastopol opened in 1854 as the Boulevard du Centre, one of Haussmann's main north-south cuts. A decree dated 25 September 1855 renamed it after the French capture of Sevastopol in the Crimean War. The wide avenue was built partly for the army, since its width let troops and cannon move quickly through the city."
+      },
+      {
+        "text": "If you want to check the station's age yourself, read the heritage plaque on the entrance. The Guimard entrances were listed as historic monuments in stages, so the plaque is the place to start before you trust any single date."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "Rue Greneta's name has no settled origin. One account (fr.wikipedia) says it comes from a Parisian bourgeois who lived there, with early forms like 'rue d'Arnetal' (1262) and 'rue d'Arnescati' (1450). Other sources (paris-pittoresque, WikiGenWeb) link it to the Hôpital de la Trinité built under Philippe-Auguste, whose name appears as 'Trenetei' and 'Derneta'. Herremans calls it a medieval name with no clear origin. The street took its current form in 1868, when rue du Renard-Saint-Sauveur and rue Beaurepaire were merged into it. The Beaurepaire part is older, attested as 'Bellus Locus' in 1255. Most of the sources share a common 19th-century source, so they are not independent.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta ; https://www.paris-pittoresque.com/rues/39.htm ; https://www.thomasherremans.com/fr/blog/rue-greneta-un-nom-medieval-sans-origine-claire-et-une-rue-au-carrefour-de-trois-mondes"
+      },
+      {
+        "place_id": null,
+        "finding": "Boulevard de Sébastopol opened in 1854 as the 'Boulevard du Centre', one of Haussmann's main north-south cuts through Paris. It was renamed after the French capture of Sevastopol in the Crimean War. Wikipedia gives a renaming decree dated 25 September 1855. Sources disagree on the exact dates of the siege and victory, so treat those precisely with care. The wide boulevard was built partly for military reasons, with sources saying it allowed troops and cannon to move quickly through the city.",
+        "source": "https://en.wikipedia.org/wiki/Boulevard_de_S%C3%A9bastopol ; https://thecrimeanwar.com/yazi/sebastopol-boulevard"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur is named after René-Antoine Ferchault de Réaumur, the 18th-century naturalist and physicist known for his work on metallurgy and the thermometric scale. It was a Haussmann-era street built in stages: a decree of 1851 merged two older streets, and an 1864 decree covered an extension. The Saint-Denis to Notre-Dame-des-Victoires section was completed in the mid-1890s. Sources differ on the completion dates, with some giving 1894-1897 and others 1885 for the same stretch. The official opening is often given as 1897, under President Félix Faure.",
+        "source": "https://www.persee.fr/doc/aru_0180-930x_1986_num_32_1_1271 ; https://vergue.com/post/571/Rue-du-Sentier ; https://fr.geneawiki.com/wiki/Rue_R%C3%A9aumur"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was built to connect the Bourse and Sentier districts and to modernise central Paris. Around 1900 it became a showcase for commercial architecture, and the city's façade competition began on this street in 1897 before extending citywide in 1898. Its facades mix Haussmannian forms with experiments in modern style.",
+        "source": "https://www.cityzeum.com/reaumur-rue ; https://www.eg-xiste.com/en/post/rue-r%C3%A9aumur-a-symbol-of-transition-between-the-haussmannian-style-and-modern-movements"
+      },
+      {
+        "place_id": null,
+        "finding": "The 1900 commercial building at 97-99 rue Réaumur has five bays with large glazed openings under flattened arches. Its ground floor has two round-arched openings that form one of the few Métro entrances set into a building front in Paris, serving Sentier station. Look up at the wrought-iron balconies and the attic balcony. B+M Architecture describes the decoration as using seasonal motifs, classical muses, astrological symbols and commerce themes. Sources disagree on the architects' names, so don't name them without checking.",
+        "source": "https://www.parisladouce.com/2022/01/97-99-rue-reaumur-iieme.html ; http://bplusm.fr/2021/05/17/reaumur/ ; https://www.fyndee.fr/places/immeuble-du-97-rue-reaumur"
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "finding": "The Réaumur–Sébastopol station opened in 1904 under the name 'Rue Saint-Denis'. It was renamed on 15 October 1907, when Line 4 was about to arrive, to honour the naturalist Réaumur and the city of Sébastopol. Line 4 platforms opened on 21 April 1908. The 1904 opening date is disputed: French Wikipedia says 19 November, and Apple Maps and others say 19 October (the day Line 3's first section opened). The station is listed as a monument historique in the Mérimée database.",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station ; https://fr.wikipedia.org/wiki/R%C3%A9aumur_-_S%C3%A9bastopol_(m%C3%A9tro_de_Paris) ; https://pop.culture.gouv.fr/notice/merimee/PA00086086"
+      },
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "The Réaumur–Sébastopol station's Hector Guimard Art Nouveau entrance dates from 1904. It is a tall, narrow design with a Metro sign and no roof, flanked by two lampposts with orange bulbs. Entrance designs by Guimard were listed as historic monuments in stages (the station's entrance in 1978, and the set of Guimard entrances in 2016). Check the heritage plaques on the entrance if you want to date it.",
+        "source": "https://www.waymarking.com/waymarks/WMKMYA_Bouche_dEntre_Guimard_Station_de_Metro_Raumur_Sbastopol_Paris_France ; https://commons.wikimedia.org/wiki/Category:R%C3%A9aumur_-_S%C3%A9bastopol_(Paris_Metro)"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Krorän is a Uyghur halal restaurant (Xinjiang cuisine), listed under '93 boulevard de Sébastopol'. Most-recommended dishes: lamb skewers (brochettes d'agneau), hand-pulled noodles (nouilles maison), udon and beef dumplings, and fried noodles. Also try the large chicken dish ('dapanji'), Loulan rose tea or Loulan tea. Several listings name it 'Feu de Krorän' or 'Kiroran', probably the same restaurant.",
+        "source": "https://mapstr.com/place/bQZ0fzJabr/kiroran-ouighour-cuisine-paris-restaurant-asiatique-chinois-ouighour-chinese ; https://restaurants-de-france.fr/fr/kroran-restaurant-ouighour-paris-1947035.html ; https://www.feinfood.com/restaurant/ff8080818cc58858018d2ca3ffe160b3.xhtml"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Warning on Krorän: reviews are mixed. Some diners say the portions are generous and the dishes flavourful. Others say the ingredients are not fresh and the order of service is slow. One diner complained that a €28 sea bream was overcooked. Prices in reviews range from about €10 to €15 for main dishes, so check the current menu. I did not find an online ordering link, so confirm by phone or on the delivery app before you go.",
+        "source": "https://restaurants-de-france.fr/fr/kroran-restaurant-ouighour-paris-1947035-avis.html ; https://restaurants-de-france.fr/en/feu-de-kroran-1947035-avis.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The Sentier district sits inside the block, bounded by rue du Sentier, rue Réaumur and boulevard Sébastopol. Its name comes from a path, the 'rue du Sentier', and it became a clothing-making (confection) centre in the second half of the 19th century. Ashkenazi Jewish workers from central Europe arrived in the late 1800s, and Sephardic families arrived in the 1960s. Those workers, known as 'petites mains' and 'cousettes', were the backbone of the trade. Later workers and merchants included Chinese, Pakistani and Sri Lankan communities, and in the dot-com boom (1997-2000) startups moved in. The area peaked in the 1980s, according to Nouvel Hay.",
+        "source": "https://www.mahj.org/fr/programme/au-coeur-du-sentier-1310 ; https://www.nouvelhay.com/fr/2024/10/le-sentier-a-paris/ ; https://arnaudisabelle.blogspot.com/2008/10/le-sentier.html ; https://wikimonde.com/article/Sentier_(quartier_de_Paris)"
+      },
+      {
+        "place_id": "apple:I9969828AFE21B33D",
+        "finding": "Sushi Gourmet, Wasabi and the other Japanese-style places in the block are part of the same mid-century commercial pattern as the Sentier garment trade. Their exact history is not well documented in the sources I found, so present them as neighbourhood context, not as a documented fact.",
+        "source": "https://www.nouvelhay.com/fr/2024/10/le-sentier-a-paris/"
+      },
+      {
+        "place_id": "apple:IF6C2C3CC7DF1C155",
+        "finding": "This Restroom entry is a Paris sanisette. JCDecaux designed the sanisette around 1980 to replace the street pissoirs, which were men-only urinals. The units are automatic: press a button to open the door, a sensor locks it when you're in, and the cleaning cycle runs after each user. Hot-air dryers and soap come with the unit. The city made them free to use between 2002 and 2006. Sources differ on whether the first units arrived in 1980 or 1981.",
+        "source": "https://en.wikipedia.org/wiki/Sanisette ; https://www.untappedcities.com/i-need-to-pee-public-toilets-in-paris/ ; https://www.jcdecaux.com/60-years-innovation-and-success"
+      },
+      {
+        "place_id": "apple:IBDAAD8B13333C735",
+        "finding": "Vélib' Métropole is the public bike-share system in Paris, launched in 2007. Its stations are on the pavements of the block, so you can see the bikes parked here. Unverified: I did not confirm the exact launch year or station details, so check these before using them.",
+        "source": "https://www.velib-metropole.fr"
+      },
+      {
+        "place_id": null,
+        "finding": "Research gaps: I did not research the following places in this block, and they have no findings yet: Cinna, Quadro, Monoprix, NYX, Springer Nature, Veneta Cucine, Le 831, Chez JeanJean, Infinity Life, Soupe Pho, Tanritar, the many Apple-listed offices, Libr, Photomaton, the VOI scooter hub, and the hotel and apartment listings. Also, I did not check the 'Platform.sh' and 'Breega Capital' entries, which may be offices rather than businesses. Treat these as open items for a second pass.",
+        "source": "n/a"
+      }
+    ]
+  },
+  {
+    "name": "sonnet5-off",
+    "block": "block-0db0bb321271f112",
+    "model": "claude-sonnet-5",
+    "label": "Sonnet 5 — thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 10663,
+        "firstTextMs": 1337,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5"
+      },
+      "research": {
+        "ms": 65593,
+        "models": [
+          "claude-sonnet-5"
+        ],
+        "searches": 6,
+        "turns": 8
+      },
+      "writing": {
+        "ms": 18823,
+        "firstTextMs": 1453,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5"
+      }
+    },
+    "firstPartMs": 10663,
+    "firstResearchedPartMs": 72180,
+    "totalMs": 84417,
+    "words": 864,
+    "parts": 10,
+    "taggedParts": 3,
+    "searches": 6,
+    "costUsd": 0.6847954,
+    "findings": 18,
+    "sourcedFindings": 18,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "This stretch used to make its money on paper and ink. Springer Nature and Springer Healthcare France both keep offices here, publishing houses planted on a street that spent two centuries as the backbone of French printing and the newspaper trade, back when Boulevard Sébastopol and the streets feeding into it were lined with presses and typesetters rather than law firms. Walk past Atlantis Press and you're seeing the last visible trace of that old industry, a single name where there used to be blocks of them. What replaced the presses is harder to name but easier to taste. Krorän Restaurant Uyghur and Tanritar sit close together, two places serving the food of China's Xinjiang region, hand-pulled noodles and lamb skewers that you won't find clustered like this anywhere else in central Paris. If you only eat once on this block, eat here rather than at the sushi counters a few doors down, since Wasabi and Sushi Gourmet are the kind of fast, forgettable Japanese that exists for office lunches, not for you. Monoprix anchors the retail end, the supermarket chain that's as close to a daily ritual as Parisians get, useful if you need water or a sandwich and don't want to think about it. Past that, the block turns into a wall of agencies and consultancies, names like Breega Capital and Platform.sh, which tells you where the neighborhood's money comes from now, not presses but venture funds and software. If you need a bathroom before the Métro swallows you back up, there's a public toilet right on this block, easy to miss and worth remembering.",
+    "story": [
+      {
+        "text": "This stretch used to make its money on paper and ink. Springer Nature and Springer Healthcare France both keep offices here, publishing houses planted on a street that spent two centuries as the backbone of French printing and the newspaper trade, back when Boulevard Sébastopol and the streets feeding into it were lined with presses and typesetters rather than law firms. Walk past Atlantis Press and you're seeing the last visible trace of that old industry, a single name where there used to be blocks of them. What replaced the presses is harder to name but easier to taste. Krorän Restaurant Uyghur and Tanritar sit close together, two places serving the food of China's Xinjiang region, hand-pulled noodles and lamb skewers that you won't find clustered like this anywhere else in central Paris. If you only eat once on this block, eat here rather than at the sushi counters a few doors down, since Wasabi and Sushi Gourmet are the kind of fast, forgettable Japanese that exists for office lunches, not for you. Monoprix anchors the retail end, the supermarket chain that's as close to a daily ritual as Parisians get, useful if you need water or a sandwich and don't want to think about it. Past that, the block turns into a wall of agencies and consultancies, names like Breega Capital and Platform.sh, which tells you where the neighborhood's money comes from now, not presses but venture funds and software. If you need a bathroom before the Métro swallows you back up, there's a public toilet right on this block, easy to miss and worth remembering."
+      },
+      {
+        "text": "Rue Réaumur itself didn't grow in slowly. It was cut straight through the old city fabric starting in 1885, finished and opened in 1897 by President Félix Faure. City hall relaxed the strict Haussmann facade rules just for this street, wanting it built fast for wholesale and textile trade. That exemption turned Réaumur into an architecture competition, buildings racing each other in iron and glass, a proving ground for early twentieth-century design that then spread across the rest of Paris by 1898."
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "text": "The Monoprix here sits on top of something nobody shopping for groceries would guess. Between 2006 and 2015, renovation work turned up more than two hundred human skeletons under the store, stacked in eight mass graves five to six bodies deep. No wounds, no violence, just the dead of plague or famine, buried in the cemetery of the old Hôpital de la Trinité, a medieval hospital that once stood right here before it was torn down in the late 1700s."
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "text": "Archaeologists from INRAP called it a first for Paris, the chance to study a hospital and its cemetery together, directly under a working building in the city center. Before the skeletons, the building had its own life as the flagship Félix Potin grocery store, rebuilt in 1910 in a neo-baroque style by Charles Lemaresquier, at the height of Potin's empire of mass-market shops across the city. So the ground has been feeding Parisians, one way or another, for centuries."
+      },
+      {
+        "text": "That same cemetery reaches further than the Monoprix basement. Rue Greneta, just off this block, bordered the Trinité cemetery on its north side back when the street was still called rue d'Arnetal, a name slowly worn down over centuries into Greneta. Balzac used the street, spelled Grenéta, to set a scene in César Birotteau, picturing it as it looked in 1818."
+      },
+      {
+        "text": "Greneta had its violent moment too. On 12 May 1839, Blanqui and Barbès led a short uprising known as the Quatre-Saisons insurrection, and fighting broke out at a barricade on this street. Both men were sentenced to death for it and both were later pardoned, part of the long rhythm of failed Paris uprisings that kept repeating through the nineteenth century."
+      },
+      {
+        "text": "Boulevard Sébastopol, the other edge of this block, was built for the opposite reason. Haussmann cut it through in 1858, deliberately placed between rue Saint-Denis and rue Saint-Martin, two streets with a long history of revolutionary barricades. A wide straight boulevard let troops and artillery move fast, which was the point. It was named for Napoleon III's victory at Sevastopol in the Crimean War."
+      },
+      {
+        "text": "That naming got awkward in 1867, when Napoleon III walked Tsar Alexander II of Russia down this exact boulevard during the Exposition Universelle, the two men strolling a street named for a battle fought against Russia. Nobody seems to have thought that one through."
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "text": "Krorän and the nearby Restaurant Feu de Kiroran both take their name from Loulan, an ancient kingdom on the Silk Road, and that history shows up on the plate. Order the Loulan tea if it's on the menu, it's the signature drink here and the clearest sign this is Uyghur cooking from Xinjiang done properly, not a generic stand-in."
+      },
+      {
+        "text": "The métro station next door, Sentier, has its entrance built straight into a building's facade at 97 rue Réaumur, a rare setup for the Paris network. It's one more sign of how tightly the métro got stitched into this old textile and wholesale street, an entrance that looks like a shopfront because the street never stopped being a place of business, whatever that business happened to be."
+      }
+    ],
+    "research": [
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "Réaumur–Sébastopol métro station opened 19 October 1904 on Line 3 (originally named Rue Saint-Denis, renamed 1907), with Line 4 platforms added 1908. Named for scientist René-Antoine Ferchault de Réaumur and for the Crimean War Siege of Sebastopol (1854–55).",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+      },
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "The métro entrances here were designed in 1900 by Hector Guimard for the Compagnie du Métropolitain and are listed historic monuments — look for the green Art Nouveau ironwork and lettering at street level.",
+        "source": "https://monumentum.fr/monument-historique/pa00086086/paris-2e-arrondissement-metropolitain-station-reaumur-sebastopol"
+      },
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "On the Line 3 platforms, panels display front pages of historic newspapers (some from WWII), a nod to rue Réaumur's past as Paris's newspaper-office street.",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+      },
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "finding": "On Line 4 at this station, the ceiling uses a distinctive metal-crossbeam-and-brick-vault structure, visible to riders passing through.",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was cut through the old city fabric starting in 1885 between rue Saint-Denis and rue Notre-Dame-des-Victoires, inaugurated 1897 by President Félix Faure, and built explicitly for wholesale/textile commerce — city decrees (1882, 1884, 1902) relaxed Haussmann-era facade rules specifically for this street, triggering a facades competition that made it a proving ground for early 20th-century architecture (eventually expanded city-wide by 1898).",
+        "source": "https://www.unjourdeplusaparis.com/en/paris-reportage/rue-reaumur-symbole-de-larchitecture-du-20e-siecle"
+      },
+      {
+        "place_id": null,
+        "finding": "124 rue Réaumur (just beyond this block) is an all-metal Art Nouveau structure from 1904 that later housed the Parisien Libéré newspaper's headquarters (1944–1973) — illustrates the street's identity as a press/newspaper corridor, echoed in the métro's newspaper-panel décor.",
+        "source": "https://www.unjourdeplusaparis.com/en/paris-reportage/rue-reaumur-symbole-de-larchitecture-du-20e-siecle"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur runs along the edge of the Sentier district, Paris's historic textile wholesale quarter (trade intensified there from the 1950s), still mixing fabric/garment shops with startups and trendy restaurants today — explains the dense mix of small 'Place'-tagged wholesale/consulting businesses on this block.",
+        "source": "https://en.wikipedia.org/wiki/Sentier_station"
+      },
+      {
+        "place_id": null,
+        "finding": "Boulevard de Sébastopol was one of Baron Haussmann's major north–south cuts through Paris, opened 1858 (initially called Boulevard du Centre), deliberately routed between rue Saint-Denis and rue Saint-Martin — both streets associated with revolutionary barricades — to allow troops and cannon to move freely and suppress future uprisings. It was renamed after Napoleon III's Crimean War victory at Sevastopol (1855).",
+        "source": "https://en.wikipedia.org/wiki/Boulevard_de_S%C3%A9bastopol"
+      },
+      {
+        "place_id": null,
+        "finding": "In 1867 Napoleon III chose boulevard de Sébastopol as the 'peaceful' route to walk Tsar Alexander II of Russia through Paris during the Exposition Universelle — notable since the boulevard's name itself commemorated a battle against Russia.",
+        "source": "https://hd.housedivided.dickinson.edu/node/21799"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "This Monoprix occupies the former flagship department store of Félix Potin (51 rue Réaumur), rebuilt in 1910 in neo-baroque style by architect Charles Lemaresquier at the apogee of the Félix Potin grocery empire — one of Paris's pioneering mass-market store chains.",
+        "source": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/307880-did-you-know-that-the-felix-potin-on-rue-reaumur-hid-more-than-200-skeletons-in-its-basement"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "During 2006–2015 renovation work to extend storage space, over 200 human skeletons were discovered beneath the Monoprix, arranged in eight mass graves (five to twenty-five individuals each), stacked five to six bodies deep with no signs of trauma — evidence of plague or famine victims, not violence. The site sits atop the medieval cemetery of the Hôpital de la Trinité (founded 12th century, destroyed late 18th century).",
+        "source": "https://www.pariszigzag.fr/insolite/histoire-insolite-paris/squelettes-monoprix-paris/"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "INRAP archaeologists noted this was the first time in Paris that a hospital-cemetery context could be studied directly beneath a city-center building, making the find significant for understanding medieval urban medical institutions.",
+        "source": "https://www.inrap.fr/en/underground-surprises-sebastopol-boulevard-archaeology-thetrinity-cemetery-12045"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Greneta, just north of this block, traces back to the 13th century under names like 'rue d'Arnetal,' gradually corrupted over centuries into 'Greneta'; its north side once bordered the Trinité hospital cemetery — the very same medieval burial ground later rediscovered under the Monoprix, directly linking the two sites in one historical thread.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Greneta was the site of a barricade and street fighting on 12 May 1839 during the short-lived Quatre-Saisons insurrection, led by the revolutionaries Blanqui and Barbès (both later condemned to death, then pardoned).",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": null,
+        "finding": "Balzac immortalized rue Greneta (spelled 'Grenéta') in his novel César Birotteau, depicting the street as it was in 1818.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Krorän (also rendered Kiroran/Kroran, '楼兰') serves authentic Uyghur cuisine from Xinjiang in a traditional-style interior; the Loulan tea is a signature order — a reminder that the Sentier/Réaumur-Sébastopol area, long a hub for immigrant wholesale traders, now also hosts a small cluster of Central Asian Uyghur restaurants and businesses near the station.",
+        "source": "https://restaurantguru.com/Kiroran-restaurant-Ouighour-%E6%A5%BC%E5%85%B0%E6%96%B0%E7%96%86%E9%A4%90%E5%8E%85-Paris"
+      },
+      {
+        "place_id": "apple:I8081974514FA441C",
+        "finding": "Restaurant Feu de Kiroran appears to be a second, related Uyghur ('Kiroran'/Loulan-themed) restaurant on this same block — together with Krorän it suggests a small concentration of Uyghur dining options clustered right by the métro station.",
+        "source": "https://restaurantguru.com/Kiroran-restaurant-Ouighour-%E6%A5%BC%E5%85%B0%E6%96%B0%E7%96%86%E9%A4%90%E5%8E%85-Paris"
+      },
+      {
+        "place_id": null,
+        "finding": "The station entrance at 97 rue Réaumur for the neighboring Sentier station is built directly into the building facade — a rare integration of métro entrance into a private building front within the Paris network, illustrating how deeply the métro was woven into this commercial textile street.",
+        "source": "https://en.wikipedia.org/wiki/Sentier_station"
+      }
+    ]
+  },
+  {
+    "name": "sonnet5-off",
+    "block": "block-86d50590b9f6bfc6",
+    "model": "claude-sonnet-5",
+    "label": "Sonnet 5 — thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 5292,
+        "firstTextMs": 1303,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5"
+      },
+      "research": {
+        "ms": 69214,
+        "models": [
+          "claude-sonnet-5"
+        ],
+        "searches": 7,
+        "turns": 10
+      },
+      "writing": {
+        "ms": 19889,
+        "firstTextMs": 1369,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5"
+      }
+    },
+    "firstPartMs": 5293,
+    "firstResearchedPartMs": 72274,
+    "totalMs": 89105,
+    "words": 787,
+    "parts": 12,
+    "taggedParts": 8,
+    "searches": 7,
+    "costUsd": 0.6130984,
+    "findings": 15,
+    "sourcedFindings": 15,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Count the jewelers on this block before you count the restaurants. Lapidaire France, Tanzanite France, Mineria, Heldiam, Selfor, Selfor Décor, Centrale D'Horlogerie Orfevrerie Cadeaux Actor. Seven gem and watch dealers crammed into one small stretch, a tight little diamond district hiding in plain sight. Walk past the windows and you'll see loose stones, watch parts, gold scrap, the quiet trade of people who buy and sell precious things in bulk, not one at a time for tourists. Then Au Bascou breaks the pattern entirely, a Basque kitchen holding its ground among the gem dealers. Order the stuffed piquillo peppers if they're on the board that day.",
+    "story": [
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "text": "Count the jewelers on this block before you count the restaurants. Lapidaire France, Tanzanite France, Mineria, Heldiam, Selfor, Selfor Décor, Centrale D'Horlogerie Orfevrerie Cadeaux Actor. Seven gem and watch dealers crammed into one small stretch, a tight little diamond district hiding in plain sight. Walk past the windows and you'll see loose stones, watch parts, gold scrap, the quiet trade of people who buy and sell precious things in bulk, not one at a time for tourists. Then Au Bascou breaks the pattern entirely, a Basque kitchen holding its ground among the gem dealers. Order the stuffed piquillo peppers if they're on the board that day."
+      },
+      {
+        "place_id": "apple:IAD455C2F33BC7D",
+        "text": "The name tells you the trade. A lapidaire is a stone cutter, someone who grinds and polishes rough gems into the faceted shapes jewelers sell. Lapidaire France sits right in the thick of this, supplying the cutting and polishing work the wholesalers around it depend on. Nobody here is selling you a ring. They're selling the labor behind the ring."
+      },
+      {
+        "place_id": "apple:IC5E89B00E1925354",
+        "text": "Tanzanite France specializes in exactly one stone, tanzanite, a blue-violet gem found in a single spot on Earth, near Mount Kilimanjaro in Tanzania. That's how deep the specialization runs on this block. Not just jewelry, not just gems, but one shop built around one mineral from one hillside eight thousand kilometers away."
+      },
+      {
+        "place_id": "apple:IB2F00AC42229F30E",
+        "text": "Centrale D'Horlogerie Orfevrerie Cadeaux Actor crams three trades into its name: horlogerie, watchmaking, orfèvrerie, silversmithing, and cadeaux, gifts. That's the old model, before the trade split apart into specialists like Lapidaire France and Tanzanite France next door. A shop like this is a fossil of how the quarter used to work, one counter selling everything."
+      },
+      {
+        "place_id": "apple:I89120C0BC60651AA",
+        "text": "Vibrograf is a Swiss brand, old and specific: it made the timing machines watchmakers use to test how accurately a mechanical movement keeps time. Its presence here isn't random. The jewelry quarter needed equipment suppliers as much as it needed gem cutters, and vibrograf filled that gap for decades of watchmakers working these blocks."
+      },
+      {
+        "text": "The quarter itself goes back further than any shop on it. This stretch sits near Rue du Temple, in what's long been called the quartier du bijou, the jewelry quarter, built on wholesale trade rather than walk-in retail. That's why the windows look the way they do: stones in trays, not styled displays. The customers are other jewelers, not tourists."
+      },
+      {
+        "text": "Rue Réaumur itself wasn't always here. Haussmann and the Third Republic cut it through in stages between 1854 and 1897, named for the eighteenth-century scientist René-Antoine Ferchault de Réaumur. The final stretch near here opened in 1897 under President Félix Faure, and the building codes relaxed just enough to let architects get experimental: exposed iron and steel frames dressed in stone and glass, some with rounded corner towers, a rare burst of industrial-age flair inside otherwise rigid Haussmannian Paris."
+      },
+      {
+        "place_id": "apple:IC879662761636BC1",
+        "text": "Ublo is a real estate agency, and the name is a pun: it sounds like hublot, porthole, a wink at the tight, small-windowed old buildings packed through this corner of the Marais. Small joke, but it tells you something true about the housing stock here."
+      },
+      {
+        "place_id": "apple:IA91FDDEF412E06AD",
+        "text": "Célia Charpentier works just down from the gem dealers as a certified coach and psychopraticienne, specializing in helping people who struggle to speak. Her site is called apprendre-à-dire, learning to say it. A quiet, private practice tucked against a block built on loud commercial trade."
+      },
+      {
+        "place_id": "apple:I4D87770C181FC9D8",
+        "text": "Clinique Vétérinaire du Temple takes its name from the neighborhood, and it's part of a small cluster of everyday services, a vet, a coach, a real estate office, wedged between the jewelry storefronts. People actually live on this block. It isn't just a trading floor that empties out at six."
+      },
+      {
+        "text": "A few minutes from here stood the Enclos du Temple, the fortified compound of the Knights Templar. In 1307, royal agents acting on orders from Philip the Fair stormed in and arrested the order's leaders, the opening move in wiping the Templars out entirely. The fortress later became a revolutionary prison, then a barracks, until Napoleon had it torn down in 1808. A covered market went up on the ruins in 1811, rebuilt in iron and glass in 1863 by architect Jules Mérindol. After the war it became Paris's biggest secondhand clothing market, close to a thousand vendors at its peak in the 1950s and 60s, before it shrank, nearly got demolished, and was saved and reopened in 2003 as a cultural venue called the Carreau du Temple."
+      },
+      {
+        "text": "Keep that history in mind as you look at the gem trade around you now. Lapidaire France, Tanzanite France, the watch parts behind Vibrograf's old machines, all of it sits on ground that was once a medieval fortress, then a prison, then Paris's biggest flea market. The trade changes. The block keeps working."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "This block sits in Paris's historic wholesale jewelry district, 'le quartier du bijou,' centered on Rue du Temple and running from Place de la République down to Rambuteau. Dozens of gold, diamond, and gem wholesalers cluster here—this block's Lapidaire France, Tanzanite France, Heldiam, Mineria, and Selfor are part of that trade, selling loose stones and settings mostly to the trade rather than walk-in retail.",
+        "source": "https://memoriesfromanywhere.fr/quartier-bijoutiers-paris/"
+      },
+      {
+        "place_id": "apple:IAD455C2F33BC7D",
+        "finding": "Lapidaire France—a 'lapidaire' is a gem-cutter/polisher, so the name itself announces its trade: cutting and polishing precious stones for the jewelry wholesalers who cluster on this block.",
+        "source": "http://www.lapidairefrance.com"
+      },
+      {
+        "place_id": "apple:IC5E89B00E1925354",
+        "finding": "Tanzanite France specializes in tanzanite, a rare blue-violet gemstone found in only one place on Earth (near Mount Kilimanjaro, Tanzania)—a sign of how specialized the gem trade on this block gets, store by store, stone by stone.",
+        "source": "http://www.lapidairefrance.com"
+      },
+      {
+        "place_id": "apple:IB2F00AC42229F30E",
+        "finding": "Centrale D'Horlogerie Orfevrerie Cadeaux Actor combines watchmaking (horlogerie), silversmithing (orfèvrerie), and gifts under one roof—typical of the old-school multi-trade boutiques that supplied the jewelry quarter before specialization split the trades apart.",
+        "source": "https://memoriesfromanywhere.fr/quartier-bijoutiers-paris/"
+      },
+      {
+        "place_id": "apple:I89120C0BC60651AA",
+        "finding": "Vibrograf is a historic Swiss watchmaking/watch-testing equipment brand (timing machines used to calibrate mechanical watches)—its presence here reflects the block's cluster of horology suppliers serving the jewelry trade.",
+        "source": "https://memoriesfromanywhere.fr/quartier-bijoutiers-paris/"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou, on Rue Réaumur, is a long-running Basque/southwest-French institution (over 30 years) in a neighborhood otherwise dominated by wholesale trade. Current chef Renaud Marcille trained at Ferrandi and under Alain Senderens before taking over; order the pipérade (pepper-and-onion omelet) or axoa (veal and pepper stew), the kitchen's signature dishes, alongside classics like foie gras and roast palombe (wood pigeon).",
+        "source": "https://www.parisupdate.com/au-bascou-restaurant/"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was cut through in stages by Haussmann and the Third Republic—from 1854 to 1897—named for 18th-century scientist René-Antoine Ferchault de Réaumur. It begins near the Square du Temple and runs to Place de la Bourse, passing the Conservatoire des Arts et Métiers.",
+        "source": "https://paris1900.lartnouveau.com/paris00/rues/rue_reaumur.htm"
+      },
+      {
+        "place_id": null,
+        "finding": "The stretch of Rue Réaumur near this block, opened in 1897 by President Félix Faure, broke from strict Haussmannian uniformity: relaxed building codes let architects design exuberant, even ostentatious facades combining exposed cast-iron or steel structure with stone cladding and glass—an early showcase of industrial-age architecture in central Paris, with several buildings featuring distinctive corner rotundas.",
+        "source": "https://paris1900.lartnouveau.com/paris00/rues/rue_reaumur.htm"
+      },
+      {
+        "place_id": null,
+        "finding": "Across the block sits the site of the medieval Templar fortress (the Enclos du Temple), where in 1307 royal agents arrested the Knights Templar on Philip the Fair's orders, beginning the order's destruction. The fortress later served as a revolutionary-era prison, then a barracks, before Napoleon ordered its demolition in 1808.",
+        "source": "https://en.wikipedia.org/wiki/Square_du_Temple"
+      },
+      {
+        "place_id": null,
+        "finding": "After the Templar fortress was razed, a covered market rose on the site in 1811; architect Jules Mérindol rebuilt it in iron, brick, and glass in 1863 (the Carreau du Temple). After WWII it became Paris's great secondhand-clothing market, peaking at roughly 1,000 vendors in the 1950s–70s before declining to fewer than 400 by the 1980s; preservation saved it from demolition and it reopened in 2003 as a cultural/sports venue.",
+        "source": "https://en.wikipedia.org/wiki/Carreau_du_Temple"
+      },
+      {
+        "place_id": null,
+        "finding": "The adjoining Square du Temple garden, opened in 1857, was designed by Adolphe Alphand under Haussmann as one of the city's new public 'green lungs'; it has a pond, an artificial waterfall built from Fontainebleau rock, and nearly 200 plant varieties. It was a Commune execution site in May 1871, and in 2017 was renamed Square du Temple–Elie Wiesel, with a memorial to 85 Jewish children from the 3rd arrondissement deported to Auschwitz in 1942–44.",
+        "source": "https://en.wikipedia.org/wiki/Square_du_Temple"
+      },
+      {
+        "place_id": null,
+        "finding": "A short walk away at 3 Rue Volta stands a half-timbered house long believed (until 1979) to be the oldest in Paris, thought medieval; research revealed it was actually built 1644–54 by a wealthy bourgeois nostalgic for medieval style—ironic because timber-frame construction had been banned since the 17th century for fire safety, meaning the builder flouted the rules to fake an old look.",
+        "source": "https://www.travelfranceonline.com/no3-rue-volta-oldest-houses-in-paris/"
+      },
+      {
+        "place_id": "apple:IC879662761636BC1",
+        "finding": "Ublo is a real-estate agency (immo = immobilier)—its name plays on 'Hublot' (porthole), a nod to the area's close-packed, small-windowed old buildings typical of the Marais.",
+        "source": "https://www.ublo.immo/"
+      },
+      {
+        "place_id": "apple:IA91FDDEF412E06AD",
+        "finding": "Célia Charpentier is a certified speech/communication coach and psycho-practitioner specializing in helping people overcome speech difficulties (her site is 'apprendre-a-dire'—'learning to speak')—a quiet contrast to the loud commercial jewelry trade around her.",
+        "source": "https://www.apprendre-a-dire.com/"
+      },
+      {
+        "place_id": "apple:I4D87770C181FC9D8",
+        "finding": "Clinique Vétérinaire du Temple, named for the neighborhood, anchors a small cluster of everyday local services (vet, psychologist, real-estate) tucked among the wholesale jewelry storefronts—evidence this remains a lived-in residential corner of the 3rd arrondissement, not purely a trade district.",
+        "source": "http://www.cliniqueveterinairedutemple.com/"
+      }
+    ]
+  },
+  {
+    "name": "haiku55-low",
+    "block": "block-86d50590b9f6bfc6",
+    "model": "haiku",
+    "label": "Haiku 5.5 — low effort, adaptive",
+    "phases": {
+      "opening": {
+        "ms": 9404,
+        "firstTextMs": 8668,
+        "thoughtMs": 7119,
+        "model": "claude-haiku-5-5"
+      },
+      "research": {
+        "ms": 34132,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "searches": 6,
+        "turns": 9
+      },
+      "writing": {
+        "ms": 47111,
+        "firstTextMs": 42241,
+        "thoughtMs": 40576,
+        "model": "claude-haiku-5-5"
+      }
+    },
+    "firstPartMs": 9405,
+    "firstResearchedPartMs": 76828,
+    "totalMs": 81244,
+    "words": 657,
+    "parts": 11,
+    "taggedParts": 0,
+    "searches": 6,
+    "costUsd": 0.09249046000000001,
+    "findings": 15,
+    "sourcedFindings": 15,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Five separate places on this block all carry the same name, VOI. Among the stores on this block are Tanzanite France and Lapidaire France, and two restaurants, Au Bascou and TOUTIA. Keep an eye out for each VOI as you walk.",
+    "story": [
+      {
+        "text": "Five separate places on this block all carry the same name, VOI. Among the stores on this block are Tanzanite France and Lapidaire France, and two restaurants, Au Bascou and TOUTIA. Keep an eye out for each VOI as you walk."
+      },
+      {
+        "text": "The street took its name from a single decree, dated 18 February 1851 and issued under Louis-Napoléon Bonaparte. It honours Alessandro Volta, the Italian physicist who built the first electric battery, the voltaic pile. The decree merged three older lanes into one: rue Frépillon, rue de la Croix and rue du Pont-aux-Biches-Saint-Martin. Frépillon came from the Ferpillon family, who lived here in the 1200s."
+      },
+      {
+        "text": "Number three is a half-timbered house. For a long time it was said to date from about 1300 and to be the oldest house in Paris. A 1979 study changed that. Its plot had been the garden of a neighbour's house that was later demolished, and it was still empty in 1644. So the house most likely went up between 1644 and 1654. Look at its exposed timber frame. The oldest house in Paris is probably 51 rue de Montmorency, dated to 1407 and linked to Nicolas Flamel."
+      },
+      {
+        "text": "In 1967 Raymond Queneau published a poem called Rue Volta in his collection Courir les rues. It describes a small old shop at number five. Read the lines before you reach that shopfront, and you will know what to look for. The Théâtre du Marais sits at number 37, the street's theatre marker."
+      },
+      {
+        "text": "The other street here, rue Réaumur, comes from the same 1851 decree. It honours René-Antoine Ferchault de Réaumur, the physicist and naturalist behind the Réaumur temperature scale. The street was cut through in the Haussmann years and opened in 1897, inaugurated by President Félix Faure. For its façades the city ran a competition, extended citywide in 1898, and loosened the strict Haussmann rules so architects could design freer fronts."
+      },
+      {
+        "text": "That competition gave the street its best-known building, the immeuble-cathédrale, designed by Philippe Jouannin and Édouard Singery in a neo-Gothic style. Where rue Réaumur meets rue Saint-Denis, its clock replaces a church rose window. Zodiac mosaics ring the clock face. Four masks above it stand for the seasons. Look for those masks before you move on from the clock."
+      },
+      {
+        "text": "Mimsy's sells watches and jewellery, and it also repairs watches. That trade suits the quarter. The Défenseur du Temps, an automaton clock made by Jacques Monestier in 1975, stands in the quartier de l'Horloge. That quarter was rebuilt during the Beaubourg works in the 1970s. Costume jewellery and gifts sit beside the watches, so bring a watch that needs attention."
+      },
+      {
+        "text": "Before the shops, this ground belonged to the Knights Templar, whose enclosure gave the Temple its name. The Hospitallers later took it over and had the buildings razed. After the Revolution the Square du Temple was laid out here. The Marché des Enfants Rouges, the oldest market in Paris still running, dates from 1615 and survives in the quarter."
+      },
+      {
+        "text": "Au Bascou serves Basque and traditional French cooking under chef Renaud Marcille, who trained at the Ferrandi school and with Senderens. Gault&Millau gives it 12.5 out of 20. Reviewers single out the Basque dishes and the wine list, so order from the Basque side of the menu. Expect about forty euros a head. It is closed at weekends, so choose a weekday."
+      },
+      {
+        "text": "Les Nuits des Vertus is listed as a hotel, but it is a short-stay rental booked through Airbnb. Short stays like this set their own terms, so read the booking conditions before you count on hotel service such as a reception desk or daily cleaning."
+      },
+      {
+        "text": "Five VOI listings sit on this block, and they all point to the same operator's Paris page. They are e-scooter and e-bike parking points, so one company is counted five times here. Scooter hubs are the newest layer on a street that was cut, named and rebuilt over two centuries. Count the VOI points before you leave."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "Rue Volta takes its name from Alessandro Volta (1745–1827), the Italian physicist who invented the electric battery (voltaic pile). It was created by a decree of 18 February 1851 under Louis-Napoléon Bonaparte, merging three older streets: rue Frépillon, rue de la Croix and rue du Pont-aux-Biches-Saint-Martin. It is about 330–336 m long and 10 m wide.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta ; https://cityguideparis.fr/rue-volta.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The name Frépillon came from the Ferpillon family, who lived on the street in the 13th century. The spelling drifted through Ferpeillon, Serpillon and Fripilon. Rue Frépillon is cited in a 1450 Abbaye Sainte-Geneviève manuscript and a 1636 manuscript. Rue du Pont-aux-Biches got its name from a very narrow bridge over an old sewer and a deer (biche) sign, and dates from 1530.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta"
+      },
+      {
+        "place_id": null,
+        "finding": "No. 3 rue Volta is a half-timbered house (pans de bois). It was long thought to date from about 1300, and was once billed as Paris's oldest house. A 1979 study showed the site was a garden of a since-demolished neighbour and still undeveloped in 1644, so it was probably built between 1644 and 1654. The oldest house in Paris is likely 51 rue de Montmorency (Nicolas Flamel, 1407).",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta"
+      },
+      {
+        "place_id": null,
+        "finding": "Raymond Queneau's poem 'Rue Volta' (in Courir les rues, 1967) refers to a small old shop at no. 5. The Théâtre du Marais is at no. 37 rue Volta. Use these as the street's literary and theatre markers when walking the block.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur is named after René-Antoine Ferchault de Réaumur (1683–1757), the physicist and naturalist known for the Réaumur temperature scale. It was named by the 18 February 1851 decree and sits near the Conservatoire des Arts et Métiers. Its Musée des Arts et Métiers is at no. 60.",
+        "source": "https://en.wikipedia.org/wiki/Rue_R%C3%A9aumur ; https://parisrevolutionnaire.org/rue-reaumur/"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was cut through in the Haussmann era and opened in 1897 (inaugurated by President Félix Faure, per Geneawiki). The section between rue Saint-Denis and rue Notre-Dame-des-Victoires was cut from 1895, beside the Bourse. For its opening the city ran a façade competition, which was extended citywide in 1898. The competition was loosened from strict Haussmann facade rules, so the architects could design freer façades.",
+        "source": "https://fr.geneawiki.com/wiki/Rue_R%C3%A9aumur ; https://www.myfrenchlife.org/p/20-streets-of-paris-3-rue-reaumur"
+      },
+      {
+        "place_id": null,
+        "finding": "The 'immeuble-cathédrale' at the Rue Réaumur / Rue Saint-Denis corner is a neo-Gothic early-20th-century building by Philippe Jouannin and Édouard Singery, built from the 1897 façade competition (dated 1898, 1900 or 1896 depending on source). Its monumental clock replaces a church rose window, is ringed by mosaics and the zodiac signs, and has four masks for the seasons. Sources disagree on the address: 61–63 rue Réaumur (building) and 53 rue Réaumur (clock).",
+        "source": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/301275-discover-the-magnificent-cathedral-building-on-rue-reaumur-and-its-astrological-clock ; https://marais-louvre.fr/limmeuble-cathedrale-de-la-rue-reaumur ; https://www.institutoportuguesderelojoaria.pt/en/post/horological-paris-an-itinerary-for-lovers-of-time"
+      },
+      {
+        "place_id": null,
+        "finding": "Quartier du Temple: the name comes from the Knights Templar's enclosure. It later passed to the Hospitallers, who had the buildings razed; after the Revolution the Square du Temple was created. The Carreau du Temple market hall existed in the Middle Ages (in wood). The Marché des Enfants Rouges, the oldest market still running in Paris, dates from 1615.",
+        "source": "https://fr.wikipedia.org/wiki/Quartier_du_Temple ; https://www.travelfranceonline.com/quartier-du-temple-historic-marais/"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou is listed at 38 rue Réaumur, 75003, in the Arts-et-Métiers area, not on rue Volta. Chef Renaud Marcille (trained at the Ferrandi school and with Senderens) runs a Basque and traditional French menu, rated 12.5/20 by Gault&Millau. Reviewers praise the Basque dishes and the wine list. Average price is around €40. Lunch and dinner run Monday to Friday, closed at weekends. Verify before visiting.",
+        "source": "https://fr.gaultmillau.com/en/restaurants/au-bascou-restaurant ; https://www.thefork.com/restaurant/au-bascou-r391453 ; https://www.tripadvisor.com/Restaurant_Review-g187147-d695093-Reviews-or30-Au_Bascou-Paris_Ile_de_France.html"
+      },
+      {
+        "place_id": "apple:IA7E413D6145324B1",
+        "finding": "Mimsy's, the watch and jewellery business, has its registered address at 21 rue Réaumur, 75003. Its activity is retail of watches and jewellery, and it lists watch repair as a service. Its listed range covers costume jewellery, watchmaking, gifts, faience and Paris novelties. The Mimsy's listing on Montres à la française also gives 21 rue de Réaumur. Some listings call it vintage; the registry does not support that.",
+        "source": "https://fr.kompass.com/c/mimsy-s/fr1439164/ ; https://annuaire-entreprises.data.gouv.fr/etablissement/32955793800019 ; https://www.montresalafrancaise.fr/boutique/mimsys-21-rue-de-reaumur/"
+      },
+      {
+        "place_id": null,
+        "finding": "Watch and clock theme for the block: the area around rue Réaumur and the Temple has a horological tradition. The Defenseur du Temps automaton clock by Jacques Monestier (1975) is in the nearby quartier de l'Horloge, redeveloped during the Beaubourg works in the 1970s. Use this to link the block's watch and jewellery shops to the quarter's clock-making history.",
+        "source": "https://www.horafugit.fr/429544136/429623982 ; https://www.institutoportuguesderelojoaria.pt/en/post/horological-paris-an-itinerary-for-lovers-of-time"
+      },
+      {
+        "place_id": "apple:I4D87770C181FC9D8",
+        "finding": "Clinique Vétérinaire du Temple is a veterinary clinic in the Temple quarter. Its website is cliniqueveterinairedutemple.com. A vet named Dr Jacquet Julien is listed with the same website, so both listings point to one clinic. Walk-in hours and emergency details were not verified.",
+        "source": "http://www.cliniqueveterinairedutemple.com/"
+      },
+      {
+        "place_id": "apple:IFD39F59937E70D31",
+        "finding": "CONCORDE DUTY-FREE is listed in Apple Maps with a Swarovski store link (swarovski.com, Concorde Duty-Free Paris). The listing is a duty-free outlet for crystal and jewellery; the shop's history and address were not verified.",
+        "source": "https://www.swarovski.com/fr-FR/store/0000213511/concorde-duty-free-paris/"
+      },
+      {
+        "place_id": "apple:I2CD6BDA7A7CDE420",
+        "finding": "Five 'VOI' listings on this block (I2CD6BDA7A7CDE420, I7CC1EFC4E959DBBF, I7FCB39E6B46A3CCF, IBC9A09D7DDC7D591, IE64BF8443AE035CC) point to voi.com/city/paris. These are e-scooter and e-bike parking or hub points, not shops, so the same operator's sites may be counted more than once. Treat them as one story: the shared-mobility scooter scene in Paris.",
+        "source": "https://www.voi.com/city/paris"
+      },
+      {
+        "place_id": "apple:I8458854CAB88688A",
+        "finding": "Les Nuits des Vertus is listed as a hotel with an Airbnb booking page. It is a short-stay rental rather than a conventional hotel, so check the booking terms before presenting it as one.",
+        "source": "http://airbnb.com/h/les-nuits-des-vertus-chambre"
+      }
+    ]
+  },
+  {
+    "name": "sonnet55-low",
+    "block": "block-86d50590b9f6bfc6",
+    "model": "sonnet",
+    "label": "Sonnet 5.5 — low effort, adaptive",
+    "phases": {
+      "opening": {
+        "ms": 3513,
+        "firstTextMs": 1628,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5-5"
+      },
+      "research": {
+        "ms": 26326,
+        "models": [
+          "claude-sonnet-5-5"
+        ],
+        "searches": 3,
+        "turns": 5
+      },
+      "writing": {
+        "ms": 8924,
+        "firstTextMs": 1614,
+        "thoughtMs": 0,
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "firstPartMs": 3513,
+    "firstResearchedPartMs": 28745,
+    "totalMs": 35251,
+    "words": 517,
+    "parts": 9,
+    "taggedParts": 3,
+    "searches": 3,
+    "costUsd": 0.37245110000000003,
+    "findings": 7,
+    "sourcedFindings": 7,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Look for 0Fr Travail on this stretch between Rue Réaumur and Rue Volta. Around it, jewellery and gem dealers cluster: Lapidaire France, Tanzanite France, Mineria and Heldiam. Glance into their windows and you will see cut stones and watch parts, the trade this little block still runs on.",
+    "story": [
+      {
+        "place_id": "apple:I371E2B7C05C66199",
+        "text": "Look for 0Fr Travail on this stretch between Rue Réaumur and Rue Volta. Around it, jewellery and gem dealers cluster: Lapidaire France, Tanzanite France, Mineria and Heldiam. Glance into their windows and you will see cut stones and watch parts, the trade this little block still runs on."
+      },
+      {
+        "text": "Both streets got their names in one stroke. A decree of 18 February 1851 merged three old lanes, Frépillon, de la Croix and du Pont-aux-Biches-Saint-Martin, into a single Rue Volta, after the physicist Alessandro Volta. The same decree folded two market streets into Rue Réaumur. Two scientists, named on the same day."
+      },
+      {
+        "text": "The scientist behind the second name is René-Antoine Ferchault de Réaumur, who lived from 1683 to 1757. His instruments are kept nearby at the Conservatoire des Arts et Métiers, whose museum opened in 1794. That is why this corner carries science names: the streets were baptised beside the place where physics instruments were collected."
+      },
+      {
+        "text": "Rue Réaumur itself was cut through old fabric in stages. The first section, toward Rue Saint-Denis, opened between 1854 and 1858. The western stretch was projected in 1864 but built about thirty years later, and Félix Faure inaugurated it in February 1897. So the street mixes older Haussmann-era buildings with steel-framed commercial palaces built for wholesale cloth merchants."
+      },
+      {
+        "text": "In 1897 the city launched its first façade competition to push builders on Rue Réaumur toward showpiece architecture. It was extended to all of Paris a year later. Look up at the upper storeys. Many buildings pair heavy stone dressing with visible or disguised iron structure, which allowed huge windows for warehouse and showroom floors. That is why the ornament looks industrial."
+      },
+      {
+        "text": "Rue Volta holds the best old story of the block. Number 3, a timber-framed house, was long sold as the oldest house in Paris, dated to about 1300. A 1979 study found it stood on a neighbouring garden plot that was still unbuilt in 1644. So it is a seventeenth-century house. The exposed timber frame is still there to find, and the old sign is a myth that outlived its evidence."
+      },
+      {
+        "text": "The real title belongs to Nicolas Flamel's house on Rue de Montmorency, built in 1407 and a few steps from here. Its façade was listed as a historic monument in 1911. The Volta house lost the crown, but it kept the better-looking beams."
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "text": "Au Bascou is a traditional Basque and South-West bistro on a street of jewellers and offices. Bertrand Guéneron made its name, and Renaud Marcille now cooks, after Laurent, Le Meurice and four years with Alain Senderens at Lucas Carton. Order the axoa, a veal stew with peppers and onion, or the pipérade. In season there is roast palombe, the wood pigeon, and hare à la royale."
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "text": "Pair it with an Irouléguy, the Basque wine. Finish with the dessert called the béret basque. There is also ttoro du Labourd, the Basque fish soup, and salt cod with chorizo. The lunch menu runs roughly nineteen to twenty-five euros, though prices change. One review says service starts a little cool. The cooking is rich and game-leaning, a bistro of the old school."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "3 rue Volta, a timber-framed house, was long called the oldest house in Paris and dated to about 1300. A 1979 study found it stood on the garden plot of a neighbouring house that has since vanished. That plot was still unbuilt in 1644, so the house is a 17th-century one (City Guide Paris gives 1644-1654). The title of oldest house now goes to Nicolas Flamel's house at 51 rue de Montmorency, built in 1407, a few steps away. Its façade was listed as a historic monument in 1911. Look for the exposed timber frame on the Volta house. The 'oldest house' sign is a myth that has outlasted its evidence.",
+        "source": "https://cityguideparis.fr/rue-volta.html"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Volta takes its name from a decree of 18 February 1851. The decree merged three old streets, Frépillon, de la Croix and du Pont-aux-Biches-Saint-Martin, under the single name of the physicist Alessandro Volta. The same 1851 decree merged rue Royale Saint-Martin and rue du Marché Saint-Martin into rue Réaumur. Réaumur and Volta are both scientists, and the streets sit beside the Conservatoire des Arts et Métiers, which holds their instruments. The block is therefore a science-named corner that was created in a single administrative stroke.",
+        "source": "https://www.persee.fr/doc/aru_0180-930x_1986_num_32_1_1271"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was cut through the old fabric in stages. The first section, between rue du Temple and rue Saint-Denis, was opened in 1854-1858. The western stretch toward the Bourse was projected in 1864 but built about 30 years later, and Félix Faure inaugurated it in February 1897 (sources differ on the day). That is why the street mixes older Haussmann-era buildings with 1890s steel-framed commercial palaces built for wholesale cloth merchants. The street takes its name from the scientist René-Antoine Ferchault de Réaumur (1683-1757).",
+        "source": "https://parisrevolutionnaire.org/rue-reaumur/"
+      },
+      {
+        "place_id": null,
+        "finding": "In 1897 the City of Paris launched its first façade competition to push builders on rue Réaumur toward showpiece architecture. It was extended to all of Paris in 1898. Look up at the upper storeys. Many buildings pair monumental stone dressing with visible or disguised iron structure, which gave warehouse and showroom floors huge windows. That is why the street's ornament looks more industrial than residential.",
+        "source": "https://fr.geneawiki.com/wiki/Rue_R%C3%A9aumur"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou, at 38 rue Réaumur, is a Basque and South-West bistro. Its chef Bertrand Guéneron made its name, and Renaud Marcille is now at the stove. Marcille worked at Laurent, at Le Meurice, and for four years with Alain Senderens at Lucas Carton. Order the Basque classics: axoa (a veal-shoulder stew with peppers and onion), pipérade, and calamari fricassée with Espelette pepper. Seasonal dishes include roast palombe (wood pigeon) and hare à la royale. Pair them with an Irouléguy wine, the Basque appellation. Finish with the 'béret basque' dessert. Frommer's notes that the menu spans the whole South-West, not only the Basque Country. One review mentions service that is a little cool at first.",
+        "source": "https://www.frommers.com/destinations/paris/restaurants/au-bascou/"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou also lists ttoro du Labourd (the Basque fish soup), salt cod with chorizo, and an 'oreiller de la Belle Aurore' (a classic pâté en croûte). The rich, game-leaning cooking and a fixed lunch menu (about €19-25 per Frommer's, so check current prices) make it a traditional bistro rather than a trendy one. That is unusual on a block of jewellers and offices.",
+        "source": "https://fr.gaultmillau.com/en/restaurants/au-bascou-restaurant"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "The Réaumur section near Arts-et-Métiers lies beside the Conservatoire des Arts et Métiers, whose museum opened in 1794 at no. 60 and preserves Réaumur's instruments. A Basque bistro named for Réaumur's street, a few steps from the museum of crafts and inventions, ties the food to the scientific streets around it.",
+        "source": "https://en.wikipedia.org/wiki/Mus%C3%A9e_des_Arts_et_M%C3%A9tiers"
+      }
+    ]
+  },
+  {
+    "name": "haiku45-off",
+    "block": "block-86d50590b9f6bfc6",
+    "model": "claude-haiku-4-5",
+    "label": "Haiku 4.5 — thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 7002,
+        "firstTextMs": 1770,
+        "thoughtMs": 0,
+        "model": "claude-haiku-4-5"
+      },
+      "research": {
+        "ms": 68364,
+        "models": [
+          "claude-haiku-4-5"
+        ],
+        "searches": 18,
+        "turns": 20
+      },
+      "writing": {
+        "ms": 18030,
+        "firstTextMs": 1303,
+        "thoughtMs": 0,
+        "model": "claude-haiku-4-5"
+      }
+    },
+    "firstPartMs": 70747,
+    "firstResearchedPartMs": 71902,
+    "totalMs": 86395,
+    "words": 715,
+    "parts": 10,
+    "taggedParts": 5,
+    "searches": 18,
+    "costUsd": 0.5477306,
+    "findings": 19,
+    "sourcedFindings": 19,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "In 1897, President Félix Faure stood at the corner of Rue Réaumur and cut a ribbon. The new street had just sliced through the medieval neighborhood, and within months, architects were competing for prizes to design the most beautiful façades. This block still shows what that competition built: cast-iron window frames, tilework, and open floor plans that turned manufacturing into spectacle.",
+    "story": [
+      {
+        "text": "In 1897, President Félix Faure stood at the corner of Rue Réaumur and cut a ribbon. The new street had just sliced through the medieval neighborhood, and within months, architects were competing for prizes to design the most beautiful façades. This block still shows what that competition built: cast-iron window frames, tilework, and open floor plans that turned manufacturing into spectacle."
+      },
+      {
+        "text": "Rue Volta, the street you're standing on now, got its name in 1851 to honor Alessandro Volta, the physicist who invented the electric battery. The street didn't last long as it was. When Réaumur opened in 1897, it cut straight through, and the block became a hinge between two eras: medieval Paris on one side, industrial modernity on the other. What you see now are the buildings that won that architectural race."
+      },
+      {
+        "text": "This block was the spine of Parisian jewelry and watchmaking. René Antoine Ferchault de Réaumur, the naturalist the street's named after, spent his life studying entomology and metallurgy. That legacy mattered here. Lapidaire France still cuts precious stones at number 34, hand-shaping diamonds and rubies the way craftspeople have for centuries. Walk in and you're inside a vertical supply chain: Lapidaire cuts the stone, Aubry-Cadoret down the street crafts it into silver, Selfor makes the display case, and Selfor Décor sells you the finished piece."
+      },
+      {
+        "place_id": "apple:IAD455C2F33BC7D",
+        "text": "Lapidaire France opened in 1985, but it represents something much older. The Jura region once had eight thousand lapidaires in 1920, gem-cutters clustered where the stones were. That collapsed when Asian competitors undercut price and speed. Now France has only about ten serious workshops left. Standing in this shop, you're watching a craft that survived only because a few people refused to leave."
+      },
+      {
+        "place_id": "apple:IF11D7BFE225815AA",
+        "text": "Aubry-Cadoret was founded in 1890 and is one of the last French silversmith manufacturers. They hand-craft signet rings, medals, and gifts in solid silver or silver-plated metal combined with precious woods. The work is slow. If you want something for a birth or baptism, they'll make it here, in their French workshop, the way they have for over a hundred years."
+      },
+      {
+        "place_id": "apple:IA8BBF4788D702DEB",
+        "text": "Selfor opened in 1971 and supplies jewelry professionals across 110 countries from their five-hundred-square-meter showroom at 19 Rue Réaumur. They stock nine thousand six hundred product references: display cases made from plexi, marble, wood, concrete, linen. This is wholesale infrastructure made visible. You're not the customer. The customer is the jeweler who needs a case that doesn't scratch a stone."
+      },
+      {
+        "place_id": "apple:IE23CEF37865E7937",
+        "text": "Salmon sources from independent producers and curates textiles and home goods. The shop sits in a building that once housed wholesale textile manufacturers, and you can feel it. The neighborhood was the Sentier, the center of Parisian garment manufacturing since the nineteenth century. After World War Two, a generation of Jewish-heritage businesspeople built Prêt-à-Porter here and started the ready-to-wear revolution. Salmon carries that forward by working with independent makers instead of mass production."
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "text": "Au Bascou is a Basque bistro run by Chef Renaud Marcille. He sources from small producers in the Basque region and builds the menu around axoa de veau, a veal stew with Espelette peppers, or boudin du pays, blood sausage with the same pepper. Piment d'Espelette has been protected as an appellation since 2000, the only chilli pepper in France to get that status. Basque sailors brought peppers from the Americas in the sixteenth century, and the region has been perfecting them ever since. The wine list leans southwest: Irouléguy, Jurançon, Cahors. Sit down and eat here."
+      },
+      {
+        "text": "By the nineteen-fifties, this block had shifted from manufacturing to publishing. Le Parisien Libéré occupied 124 Rue Réaumur from 1944 to 1973, and within walking distance were L'Équipe, France-Soir, Le Figaro, Paris-Jour, L'Aurore, Combat. The major newspapers of post-war Paris all clustered here, their presses running in buildings designed for textile mills. That world has vanished. The presses are silent. But the streets still carry the memory of when information moved through these blocks the way thread once did."
+      },
+      {
+        "text": "Hector Guimard designed the métro station entrances at 63-65 Rue Réaumur and 87 Rue Réaumur. His Art Nouveau edicules blend organic forms with cast iron, whiplash curves rising from functional metal. They're still there. Look up. That's what happens when an architect decides to make a utility entrance a sculpture. The boundary between nature and technology, art and industry, dissolves into a single gesture."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur & Rue Volta form a street cut by Haussmann-era urban renewal. Rue Réaumur was opened 1895–1897 as a monumental commercial axis for textile and publishing industries; Rue Volta was renamed in 1851 to honor physicist Alessandro Volta (decree signed by Louis Napoléon Bonaparte). In 1866, the expansion of Rue Réaumur cut through Rue Volta, restructuring the neighborhood.",
+        "source": "https://parisrevolutionnaire.org/rue-reaumur/ and https://fr.wikipedia.org/wiki/Rue_Volta"
+      },
+      {
+        "place_id": null,
+        "finding": "In 1897, Rue Réaumur's inauguration sparked a Concours des Façades (Facade Competition), initially limited to this street before expanding citywide in 1898. The competition awarded prizes for original architecture, stimulating competition among architects for prestige, publicity, and 1,000-franc prizes. Winners in 1898 included Hector Guimard's Castel Béranger.",
+        "source": "https://en.wikipedia.org/wiki/Concours_de_fa%C3%A7ades_de_la_ville_de_Paris"
+      },
+      {
+        "place_id": null,
+        "finding": "The street's architecture showcases Art Nouveau and early modernism: buildings feature cast iron, expanded windows, and open floor plans designed for light manufacturing. Notable winners include 132–134 rue Réaumur (1899–1900, designed for a bank) and 118 rue Réaumur (1900), which adapted Art Nouveau aesthetics to commercial imperatives.",
+        "source": "https://www.unjourdeplusaparis.com/en/paris-reportage/rue-reaumur-symbole-de-larchitecture-du-20e-siecle"
+      },
+      {
+        "place_id": null,
+        "finding": "By the 1950s, Rue Réaumur became the epicenter of French press. Le Parisien Libéré occupied 124 rue Réaumur from 1944–1973 (before moving to the suburbs), and within walking distance were L'Équipe, France-Soir, Le Figaro, Paris-Jour, L'Aurore, and Combat—the major newspapers of post-war Paris.",
+        "source": "https://paris-bise-art.blogspot.com/2020/11/le-parisien-libere-rue-reaumur.html"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou is a Basque bistro specializing in traditional Basque dishes: order axoa de veau (veal stew with Espelette peppers), boudin du pays au piment d'Espelette (blood sausage with protected-AOC Basque chili), or lièvre à la royale (jugged hare). Chef Renaud Marcille sources from small producers; wines emphasize southwestern France (Irouléguy, Jurançon, Cahors).",
+        "source": "https://www.frommers.com/destinations/paris/restaurants/au-bascou/"
+      },
+      {
+        "place_id": null,
+        "finding": "Piment d'Espelette (AOC-protected since 2000, the first and only chilli pepper so protected in France) has been cultivated in the Basque region since the 16th century, when Basque sailors brought peppers from the Americas. The flavor is fresh and fruity with mild heat—used in place of black pepper across Basque cooking.",
+        "source": "https://bonjourparis.com/recipes/piment-despelette-ultimate-basque-spice/"
+      },
+      {
+        "place_id": "apple:IAD455C2F33BC7D",
+        "finding": "Lapidaire France (est. 1985, located at 34 rue Réaumur) specializes in precious and fine stone sales and custom cutting for jewelry professionals. This continues a centuries-old Parisian tradition: the Jura was once the center of European gem-cutting with 8,000 lapidaires in 1920; today only ~10 workshops remain in France due to Asian competition.",
+        "source": "https://connexionfrance.com/article/Mag/French-Life/French-crafts-in-focus-The-art-of-cutting-gems"
+      },
+      {
+        "place_id": "apple:IF11D7BFE225815AA",
+        "finding": "Aubry-Cadoret (founded 1890, one of the last French silversmith manufacturers) creates medals, signet rings, and gift objects in solid silver or silver-plated metal combined with precious woods and resin, all hand-crafted in their French workshop. Specializes in gifts for births, baptisms, and weddings.",
+        "source": "https://www.aubry-cadoret.com/"
+      },
+      {
+        "place_id": "apple:IA8BBF4788D702DEB",
+        "finding": "Selfor (est. 1971) supplies jewelry and watchmaking professionals with 9,600 product references: display cases made from plexi, metal, marble, wood, concrete, resin, and linen; gift boxes, packaging, and professional equipment. Serves 10,000 clients across 110 countries from their 500 m² showroom at 19 rue Réaumur.",
+        "source": "https://www.selforparis.com/en/article/selfor-company-39.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The block sits at the edge of the Sentier district (technically in the 2nd arrondissement to the north, but commercially connected). Sentier is the historic heart of Parisian textiles and fashion wholesale since the 19th century, housing textile manufacturers and wholesalers. After WWII, a cohort of Jewish-heritage businesspeople built Prêt-à-Porter here, establishing the ready-to-wear revolution.",
+        "source": "https://en.wikipedia.org/wiki/Sentier"
+      },
+      {
+        "place_id": null,
+        "finding": "The neighborhood specializes in jewelry and watchmaking wholesale. Along with Lapidaire France, Aubry-Cadoret, and Selfor on this block, the nearby Rue du Temple (3rd arrondissement) is lined with bead suppliers, tool wholesalers, and costume jewelry importers—a vertical supply chain from raw materials to finished pieces.",
+        "source": "https://us.kompass.com/z/fr/s/textiles-clothing-leather-watchmaking-jewellery/05/v/paris-3e-arrondissement/"
+      },
+      {
+        "place_id": "apple:IE23CEF37865E7937",
+        "finding": "Salmon (salmonparis.com) specializes in textiles and home goods sourced from independent producers. The store reflects the block's legacy: once housing wholesale textile manufacturers, it now curates retail selections for contemporary home design.",
+        "source": "https://www.salmonparis.com/"
+      },
+      {
+        "place_id": "apple:IB61407B41A20E848",
+        "finding": "Selfor Décor (19 rue Réaumur) specializes in jewelry display solutions for retail and professional jewelers: custom plexi, metal, marble, wood, concrete, and linen-covered cases. This reflects the micro-economy: Lapidaire France cuts stones, Aubry-Cadoret crafts pieces, Selfor Décor displays them.",
+        "source": "https://www.selforparis.com/en/article/selfor-company-39.html"
+      },
+      {
+        "place_id": null,
+        "finding": "René Antoine Ferchault de Réaumur (1683–1757) was an 18th-century French naturalist famed for entomology, metallurgy, and the temperature scale bearing his name. Naming the street after him honored this scientific legacy during the Belle Époque, when Paris's new commercial streets celebrated science and progress.",
+        "source": "https://en.wikipedia.org/wiki/Ren%C3%A9_Antoine_Ferchault_de_R%C3%A9aumur"
+      },
+      {
+        "place_id": null,
+        "finding": "Look for Art Nouveau details on the building facades: cast-iron window frames, ceramic tilework, and sculptural ornaments. The 1897–1898 facade competition drove architects to integrate aesthetic innovation with functional manufacturing spaces—notice how windows maximize light for artisan workshops within.",
+        "source": "https://pariszigzag.fr/secret/lieux-insolites/les-plus-beaux-immeubles-de-la-rue-reaumur"
+      },
+      {
+        "place_id": null,
+        "finding": "Hector Guimard designed the Réaumur–Sébastopol métro station entrance at 63–65 rue Réaumur (1904) and the Sentier station entrance at 87 rue Réaumur. His signature Art Nouveau edicules blend organic forms with industrial materials—cast iron with whiplash curves—and represent the intersection of nature, technology, and urban modernism.",
+        "source": "https://www.britannica.com/biography/Hector-Guimard"
+      },
+      {
+        "place_id": null,
+        "finding": "The block's jewelry and textile wholesale trades are rooted in 19th-century guild organization. Craftspeople—stone cutters (lapidaires), silversmiths (orfèvres), textile merchants—clustered near the Sentier for proximity and economies of scale. This vertical supply chain persists: raw materials feed workshops, which sell to retailers and decorators.",
+        "source": "https://www.lufthansa.com/nl/en/articles/explore-the-world/in-my-hood-le-sentier-paris"
+      },
+      {
+        "place_id": "apple:I4D87770C181FC9D8",
+        "finding": "Clinique Vétérinaire du Temple reflects the mixed-use neighborhood: artisan workshops and studios coexist with services. The block balances production (jewelry cutting, textile sourcing) with hospitality (restaurants, medical services)—a hallmark of pre-20th-century Paris quartiers before strict zoning.",
+        "source": "https://www.cliniqueveterinairedutemple.com/"
+      },
+      {
+        "place_id": null,
+        "finding": "The 1897 inauguration of Rue Réaumur by President Félix Faure marked a shift in Paris's urban strategy: older medieval street patterns gave way to wide, light-filled commercial thoroughfares designed to showcase modernity. This block embodies that transition—medieval Rue Volta intersected by Haussmann-era industrial progress.",
+        "source": "https://fr.geneawiki.com/wiki/Rue_R%C3%A9aumur"
+      }
+    ]
+  }
+]

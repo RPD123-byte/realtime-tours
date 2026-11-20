@@ -19,7 +19,13 @@ export function tileIdAt(lat: number, lng: number): string {
   return `${ix}:${iy}`;
 }
 
+const areaBounds = new Map<string, Bounds>();
+export function registerAreaBounds(id: string, bounds: Bounds) { areaBounds.set(id, bounds); }
+
 export function tileBounds(tileId: string): Bounds {
+  const area = areaBounds.get(tileId);
+  if (area) return area;
+  if (tileId.startsWith("block-")) throw new Error(`Unknown street block: ${tileId}`);
   const [ix, iy] = tileId.split(":").map(Number);
   const dLng = rowDLng(iy);
   return { south: iy * D_LAT, north: (iy + 1) * D_LAT, west: ix * dLng, east: (ix + 1) * dLng };
@@ -67,15 +73,38 @@ export type Fix = LatLng & { acc?: number | null; heading?: number | null; speed
 
 export const TRIGGER = {
   edgeM: 40, // request the neighbour when this close to an edge (spec said 20 m; 40 m gives cold tiles more lead time)
-  aheadM: [80, 160], // heading prefetch: request tiles this far ahead when moving
   maxAccM: 50, // ignore jittery fixes
   minSpeed: 0.4, // m/s; below this we don't trust heading
 };
 
+// Expected end-to-end time for discovery, research and writing. Retune when the model changes.
+// The server can override this through RESEARCH_TIME_S and advertises it in its welcome message.
+export const RESEARCH_TIME_S = 120;
+export const PREFETCH = { safetyMarginS: 30, minAheadM: 200, maxAheadM: 5000, sampleStepM: 40 };
+export function researchTimeSeconds(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 900 ? value : RESEARCH_TIME_S;
+}
+export function prefetchDistanceM(speed?: number | null, researchTimeS = RESEARCH_TIME_S): number {
+  if (speed == null || !Number.isFinite(speed) || speed < TRIGGER.minSpeed) return 0;
+  return Math.min(PREFETCH.maxAheadM, Math.max(PREFETCH.minAheadM, speed * (researchTimeSeconds(researchTimeS) + PREFETCH.safetyMarginS)));
+}
+/** GPS course predicts the path. Sample all the way to the time-based horizon, including the exact endpoint. */
+export function prefetchPoints(fix: Fix, researchTimeS = RESEARCH_TIME_S, stepM = PREFETCH.sampleStepM): LatLng[] {
+  if ((fix.acc != null && (!Number.isFinite(fix.acc) || fix.acc > TRIGGER.maxAccM)) ||
+    fix.heading == null || !Number.isFinite(fix.heading) || fix.heading < 0 || fix.heading >= 360) return [];
+  const ahead = prefetchDistanceM(fix.speed, researchTimeS);
+  if (!ahead) return [];
+  const points: LatLng[] = [];
+  const step = Number.isFinite(stepM) && stepM > 0 ? stepM : PREFETCH.sampleStepM;
+  for (let d = step; d < ahead; d += step) points.push(offset(fix, fix.heading, d));
+  points.push(offset(fix, fix.heading, ahead));
+  return points;
+}
+
 export type TileRequest = { tileId: string; priority: "high" | "normal"; reason: "current" | "edge" | "ahead" };
 
 /** Which tiles should exist on the phone for this fix. Caller de-dupes against what it already has/asked for. */
-export function tilesWanted(fix: Fix): TileRequest[] {
+export function tilesWanted(fix: Fix, researchTimeS = RESEARCH_TIME_S): TileRequest[] {
   if (fix.acc != null && fix.acc > TRIGGER.maxAccM) return [];
   const out: TileRequest[] = [];
   const seen = new Set<string>();
@@ -86,12 +115,11 @@ export function tilesWanted(fix: Fix): TileRequest[] {
     out.push({ tileId: id, priority, reason });
   };
   add(fix, "high", "current");
+  // Prepare the projected travel corridor first, so side streets do not delay blocks on the course.
+  for (const p of prefetchPoints(fix, researchTimeS)) add(p, "normal", "ahead");
   // edge + corner neighbours: probe a point just past each nearby edge
   for (const h of [0, 90, 180, 270]) add(offset(fix, h, TRIGGER.edgeM), "normal", "edge");
   for (const h of [45, 135, 225, 315]) add(offset(fix, h, TRIGGER.edgeM * Math.SQRT2 * 0.8), "normal", "edge");
-  if (fix.heading != null && fix.heading >= 0 && (fix.speed ?? 0) >= TRIGGER.minSpeed) {
-    for (const d of TRIGGER.aheadM) add(offset(fix, fix.heading, d), "normal", "ahead");
-  }
   return out;
 }
 

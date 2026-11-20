@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-20T10:17:43.787311+00:00",
+  "queue": {
+    "running": 0,
+    "queued": [],
+    "inflight": [],
+    "avgClaudeMs": 80273
+  }
+}

@@ -1,3 +1,5 @@
+import { audit } from "./audit";
+import { tileBounds, TILE_M } from "../../shared/geo";
 import { mkdirSync } from "node:fs";
 import { Database } from "bun:sqlite";
 import type { TileGuide } from "../../shared/types";
@@ -5,7 +7,7 @@ import { GUIDE_VERSION } from "../../shared/types";
 import type { OsmPlace } from "./osm";
 
 mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
-const db = new Database(new URL("../data/tours.sqlite", import.meta.url).pathname, { create: true });
+const db = new Database(process.env.TOURS_DB_PATH || new URL("../data/tours.sqlite", import.meta.url).pathname, { create: true });
 db.exec(`
 PRAGMA journal_mode = WAL;
 CREATE TABLE IF NOT EXISTS tiles (
@@ -76,6 +78,7 @@ export function getTile(tileId: string): TileRow | null {
 }
 
 export function saveDraft(tileId: string, draft: TileGuide, placesHash: string) {
+  audit("generation.draft", { tileId, bounds: tileBounds(draft.tile_id), tile_m: TILE_M, guide: draft });
   const now = Date.now();
   db.query(`INSERT INTO tiles (tile_id, status, draft_json, places_hash, created_at, updated_at)
             VALUES (?, 'draft', ?, ?, ?, ?)
@@ -87,11 +90,15 @@ export function saveDraft(tileId: string, draft: TileGuide, placesHash: string) 
 }
 
 export function saveGuide(tileId: string, guide: TileGuide, model: string, timings: object) {
+  const text = (guide.story ?? []).map(p => p.text).join(" ");
+  audit("generation.complete", { tileId, bounds: tileBounds(guide.tile_id), tile_m: TILE_M, model, timings,
+    words: text.trim() ? text.trim().split(/\s+/).length : 0, characters: text.length, guide });
   db.query(`UPDATE tiles SET status = 'ready', guide_json = ?, model = ?, timings_json = ?, error = NULL, updated_at = ? WHERE tile_id = ?`)
     .run(JSON.stringify(guide), model, JSON.stringify(timings), Date.now(), tileId);
 }
 
 export function markFailed(tileId: string, error: string) {
+  audit("generation.failed", { tileId, error });
   db.query(`UPDATE tiles SET status = 'failed', error = ?, updated_at = ? WHERE tile_id = ?`).run(error.slice(0, 2000), Date.now(), tileId);
 }
 

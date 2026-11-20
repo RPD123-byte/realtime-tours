@@ -25,6 +25,7 @@ test("the writer sees the nearby list (names only, no directions) and the stored
   expect(prompt).toContain('"There will be more action at <name>."');
   const streamed: string[] = [];
   const res = await writeNarrative("3945:30991", [place], new Map(), (p) => streamed.push(p.text), {
+    opening: false,
     search: (async () => ({ output: { findings: [] }, ms: 1 })) as any,
     stream: (async (_p: string, o: any) => { o.onText("@@ block\nA quiet block of offices.\n@@ block\nNothing to see. There will be more action at Kultorvet."); return { text: "", ms: 1 }; }) as any,
     nearby,
@@ -39,6 +40,7 @@ test("a rich block is told at length and never hands off, even if the model writ
   expect(prompt).toContain("This block has real stories");
   expect(prompt).not.toContain("There will be more action at <name>");
   const res = await writeNarrative("3946:30992", [tower], new Map(), () => {}, {
+    opening: false,
     search: (async () => ({ output: { findings: [] }, ms: 1 })) as any,
     stream: (async (_p: string, o: any) => { o.onText("@@ block\nA ramp for horses. There will be more action at Kultorvet."); return { text: "", ms: 1 }; }) as any,
     nearby,

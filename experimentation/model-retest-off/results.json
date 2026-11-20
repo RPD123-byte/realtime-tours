@@ -1,0 +1,327 @@
+[
+  {
+    "name": "haiku55-off",
+    "block": "block-0db0bb321271f112",
+    "model": "claude-haiku-5-5",
+    "label": "Haiku 5.5 — API thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 2737,
+        "firstTextMs": 1409,
+        "thoughtMs": 0,
+        "model": "claude-haiku-5-5"
+      },
+      "research": {
+        "ms": 28439,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "searches": 8,
+        "turns": 10
+      },
+      "writing": {
+        "ms": 8293,
+        "firstTextMs": 1570,
+        "thoughtMs": 0,
+        "model": "claude-haiku-5-5"
+      }
+    },
+    "firstPartMs": 2738,
+    "firstResearchedPartMs": 30381,
+    "totalMs": 36735,
+    "words": 747,
+    "parts": 13,
+    "taggedParts": 7,
+    "searches": 8,
+    "costUsd": 0.11153792,
+    "findings": 17,
+    "sourcedFindings": 17,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Réaumur–Sébastopol is one of the busiest stops on the Métro, and you'll notice two lines stacked here, Lines 3 and 4, sharing the same platform network. The station straddles the border between the 2nd and 3rd arrondissements, so it serves two worlds in one tunnel.",
+    "story": [
+      {
+        "place_id": "apple:I4F09F91DE734C1C4",
+        "text": "Réaumur–Sébastopol is one of the busiest stops on the Métro, and you'll notice two lines stacked here, Lines 3 and 4, sharing the same platform network. The station straddles the border between the 2nd and 3rd arrondissements, so it serves two worlds in one tunnel."
+      },
+      {
+        "text": "Continuing from the Métro: the Boulevard de Sébastopol above you is one of Haussmann's great cuts through old Paris. It was opened between 1854 and 1858, first called the Boulevard du Centre, and renamed after Napoleon III's victory at Sevastopol in 1855. Its 30 metre width let troops and cannons move quickly through the city. Very little had to be demolished to make way for it."
+      },
+      {
+        "text": "Rue Greneta has a disputed name. One account ties it to a bourgeois family who lived here. Another links it to the Hôpital de la Trinité, founded under Philippe-Auguste, which is why the street was once also called rue de la Trinité. Earlier forms include rue d'Arnetal and Garnetal, and in 1262 it lay outside Paris. The street as you see it was formed in 1868 from two older streets."
+      },
+      {
+        "text": "Rue Réaumur is named after René-Antoine Ferchault de Réaumur, the physicist and naturalist who studied insects and devised the Réaumur thermometric scale in 1730. The street officially opened on 10 June 1897, replacing the rue Thévenot and rue Phélipeaux. In its early decades it was a showcase of industrial Paris and it still links the Bourse with the Square du Temple."
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "text": "The Monoprix stands on the site of the Hôpital de la Trinité cemetery, a medieval burial ground. In 2006, while workers were converting the storage space, human bones came to light. Inrap excavated about 100 square metres under the store and recorded around 200 skeletons, interpreted as eight collective graves of men, women and children. Some remains were reportedly moved to the Catacombs when the cemetery closed."
+      },
+      {
+        "text": "Inrap calls the Trinité excavation the first study of a Paris hospital burial context of this kind, with Isabelle Abadie as site director. The hospital was founded in the 12th century and destroyed at the end of the 18th. Those burials sit centuries beneath the Haussmann boulevards above them, so the ground you walk on holds a medieval hospital."
+      },
+      {
+        "place_id": "apple:I4A4E08529330E112",
+        "text": "The corner building at 51 rue Réaumur and 99 boulevard de Sébastopol was the headquarters of Félix Potin, the grocery chain. Charles Lemaresquier designed it in 1910 on the site of a Félix Potin shop opened in 1860. Look at the domed corner rotunda, which Parisians call la Poivrière. The chain's stores closed in 1996 and the company was liquidated that same year."
+      },
+      {
+        "place_id": "apple:I60F3CF8DB80CB69B",
+        "text": "Quadro sells French tiles and home decor on boulevard de Sébastopol. Tiles are sold by the square metre, so measure the room before you go in."
+      },
+      {
+        "place_id": "apple:I8081974514FA441C",
+        "text": "Krorän, sometimes written Kiroran, is a halal Uyghur restaurant serving hand-pulled noodles, skewers and slow-cooked stews. It sits at 93 boulevard de Sébastopol. Its sister restaurant, Feu de Krorän, is listed separately, so check which one you are visiting before you go. Notably, the restaurant serves alcohol, which is unusual for a halal kitchen in Paris. Ask staff what they pour."
+      },
+      {
+        "place_id": "apple:I21B18BF19ECB19A0",
+        "text": "The Musée des Arts et Métiers at 60 rue Réaumur was founded in 1794 by Abbé Grégoire as a home for new inventions. In 1798 it was given the former buildings of the Priory of Saint-Martin-des-Champs. The priory church dates from the 11th and 12th centuries, and the refectory, now the library, from the 11th to 13th. Paris's public toilets are scattered along this block, so stop in one if you need it."
+      },
+      {
+        "place_id": "apple:IBDAAD8B13333C735",
+        "text": "The Vélib' Métropole station on this block lets you pick up a bike for the walk back to the Bourse or the Square du Temple. Several scooter operators also run in the area, including VOI, so you could cover the boulevard quickly."
+      },
+      {
+        "text": "The block shows three eras in one place: a medieval hospital cemetery, the Félix Potin grocery empire of the 19th and 20th centuries, and Haussmann's boulevard built over both. Much of the frontage now houses consultancies, media firms and publishers. They took over the printing and newspaper district that once defined Réaumur, and Atlantis Press and Springer Nature still keep offices here."
+      },
+      {
+        "text": "Stand at the corner of Réaumur and Sébastopol and look up at the Félix Potin rotunda. Then look down at the pavement of the Monoprix entrance. Below your feet lie the medieval Trinité burials, and above your head a grocery empire rose and fell. Two centuries of Paris sit at one corner."
+      }
+    ],
+    "research": [
+      {
+        "place_id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "finding": "The Réaumur–Sébastopol metro station sits on Line 3 and Line 4 at the border of the 2nd and 3rd arrondissements. Its name was changed to the current one on 15 October 1907, and it is named after the two streets that meet above it. Around 4.9 million passengers used it in 2013, making it the 88th busiest of 302 Métro stations.",
+        "source": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+      },
+      {
+        "place_id": "apple:I9969828AFE21B33D",
+        "finding": "Boulevard de Sébastopol was opened from 1854 to 1858 as one of Haussmann's main cuts through the old city. It was first called Boulevard du Centre, and it was renamed after Napoleon III's Crimean War victory at Sevastopol in 1855. Its 30 m width was built so that troops and cannons could move along it quickly. Little demolition was needed.",
+        "source": "https://en.wikipedia.org/wiki/Boulevard_de_S%C3%A9bastopol"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Greneta's name is disputed. One account links it to a Parisian bourgeois family who lived there. Another ties it to the Hôpital de la Trinité built under Philippe-Auguste, and the street was once also called rue de la Trinité. Earlier forms include rue d'Arnetal, Darnetal and Garnetal, and it was outside Paris in 1262. The current street was formed in 1868 from the rues du Renard-Saint-Sauveur and Beaurepaire.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Greneta"
+      },
+      {
+        "place_id": "apple:IFCCDEB81CCF892CB",
+        "finding": "Rue Réaumur is named after the physicist and naturalist René-Antoine Ferchault de Réaumur (1683–1757), who was known for his insect research and for the Réaumur thermometric scale of 1730. The street's official opening was 10 June 1897, and it replaced the rue Thévenot and rue Phélipeaux. It was once a showcase of industrial Paris and connects the Bourse with the Square du Temple.",
+        "source": "https://en.wikipedia.org/wiki/Rue_R%C3%A9aumur"
+      },
+      {
+        "place_id": "apple:I4A4E08529330E112",
+        "finding": "The Félix Potin building is the corner headquarters at 51 rue Réaumur and 99 boulevard de Sébastopol, now housing the Monoprix. It was built in 1910 to plans by Charles Lemaresquier on the site of a Félix Potin grocery opened in 1860. Locals call its domed corner rotunda 'la Poivrière'. Félix Potin's stores closed in 1996, and the chain was liquidated that year.",
+        "source": "https://www.parisladouce.com/2021/04/ancien-siege-social-de-felix-potin-51.html"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "The Monoprix occupies the former Félix Potin building on the site of the 12th-century Hôpital de la Trinité cemetery. During a storage conversion in 2006, human bones came to light. From 2015 to March 2015 (reported as January to March 2015), Inrap excavated about 100 m² under the store and recorded around 200 skeletons, interpreted as eight collective graves of men, women and children. Inrap says there is no visible trauma or disease to explain them, and some remains were reportedly moved to the Catacombs when the cemetery closed.",
+        "source": "https://www.inrap.fr/95-103-boulevard-sebastopol-1581"
+      },
+      {
+        "place_id": "apple:IC2DA12710EC3B013",
+        "finding": "The Trinité excavation is described by Inrap as the first study of a Paris hospital burial context of this kind, and its site director was Isabelle Abadie. Under the Monoprix, you are standing above a medieval hospital cemetery. The hospital itself was founded in the 12th century and destroyed at the end of the 18th century, so the burials predate the Haussmann boulevards by many centuries.",
+        "source": "https://www.futura-sciences.com/sciences/actualites/archeologie-sous-monoprix-sepultures-cimetiere-trinite-revelent-leurs-secrets-57620/"
+      },
+      {
+        "place_id": "apple:I21B18BF19ECB19A0",
+        "finding": "Paris has public toilets across the block. The Réaumur area is served by the city's network of automated and sanisette-style street toilets. The entries here are listed as Apple Maps 'Restroom' points, and some link to the SmartIDF open data set of the city's sanisettes for hours and accessibility.",
+        "source": "https://data.smartidf.services/explore/dataset/sanisettes-donnees-geographiques0/table/?flg=fr&disjunctive.type&disjunctive.statut&disjunctive.arrondissement&disjunctive.horaire&disjunctive.acces_pmr&disjunctive.relais_bebe"
+      },
+      {
+        "place_id": "apple:IBDAAD8B13333C735",
+        "finding": "Vélib' Métropole is the city's shared bike system. Its station sits on the block, so a visitor can pick up a bike for the walk back to the Bourse or the Square du Temple.",
+        "source": "https://www.velib-metropole.fr"
+      },
+      {
+        "place_id": "apple:I6F37C3CCAAA40E5E",
+        "finding": "VOI is a shared e-scooter operator. It has a Paris service area here, so an alternative is to hire a scooter for a quick trip down Boulevard de Sébastopol.",
+        "source": "https://www.voi.com/city/paris"
+      },
+      {
+        "place_id": "apple:I8081974514FA441C",
+        "finding": "Krorän (also written Kiroran) is a halal Uyghur restaurant serving hand-pulled noodles, skewers and slow-cooked stews. Listings place it at 93 boulevard de Sébastopol. It has a sister restaurant, Feu de Krorän, and a separate listing puts a similarly named one at 14 rue de Tracy, so check which one you are visiting.",
+        "source": "https://kiroran.eatbu.com/?lang=en"
+      },
+      {
+        "place_id": "apple:IF123E2185E373E28",
+        "finding": "Krorän serves alcohol alongside its halal menu, which is unusual for a halal restaurant in Paris. Ask staff about the drinks when you visit.",
+        "source": "https://www.tripadvisor.co.nz/Restaurant_Review-g187147-d24137990-Reviews-Kiroran_Restaurant_Ouighour-Paris_Ile_de_France.html"
+      },
+      {
+        "place_id": "apple:I60F3CF8DB80CB69B",
+        "finding": "Quadro is a French tiling and home-decor store on boulevard de Sébastopol with a store page for its Paris 2nd arrondissement location. Their tiles are sold by the square metre, so bring the room dimensions if you plan a purchase.",
+        "source": "https://www.quadro.fr/magasins/paris-2-75002"
+      },
+      {
+        "place_id": "apple:I21B18BF19ECB19A0",
+        "finding": "The Musée des Arts et Métiers at 60 rue Réaumur was founded in 1794 by Abbé Grégoire as a home for new inventions. In 1798 it was given the former buildings of the Priory of Saint-Martin-des-Champs. The priory church is from the 11th and 12th centuries, and the refectory, now the library, is from the 11th to 13th centuries.",
+        "source": "https://www.eutouring.com/history_prieure_saint-martin-des-champs.html"
+      },
+      {
+        "place_id": null,
+        "finding": "The Monoprix/Trinité thread connects three eras on one block: the medieval hospital cemetery, the Félix Potin grocery empire of the 19th and 20th centuries, and Haussmann's boulevard built over both. Many of the businesses listed here are offices of consultancies and media firms, which took over the 19th-century printing and newspaper district of Réaumur.",
+        "source": "https://en.wikipedia.org/wiki/Rue_R%C3%A9aumur"
+      },
+      {
+        "place_id": "apple:I3EC56899BA93A14E",
+        "finding": "Atlantis Press is an academic publisher in the Réaumur area. The block has several publishing and press offices in a row, which fits the street's 19th-century printing history. Springer Nature and Springer Healthcare France also have offices here.",
+        "source": "https://www.springernature.com/fr"
+      },
+      {
+        "place_id": "apple:IEB7B1B5B2D0A8E09",
+        "finding": "Monoprix is a French city-centre chain that began as a 1932 department-store concept. This branch is one of many inside a historic building, so the store's ground and first floors sit inside the old Félix Potin frontage.",
+        "source": "https://www.monoprix.fr/763.html"
+      }
+    ]
+  },
+  {
+    "name": "haiku55-off",
+    "block": "block-86d50590b9f6bfc6",
+    "model": "claude-haiku-5-5",
+    "label": "Haiku 5.5 — API thinking disabled",
+    "phases": {
+      "opening": {
+        "ms": 2836,
+        "firstTextMs": 1300,
+        "thoughtMs": 0,
+        "model": "claude-haiku-5-5"
+      },
+      "research": {
+        "ms": 44781,
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "searches": 9,
+        "turns": 16
+      },
+      "writing": {
+        "ms": 10392,
+        "firstTextMs": 1648,
+        "thoughtMs": 0,
+        "model": "claude-haiku-5-5"
+      }
+    },
+    "firstPartMs": 2836,
+    "firstResearchedPartMs": 47273,
+    "totalMs": 55175,
+    "words": 964,
+    "parts": 13,
+    "taggedParts": 0,
+    "searches": 9,
+    "costUsd": 0.13319771000000002,
+    "findings": 13,
+    "sourcedFindings": 13,
+    "spokenUrls": false,
+    "metaNarration": false,
+    "firstOpeningText": "Rue Réaumur and Rue Volta meet in a small block that feels like a jeweller's quarter. Look for the density of gold, watch, and stone sellers, then watch which storefronts sell something else entirely. Start at the corner and let the signs tell you the story as you walk.",
+    "story": [
+      {
+        "text": "Rue Réaumur and Rue Volta meet in a small block that feels like a jeweller's quarter. Look for the density of gold, watch, and stone sellers, then watch which storefronts sell something else entirely. Start at the corner and let the signs tell you the story as you walk."
+      },
+      {
+        "text": "Rue Réaumur and Rue Volta are two streets with very different pasts, and this small block shows both. Rue Volta was made official by Louis-Napoléon Bonaparte on 18 February 1851, when three older streets were merged into one. Its name honours Alessandro Volta, the physicist who gave us the electric battery. The ground here was once the Marais, a marsh drained by the Knights Templar and the monks of Saint-Martin-des-Champs in the thirteenth century."
+      },
+      {
+        "text": "Rue Réaumur is named after René-Antoine Ferchault de Réaumur, the naturalist who invented a temperature scale where water freezes at zero and boils at eighty degrees. His instruments are now kept in the nearby Conservatoire des Arts et Métiers. The street itself was cut during Haussmann's works between 1854 and 1858, and its last western stretch, from rue Saint-Denis, only opened in 1897. You are standing in a street that took nearly fifty years to finish."
+      },
+      {
+        "text": "Rue Volta was not always one street. It was split in two by the 1866 extension of rue Réaumur, which tore through its older lanes. Charles Marville photographed the demolitions of that period, though the exact pictures to use here should be checked before you rely on them. The rebuilding left the street with a visible seam, a reminder that the Paris you see was assembled from pieces, not planned in one go."
+      },
+      {
+        "text": "Look for the house at number 3 rue Volta. For a long time it was believed to be the oldest house in Paris, dated to about 1300. In 1979, historians found records showing the plot was still a garden in 1644. The building is actually from 1644 to 1654, a timber-framed replica built for a wealthy man who loved medieval architecture. Look for the crossed timbers, the upper floors that jut over the street, and the windows divided by stone mullions. It is a fake that became famous as the real thing."
+      },
+      {
+        "text": "The commercial life of rue Réaumur has a clear shape. Its architecture is a showcase of commercial and Art Nouveau buildings from 1895 to 1930. Numbers 61 to 63 is a neo-Gothic Art Nouveau cathedral-style building from 1898. At 124, the Art Nouveau metal structure was once the headquarters of Le Parisien libéré, from 1944 to 1973. Look up at the entrances of 116 and 101 for carved atlantes and caryatids holding up the doorways."
+      },
+      {
+        "text": "The jewellery trade on this block runs deep. The Selfor group has supplied jewellers since 1971, and its shop Selfor Décor opened in 1978 as the company's second store. They sell jewellery boxes, watch cases, display cabinets, and trays, often to the businesses on this street. So the glass cases in the windows along this stretch may well have been made or stocked here. Selfor is open Monday to Friday, nine to six."
+      },
+      {
+        "text": "Several gem dealers have worked this stretch of the street. Tanzanite France and Mineria both appear at number 28, and the registry shows that Mineria bought the business from Tanzanite France for €30,000, so the two are successor and predecessor. Heldiam is a dealer in diamonds and precious stones at number 21, and it says it reached forty-five years in business in April 2025. This is mostly a wholesale trade, so ask at the door before assuming you can go in."
+      },
+      {
+        "text": "Lapidaire France at number 34 was founded on 1 November 1985 as a dealer in precious stones and a cutting workshop. Next door, Aubry Cadoret at 32 is a silversmith and goldsmith with an artisan tradition. The stones and the silver sit next to each other on the same stretch. Aubry Cadoret is open Monday to Saturday, ten to seven, so this is a good place to check what the day's offerings are."
+      },
+      {
+        "text": "Au Bascou, at 38 rue Réaumur, is a Basque bistro run by chef Renaud Marcille. Basque cooking is rare in Paris, which makes this one of the few places to try it. The dishes people name most are the hare à la royale, the Belle Aurore pillow, and the millefeuille. Menus run around forty to forty-five euros. Hours differ between sources, so confirm them before you go."
+      },
+      {
+        "text": "The Théâtre du Marais is at 37 rue Volta, a short distance from the old house at number 3. Its history goes back to a seventeenth-century company that moved between several streets before merging into Molière's troupe, which later became part of the Comédie-Française. The modern theatre was revived in 1976 under Jacques Mauclair. It is a small house of ninety to ninety-five seats, known for comedy and experimental work."
+      },
+      {
+        "text": "The Commune of 1871 left a record along rue Réaumur. Louis Codoul, a Communard, was arrested at number 29 on 7 June 1871 and sentenced to deportation. Jacques Durand was arrested at number 90 on 25 May 1871 and taken to the rue de la Banque to be shot. Victorine Brocher-Rouchy hid at number 15 in 1872 after an informer betrayed her, was sentenced to death in absentia, and went into exile in Switzerland. Walk this street knowing that these arrests happened in ordinary buildings like the ones around you."
+      },
+      {
+        "text": "Be careful with a few entries on this block. Several listings named VOI are rental points for the e-scooter company, so don't mistake them for shops. Thibaud Appartement, Les Nuits des Vertus, and Gaulac Studios are private addresses or rentals, so don't walk in. The Clinique Vétérinaire du Temple at number 28 is a working vet clinic run by Dr Julien Jacquet and Dr Céline Molas. Call ahead before you visit."
+      }
+    ],
+    "research": [
+      {
+        "place_id": null,
+        "finding": "Rue Volta was created by decree of Louis-Napoléon Bonaparte on 18 February 1851, merging three older streets: rue Frépillon (named after the Ferpillon family, 13th century; mentioned in a 1450 manuscript and widened to 10 m by royal ordinance in 1833), rue de la Croix (opened in the 14th century, widened from 7 to 10 m in 1845), and rue du Pont-aux-Biches-Saint-Martin (name dating from 1530). The street takes its name from the physicist Alessandro Volta (1745–1827). The area is the old Marais, a marsh drained by the Knights Templar and the monks of Saint-Martin-des-Champs in the 13th century.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta ; https://www.travelfranceonline.com/no3-rue-volta-oldest-houses-in-paris/"
+      },
+      {
+        "place_id": null,
+        "finding": "Rue Réaumur was cut by Haussmann-era works between 1854 and 1858 and its final western section, from rue Saint-Denis, was only opened in 1897 (inaugurated by President Félix Faure). Its official name dates from a decree of 18 February 1851. It is named after René-Antoine Ferchault de Réaumur (1683–1757), the naturalist whose temperature scale (water freezes at 0°R, boils at 80°R) and insect studies are the origin of the name, and whose instruments are now in the nearby Conservatoire des Arts et Métiers.",
+        "source": "https://parisrevolutionnaire.org/rue-reaumur/ ; https://fr.wikipedia.org/wiki/Rue_Réaumur ; https://www.myfrenchlife.org/p/20-streets-of-paris-3-rue-reaumur"
+      },
+      {
+        "place_id": null,
+        "finding": "Note on sources: one source says rue Volta was cut by the 1866 extension of rue Réaumur and that the street was split in two; the Wikipedia-based source confirms rue Réaumur has cut rue Volta in two since 1866. The 1866 demolitions are documented in Charles Marville's photographs, but I could not retrieve the images, so verify the Marville claim before using it on air.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Volta ; https://vergue.com/post/577/Rue-Volta.html"
+      },
+      {
+        "place_id": "apple:IFD39F59937E70D31",
+        "finding": "The 3 rue Volta house is a 1644–1654 timber-framed building that was long believed to be the oldest house in Paris, dated to about 1300. In 1979 historians found documents showing the site was still a garden in 1644. It was a medieval-style replica built for a wealthy Parisian who loved medieval architecture, at a time when half-timbering had just been banned in Paris for fire risk. Look for the exposed crossed timbers, the jettied upper floors and the mullioned windows. The myth of its age is the best-known story on the street.",
+        "source": "https://www.travelfranceonline.com/no3-rue-volta-oldest-houses-in-paris/ ; https://fr.wikipedia.org/wiki/Rue_Volta"
+      },
+      {
+        "place_id": null,
+        "finding": "The Commune of 1871 left a record along rue Réaumur. Louis Codoul, a Communard, was arrested at no. 29 on 7 June 1871 and sentenced to deportation. Jacques Durand was arrested at no. 90 on 25 May 1871 and taken to rue de la Banque to be shot. Victorine Brocher-Rouchy hid at no. 15 in 1872 after a denunciation, was sentenced to death in absentia and went into exile in Switzerland. Versailles troops fired on the Fédérés from a fifth-floor window on rue Saint-Denis during the Semaine sanglante.",
+        "source": "https://parisrevolutionnaire.org/rue-reaumur/"
+      },
+      {
+        "place_id": "apple:IFD39F59937E70D31",
+        "finding": "Rue Réaumur's architecture is a showcase of 1895–1930 commercial and Art Nouveau buildings. Nos. 61–63 is a neo-Gothic Art Nouveau 'immeuble cathédrale' from 1898 by Philippe Jouannin and Édouard Singery. Nos. 116 and 101 (1897 and 1895 by Albert Walwein) have atlantes and caryatids at the entrance. No. 124 (1904, traditionally attributed to Georges Chedanne) has an Art Nouveau metal structure and was the headquarters of Le Parisien libéré from 1944 to 1973. No. 51 was the Félix Potin headquarters (1910, Charles Lemaresquier), now a Monoprix. Nos. 82–92 were the former À Réaumur department store, begun in 1896.",
+        "source": "https://fr.wikipedia.org/wiki/Rue_Réaumur"
+      },
+      {
+        "place_id": "apple:IF949CC387DAD1CB5",
+        "finding": "Au Bascou is a Basque bistro at 38 rue Réaumur, with chef Renaud Marcille. The dishes reviewers name are the hare à la royale, the Belle Aurore pillow and the millefeuille. Basque bistros in Paris are rare, so this is the one dish to order that is specific to this place. Hours conflict between sources: one lists lunch and dinner Monday to Friday, another 12:00–14:00 and 19:45–22:30. Confirm before visiting. Price is around €40–45 for a menu.",
+        "source": "https://en.resto.fr/restaurant/paris/75003-paris-3eme/2967-au-bascou/ ; https://www.thefork.com/restaurant/au-bascou-r391453 ; https://fr.gaultmillau.com/en/restaurants/au-bascou-restaurant"
+      },
+      {
+        "place_id": "apple:IA8BBF4788D702DEB",
+        "finding": "The Selfor group has three shops on rue Réaumur: Selfor at no. 20, Selfor Décor at no. 19 and Selfor+ at no. 11. The group has been a supplier to jewellers since 1971, and Selfor Décor opened in 1978 as the group's second store. They sell jewellery boxes, watch cases, glass display cases, display stands and trays to retailers and private buyers, and a bespoke display service. Hours are 9:00–18:00 Monday to Friday. This is the trade behind the street's jewellers and watchmakers: the cases in the windows across the block are likely made or stocked here.",
+        "source": "https://www.selforparis.com/en/article/selfor-company-39.html ; https://www.selforparis.com/en/article/selfor-decor-store-44.html ; https://maps.apple.com/place?place-id=IA8BBF4788D702DEB"
+      },
+      {
+        "place_id": "apple:IC5E89B00E1925354",
+        "finding": "Several gem dealers are at the Réaumur end of the block. Tanzanite France and Mineria are both listed at 28 rue Réaumur, and the registry shows that Mineria bought the business from Tanzanite France for €30,000, so they are successor and predecessor at the same address. Heldiam, a dealer in diamonds and precious stones, is at 21 rue Réaumur and says it passed 45 years in business in April 2025. The trade here is wholesale and dealing rather than retail, so ask at the door whether a visit is possible.",
+        "source": "https://rubypayeur.com/societe/mineria-894911049 ; https://www.pagesjaunes.fr/pros/05386010 ; https://www.facebook.com/p/Tanzanite-France-100066494090068/"
+      },
+      {
+        "place_id": "apple:IE23CEF37865E7937",
+        "finding": "Lapidaire France at 34 rue Réaumur was founded on 1 November 1985 as a dealer in precious and fine stones and a cutting workshop. Next door, Aubry Cadoret at 32 rue Réaumur is a silversmith and goldsmith (orfèvre) with an artisanal tradition. The two shops sit in the same stretch of the street, so the stones and the silver are close to each other. Check Aubry Cadoret's current opening hours, which their website lists as Monday to Saturday 10:00–19:00.",
+        "source": "https://annuaire-entreprises.data.gouv.fr/entreprise/lapidaire-france-333685212 ; https://www.aubry-cadoret.com/contactez-la-societe-aubry-cadoret/"
+      },
+      {
+        "place_id": "apple:I2CD6BDA7A7CDE420",
+        "finding": "The Théâtre du Marais is at 37 rue Volta, on the same street as the house at no. 3. Its history goes back to a 17th-century company (c. 1634–1673) that moved between rue de la Poterie, Vieille rue du Temple and rue Michel le Comte, and then merged into Molière's troupe, later part of the Comédie-Française. The modern theatre was revived in 1976 under Jacques Mauclair, and the venue is a 90–95-seat house known for comedy and experimental theatre. Dates vary between sources (2009, 2015 and 2020 relaunches are all mentioned), so treat the late dates with caution.",
+        "source": "https://dezede.org/lieux-et-institutions/id/12775/ ; https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_du_Marais"
+      },
+      {
+        "place_id": "apple:I4D87770C181FC9D8",
+        "finding": "Clinique Vétérinaire du Temple is listed at 28 rue Réaumur and run by Dr Julien Jacquet and Dr Céline Molas. The directories give a 1 June 2010 registration date. The name ties to the 'Temple' of the Marais and the Knights Templar, who drained the marsh. No historical account of the clinic is available online. Call ahead or check its website if you want to visit.",
+        "source": "https://veterinaires.org/75/paris/clinique-veterinaire-du-temple-dr-julien-jacquet-et-dr-celine-molas-6j0 ; https://acceslibre.beta.gouv.fr/app/75-paris/a/veterinaire/erp/clinique-veterinaire-du-temple-dr-julien-jacquet-et-dr-celine-molas/"
+      },
+      {
+        "place_id": "apple:IFD39F59937E70D31",
+        "finding": "Warning: several 'places' on this block are shared addresses or unclear, so verify before walking in. Several entries named VOI are the e-scooter operator's rental points. The Dr Jacquet Julien listing duplicates the vet clinic's website. Thibaud Appartement, Les Nuits des Vertus and Gaulac Studios are private addresses or rentals, so don't go in.",
+        "source": "https://www.voi.com/city/paris ; https://www.cliniqueveterinairedutemple.com/"
+      }
+    ]
+  }
+]

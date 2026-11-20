@@ -28,11 +28,19 @@ mock.module('react-native-executorch', () => ({
 mock.module('react-native-audio-api', () => ({ AudioContext: class {}, AudioManager: { setSystemOptions() {} } }));
 mock.module('react-native', () => ({ Platform: { OS: 'ios' }, AppState: { currentState: 'background' } }));
 mock.module('react', () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
+const { Database } = await import('bun:sqlite');
+const database = new Database(':memory:');
+mock.module('expo-sqlite', () => ({ openDatabaseSync: () => ({
+  execSync: sql => database.exec(sql),
+  runSync: (sql, ...args) => database.query(sql).run(...args),
+  getAllSync: (sql, ...args) => database.query(sql).all(...args),
+  getFirstSync: (sql, ...args) => database.query(sql).get(...args),
+}) }));
 const location = await import('../src/lib/location');
 const narrator = await import('../src/lib/narrator');
 const fix = { lat: 55.6858, lng: 12.5773, heading: 90, speed: 1.4, ts: Date.now() };
 const place = (id, distance, importance = 4, icon = 'food') => ({ id, name: id, lat: fix.lat, lng: fix.lng + distance / 62700, category: 'landmark', icon, tags: [], one_liner: '', description: '', narration: `Story of ${id}`, images: [], sources: [], importance });
-const guide = (id, places) => ({ content_version: 8, place_source: 'apple', tile_id: id, draft: false, tile_narration: '', summary: '', theme: { accent: '#FF6400', highlight: '#FFF000' }, blocks: [], places });
+const guide = (id, places) => ({ content_version: 9, place_source: 'apple', tile_id: id, draft: false, tile_narration: '', summary: '', theme: { accent: '#FF6400', highlight: '#FFF000' }, blocks: [], places });
 test('GPS still emits foreground fixes when background permission is denied', async () => {
   let received;
   const unsubscribe = location.onFix(f => { received = f; });
@@ -72,14 +80,6 @@ test('completion from an interrupted utterance cannot skip the new story', async
   expect(narrator.useNarrator().now.title).toBe('replacement');
 });
 
-const { Database } = await import('bun:sqlite');
-const database = new Database(':memory:');
-mock.module('expo-sqlite', () => ({ openDatabaseSync: () => ({
-  execSync: sql => database.exec(sql),
-  runSync: (sql, ...args) => database.query(sql).run(...args),
-  getAllSync: (sql, ...args) => database.query(sql).all(...args),
-  getFirstSync: (sql, ...args) => database.query(sql).get(...args),
-}) }));
 const cache = await import('../src/lib/cache');
 test('saved guides survive store reloads and a draft cannot overwrite a full guide', () => {
   const full = guide('offline', [place('saved', 20)]);
@@ -201,7 +201,7 @@ test('old capped caches are refreshed and a new exhaustive draft can replace an 
   cache.cacheGuide({ ...guide('version-upgrade', []), draft: true });
   expect(cache.cachedGuides().find(g => g.tile_id === 'version-upgrade').draft).toBe(true);
   cache.cacheGuide({ ...guide('version-upgrade', []), content_version: 1 });
-  expect(cache.cachedGuides().find(g => g.tile_id === 'version-upgrade').content_version).toBe(8);
+  expect(cache.cachedGuides().find(g => g.tile_id === 'version-upgrade').content_version).toBe(9);
 });
 
 test('a block narrative is told in order; where a place is goes right after its name, worked out just before it is said', async () => {
@@ -271,4 +271,13 @@ test('streamed parts play as they arrive; the quick per-place fallback waits for
   narrator.clearQueue();
   narrator.narrateFor(fix, guide('no-story', [tiered('Old Wall', 70, 'notable', 'monument')]));
   expect(narrator.useNarrator().now?.title).toBe('Old Wall');
+});
+
+test('accelerated simulation reports actual travel speed so cycling prefetch can be exercised', () => {
+  let received;
+  const unsubscribe=location.onFix(f=>{received=f;});
+  location.startSim(5);
+  location.stopSim();
+  unsubscribe();
+  expect(received.speed).toBe(7);
 });

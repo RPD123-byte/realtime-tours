@@ -3,7 +3,7 @@
 //   bun run sim                 # 1.4 m/s real time
 //   bun run sim --speed 10      # 10x faster
 //   bun run sim --url wss://<ngrok-domain>/ws
-import { COPENHAGEN_ROUTE, pointAlong, routeLength, tileIdAt, tilesWanted } from "../../shared/geo";
+import { COPENHAGEN_ROUTE, pointAlong, routeLength, tileIdAt, tilesWanted, RESEARCH_TIME_S, researchTimeSeconds } from "../../shared/geo";
 import type { ServerMsg } from "../../shared/types";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce<string[][]>((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), []));
@@ -24,15 +24,16 @@ let currentTile = "";
 
 const ws = new WebSocket(URL_);
 const t0 = Date.now();
+let researchTimeS = RESEARCH_TIME_S;
 const rel = (t: number) => ((t - t0) / 1000).toFixed(1).padStart(6) + "s";
 
 ws.onopen = () => {
-  ws.send(JSON.stringify({ t: "hello", device_id: "sim-" + Math.random().toString(36).slice(2, 6), token: process.env.TOURS_TOKEN }));
+  ws.send(JSON.stringify({ t: "hello", device_id: "sim-" + Math.random().toString(36).slice(2, 6) }));
   let walked = 0;
   const timer = setInterval(() => {
     walked += WALK * SPEED * (TICK / 1000);
     const { pos, heading, done } = pointAlong(route, walked);
-    const fix = { ...pos, acc: 8, heading, speed: WALK, ts: Date.now() };
+    const fix = { ...pos, acc: 8, heading, speed: WALK * SPEED, ts: Date.now() };
     ws.send(JSON.stringify({ t: "fix", ...fix }));
     const tile = tileIdAt(pos.lat, pos.lng);
     if (tile !== currentTile) {
@@ -43,7 +44,7 @@ ws.onopen = () => {
       console.log(`${rel(Date.now())}  ENTER ${tile.padEnd(14)} ${state}`);
       if (!f) ws.send(JSON.stringify({ t: "tile_request", tile_id: tile, priority: "high" })); // same as the app: bump on entry
     }
-    for (const r of tilesWanted(fix)) {
+    for (const r of tilesWanted(fix, researchTimeS)) {
       if (requested.has(r.tileId)) continue;
       requested.set(r.tileId, Date.now());
       ws.send(JSON.stringify({ t: "tile_request", tile_id: r.tileId, priority: r.priority }));
@@ -59,6 +60,7 @@ ws.onopen = () => {
 ws.onmessage = (ev) => {
   const m = JSON.parse(String(ev.data)) as ServerMsg;
   const now = Date.now();
+  if (m.t === "welcome") { researchTimeS = researchTimeSeconds(m.research_time_s); return; }
   if (m.t === "tile_ready") {
     const map = m.guide.draft ? firstDraft : final;
     if (!map.has(m.tile_id)) {

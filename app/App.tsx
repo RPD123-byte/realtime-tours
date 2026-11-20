@@ -12,7 +12,7 @@ import { PlaceSheet } from "./src/components/PlaceSheet";
 import { onFix, resetSim, startGps, startSim, stopGps, stopSim } from "./src/lib/location";
 import { initNarrator, narrateFor, setLevel, setRouteRequester, storyShown } from "./src/lib/narrator";
 import { levelFix, startLevel, stopLevel } from "./src/lib/levelSensor";
-import { tileIdAt } from "./shared/geo";
+
 import { connect, disconnect, getState, handleFix, requestRoute, useStore } from "./src/lib/store";
 setRouteRequester(requestRoute);
 import { PROVIDER_LABEL } from "./src/lib/mapSource";
@@ -50,8 +50,8 @@ function Main() {
     connect();
     const unsubscribe = onFix((f) => {
       if (!handleFix(f)) return;
-      levelFix(f, tileIdAt(f.lat, f.lng));
       const st = getState();
+      levelFix(f, st.tileId ?? "");
       narrateFor(f, st.tileId ? st.tiles[st.tileId]?.guide : undefined);
     });
     const subscription = AppState.addEventListener("change", (state) => {
@@ -102,7 +102,7 @@ function Main() {
         {guide ? (
           <Animated.View style={{ opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }}>
             <Blocks guide={guide} onOpen={setOpen} you={fix} />
-            <Text style={st.footer}>Places from {PROVIDER_LABEL}, facts from Wikipedia. Written by Claude.</Text>
+            <Text style={st.footer}>Places from {PROVIDER_LABEL}, facts from Wikipedia. Written by Claude.{guide.area ? " Areas © OpenStreetMap contributors." : ""}</Text>
           </Animated.View>
         ) : (
           <View style={st.empty}>

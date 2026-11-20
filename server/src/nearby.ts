@@ -59,6 +59,7 @@ async function wikiAround(lat: number, lng: number): Promise<Wiki[]> {
  */
 export async function nearbyPlaces(tileKey: string, gridId: string, own: string[] = [], { wiki = wikiAround } = {}): Promise<Nearby[]> {
   const prefix = tileKey.slice(0, tileKey.length - gridId.length);
+  if (gridId.startsWith("block-")) { const c = tileCenter(gridId); gridId = tileIdAt(c.lat, c.lng); }
   const ownNames = new Set(own.map((n) => n.toLowerCase()));
   const c = tileCenter(gridId);
   const pages = await wiki(c.lat, c.lng);

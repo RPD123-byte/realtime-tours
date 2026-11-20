@@ -1,21 +1,29 @@
+import { researchPlan } from "../../shared/researchPlan";
+import { activeAreaId, areaIdAt, areaRequests, getArea, registerAreas } from "../../shared/areas";
+import { recordDiagnostic, startDiagnostics } from "./diagnostics";
 import { cacheGuide, cachedGuides, deviceId } from "./cache";
 import Constants from "expo-constants";
 import { useSyncExternalStore } from "react";
-import { tileIdAt, tilesWanted, TRIGGER, type Fix } from "../../shared/geo";
+import { tilesWanted, TRIGGER, RESEARCH_TIME_S, researchTimeSeconds, type Fix } from "../../shared/geo";
 import type { RouteStep, ServerMsg, TileGuide, TileState } from "../../shared/types";
 import { MAP_SOURCE } from "./mapSource";
 
-const extra = (Constants.expoConfig?.extra ?? {}) as { serverUrl?: string; token?: string };
+const extra = (Constants.expoConfig?.extra ?? {}) as { serverUrl?: string };
 export const SERVER_URL = extra.serverUrl ?? "ws://localhost:8787/ws";
-const TOKEN = extra.token ?? "";
 const HTTP_BASE = SERVER_URL.replace(/^ws/, "http").replace(/\/ws$/, "");
 /** Apple Look Around snapshot of an Apple Maps place, rendered by the Mac on first request. */
 export function lookAroundUrl(placeId: string): string | undefined {
   const m = placeId.match(/^apple:([A-Za-z0-9]{6,64})$/);
-  return m ? `${HTTP_BASE}/img/apple/${m[1]}.jpg?token=${encodeURIComponent(TOKEN)}` : undefined;
+  return m ? `${HTTP_BASE}/img/apple/${m[1]}.jpg` : undefined;
 }
 let DEVICE_ID = "phone-" + Math.random().toString(36).slice(2, 12);
 let hydrated = false;
+let researchTimeS = RESEARCH_TIME_S;
+let supportsPlans = false;
+let catalogReady = false;
+let lastPlan: string[] = [];
+let catalogTimer: ReturnType<typeof setTimeout> | undefined;
+let planRetryTimer: ReturnType<typeof setTimeout> | undefined;
 const RE_REQUEST_MS = 10 * 60 * 1000;
 
 export type Conn = "connecting" | "open" | "closed";
@@ -40,6 +48,7 @@ function patchTile(id: string, p: Partial<TileInfo>) {
   set({ tiles: { ...state.tiles, [id]: { ...state.tiles[id], ...p } } });
 }
 function log(line: string) {
+  recordDiagnostic("app.log", { line, fix: state.fix, tileId: state.tileId });
   const t = new Date().toLocaleTimeString("en-GB");
   set({ log: [`${t} ${line}`, ...state.log].slice(0, 60) });
 }
@@ -55,6 +64,7 @@ let backoff = 1000;
 const sentAt = new Map<string, number>();
 
 function send(o: object): boolean {
+  recordDiagnostic("socket.send", o);
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   ws.send(JSON.stringify(o));
   return true;
@@ -65,6 +75,9 @@ let stopped = true;
 export function disconnect() {
   stopped = true;
   clearTimeout(reconnectTimer);
+  clearTimeout(catalogTimer);
+  clearTimeout(planRetryTimer); planRetryTimer = undefined;
+  lastPlan = [];
   const old = ws;
   ws = null;
   old?.close();
@@ -72,12 +85,16 @@ export function disconnect() {
 }
 
 export function connect() {
+  startDiagnostics(HTTP_BASE);
   if (!hydrated) {
     hydrated = true;
     try {
       DEVICE_ID = deviceId();
       const tiles = { ...state.tiles };
-      for (const guide of cachedGuides()) tiles[guide.tile_id] = { guide, state: guide.draft ? undefined : "cached" };
+      for (const guide of cachedGuides()) {
+        if (guide.area) registerAreas([guide.area]);
+        tiles[guide.tile_id] = { guide, state: guide.draft ? undefined : "cached" };
+      }
       set({ tiles });
     } catch { log("Local cache unavailable; guides will still work online"); }
   }
@@ -91,9 +108,13 @@ export function connect() {
     if (ws !== sock) return;
     backoff = 1000;
     set({ conn: "open" });
-    send({ t: "hello", device_id: DEVICE_ID, token: TOKEN, app_version: "0.1.0", map_source: MAP_SOURCE, tile_id: state.tileId ?? undefined });
+    supportsPlans = false; catalogReady = false; lastPlan = [];
+    send({ t: "hello", tile_plan: true, device_id: DEVICE_ID, app_version: "0.1.0", map_source: MAP_SOURCE, tile_id: state.tileId ?? undefined });
     sentAt.clear(); // re-ask for anything not final after a reconnect
-    if (state.fix) requestFor(state.fix);
+    if (state.fix) {
+      send({ t: "fix", ...state.fix });
+      requestFor(state.fix);
+    }
   };
   sock.onmessage = (ev) => {
     if (ws !== sock) return;
@@ -124,6 +145,23 @@ export function requestRoute(from: { lat: number; lng: number }, to: { lat: numb
 }
 
 function onMessage(m: ServerMsg) {
+  recordDiagnostic("socket.receive", m);
+  if (m.t === "welcome") {
+    researchTimeS = researchTimeSeconds(m.research_time_s);
+    supportsPlans = m.tile_plan === true;
+    if (supportsPlans) {
+      clearTimeout(catalogTimer);
+      catalogTimer = setTimeout(() => { catalogReady = true; if (state.fix) requestFor(state.fix); }, 1500);
+    }
+    if (state.fix) requestFor(state.fix);
+    return;
+  }
+  if (m.t === "areas") {
+    catalogReady = true; clearTimeout(catalogTimer);
+    registerAreas(m.areas);
+    if (state.fix) handleFix(state.fix, false);
+    return;
+  }
   if (m.t === "route") { routeWaiters.get(m.id)?.(m.steps); return; }
   if (m.t === "story_part") {
     // a part of the narrative, sent the moment it was written: add it so the narrator can start on it
@@ -137,6 +175,7 @@ function onMessage(m: ServerMsg) {
   }
   if (m.t === "tile_ready") {
     if ((m.guide.place_source ?? "osm") !== MAP_SOURCE) return;
+    if (m.guide.area) registerAreas([m.guide.area]);
     const prev = state.tiles[m.tile_id]?.guide;
     // a guide update sent mid-stream (the quick guide re-sent) doesn't carry the parts streamed so far: keep them
     if (prev?.streaming && !m.guide.story?.length && prev.story?.length) {
@@ -148,10 +187,16 @@ function onMessage(m: ServerMsg) {
     patchTile(m.tile_id, { guide: m.guide, state: m.guide.draft ? state.tiles[m.tile_id]?.state : "cached", readyAt: Date.now() });
     const ms = req ? Date.now() - req : 0;
     log(`${m.guide.draft ? "quick" : "full "} ${m.tile_id} in ${(ms / 1000).toFixed(1)}s (${m.guide.places.length} places)`);
+    if (supportsPlans && !m.guide.draft && state.fix) requestFor(state.fix);
   } else if (m.t === "tile_status") {
     patchTile(m.tile_id, { state: m.state, detail: m.detail, eta_s: m.eta_s });
     if (m.state === "failed") {
       sentAt.set(m.tile_id, Date.now() - RE_REQUEST_MS + 30_000);
+      if (supportsPlans && !planRetryTimer) planRetryTimer = setTimeout(() => {
+        planRetryTimer = undefined;
+        lastPlan = [];
+        if (state.fix) requestFor(state.fix);
+      }, 30_000);
       log(`failed ${m.tile_id}: ${m.detail ?? ""}`);
     }
   } else if (m.t === "error") {
@@ -161,7 +206,23 @@ function onMessage(m: ServerMsg) {
 
 // ---------------------------------------------------------------- fixes -> tile requests
 function requestFor(fix: Fix) {
-  for (const r of tilesWanted(fix)) {
+  const requests = getArea(areaIdAt(fix)) ? areaRequests(fix, fix.heading, fix.speed, state.tileId, researchTimeS)
+    .map(tileId => ({ tileId, priority: tileId === state.tileId ? "high" as const : "normal" as const })) : tilesWanted(fix, researchTimeS);
+  if (supportsPlans) {
+    if (!catalogReady || !state.tileId) return;
+    const ids = researchPlan(state.tileId, requests.map(r => r.tileId), id => {
+      const g = state.tiles[id]?.guide;
+      return !!g && !g.draft && g.discovery_complete !== false;
+    });
+    if (ids.length === lastPlan.length && ids.every((id,i) => id === lastPlan[i])) return;
+    if (send({ t: "tile_plan", tile_ids: ids })) {
+      for (const id of lastPlan) if (!ids.includes(id)) sentAt.delete(id);
+      lastPlan = ids;
+      for (const id of ids) if (!state.tiles[id]?.requestedAt) patchTile(id, { requestedAt: Date.now() });
+    }
+    return;
+  }
+  for (const r of requests) {
     const info = state.tiles[r.tileId];
     if (info?.guide && !info.guide.draft && info.guide.discovery_complete !== false) continue;
     const last = sentAt.get(r.tileId);
@@ -174,16 +235,16 @@ function requestFor(fix: Fix) {
 }
 
 let lastFixSent = 0;
-export function handleFix(fix: Fix): boolean {
+export function handleFix(fix: Fix, sendPosition = true): boolean {
   if (!Number.isFinite(fix.lat) || !Number.isFinite(fix.lng) || Math.abs(fix.lat) >= 90 || Math.abs(fix.lng) > 180 ||
     (fix.acc != null && (!Number.isFinite(fix.acc) || fix.acc > TRIGGER.maxAccM))) return false;
-  const tileId = tileIdAt(fix.lat, fix.lng);
+  const tileId = activeAreaId(fix, state.tileId);
   if (tileId !== state.tileId) {
     set({ fix, tileId, enteredAt: Date.now() });
     const info = state.tiles[tileId];
     log(`enter ${tileId} — ${info?.guide ? (info.guide.draft ? "quick guide ready" : "full guide ready") : "nothing yet"}`);
     // standing in it now: bump to high priority even if it was prefetched earlier
-    if (!info?.guide || info.guide.draft || info.guide.discovery_complete === false) {
+    if (!supportsPlans && (!info?.guide || info.guide.draft || info.guide.discovery_complete === false)) {
       if (send({ t: "tile_request", tile_id: tileId, priority: "high" })) {
         sentAt.set(tileId, Date.now());
         if (!info?.requestedAt) patchTile(tileId, { requestedAt: Date.now() });
@@ -191,7 +252,7 @@ export function handleFix(fix: Fix): boolean {
     }
   } else set({ fix });
   requestFor(fix);
-  if (Date.now() - lastFixSent > 3000) {
+  if (sendPosition && Date.now() - lastFixSent > 3000) {
     lastFixSent = Date.now();
     send({ t: "fix", lat: fix.lat, lng: fix.lng, acc: fix.acc, heading: fix.heading, speed: fix.speed, ts: fix.ts });
   }

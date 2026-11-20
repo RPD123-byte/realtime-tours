@@ -2,8 +2,6 @@ import { strict as assert } from "node:assert";
 import { placesForTile } from "../server/src/places";
 import { GUIDE_VERSION } from "../app/shared/types";
 
-const token = process.env.TOURS_TOKEN;
-assert(token, "Run with --env-file=server/.env");
 const tile = process.argv[2] ?? "3945:30992";
 const expected = await placesForTile(tile);
 assert(expected.complete, "Need fresh, complete OSM area coverage for this check");
@@ -16,7 +14,7 @@ async function phone(device: string) {
     let quick = 0;
     const timer = setTimeout(() => { ws.close(); reject(new Error("Exhaustive guide timed out")); }, 15 * 60_000);
     const fail = (error: unknown) => { clearTimeout(timer); ws.close(); reject(error); };
-    ws.onopen = () => ws.send(JSON.stringify({ t: "hello", device_id: device, token, tile_id: tile }));
+    ws.onopen = () => ws.send(JSON.stringify({ t: "hello", device_id: device, tile_id: tile }));
     ws.onmessage = ({ data }) => {
       try {
         const msg = JSON.parse(String(data));

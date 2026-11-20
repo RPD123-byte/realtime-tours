@@ -1,18 +1,21 @@
+import { claudeControls } from "./claude-controls";
 import { mkdirSync } from "node:fs";
 
 const MODEL = process.env.CLAUDE_MODEL || "sonnet";
 const WORKDIR = new URL("../data/claude-cwd", import.meta.url).pathname;
 mkdirSync(WORKDIR, { recursive: true });
 
-export type ClaudeResult = { output: any; ms: number; costUsd?: number; turns?: number; webSearches?: number };
+export type ClaudeResult = { output: any; ms: number; costUsd?: number; turns?: number; webSearches?: number; models?: string[]; thinkingTokens?: number };
 
 /** One fresh headless Claude Code session per call, using the local subscription login. */
 export async function runClaude(prompt: string, timeoutMs: number, schema: object, tools = "WebSearch,WebFetch", model = MODEL): Promise<ClaudeResult> {
   const t0 = Date.now();
+  const controls = claudeControls();
   const proc = Bun.spawn(
     [
       "claude", "-p", prompt,
       "--model", model,
+      ...controls.args,
       "--output-format", "json",
       "--json-schema", JSON.stringify(schema),
       "--tools", tools, // "" = no tools: answer from the prompt alone (fast)
@@ -22,7 +25,7 @@ export async function runClaude(prompt: string, timeoutMs: number, schema: objec
       "--no-session-persistence",
       "--disable-slash-commands",
     ],
-    { cwd: WORKDIR, stdout: "pipe", stderr: "pipe", env: { ...process.env } },
+    { cwd: WORKDIR, stdout: "pipe", stderr: "pipe", env: controls.env },
   );
   const timer = setTimeout(() => proc.kill(), timeoutMs);
   const [stdout, stderr, code] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text(), proc.exited]);
@@ -39,10 +42,10 @@ export async function runClaude(prompt: string, timeoutMs: number, schema: objec
   const output = json.structured_output ?? (typeof json.result === "string" ? JSON.parse(json.result) : null);
   if (!output) throw new Error("claude returned no structured output");
   const searches = Object.values(json.modelUsage ?? {}).reduce((n: number, m: any) => n + (m.webSearchRequests ?? 0), 0);
-  return { output, ms: Date.now() - t0, costUsd: json.total_cost_usd, turns: json.num_turns, webSearches: searches as number };
+  return { output, ms: Date.now() - t0, costUsd: json.total_cost_usd, turns: json.num_turns, webSearches: searches as number, models: Object.keys(json.modelUsage ?? {}), thinkingTokens: Object.values(json.modelUsage ?? {}).reduce((n: number, m: any) => n + (m.thinkingTokens ?? 0), 0) as number };
 }
 
-export type StreamResult = { text: string; ms: number; firstTextMs?: number; requestMs?: number; thoughtMs?: number; costUsd?: number; webSearches?: number; model?: string };
+export type StreamResult = { text: string; ms: number; firstTextMs?: number; requestMs?: number; thoughtMs?: number; costUsd?: number; webSearches?: number; model?: string; thinkingTokens?: number };
 
 /**
  * Same headless session, but streamed: onText gets the model's words as they are written, so callers can act on
@@ -51,10 +54,12 @@ export type StreamResult = { text: string; ms: number; firstTextMs?: number; req
 export async function streamClaude(prompt: string, opts: { model?: string; tools?: string; timeoutMs?: number; onText: (t: string) => void }): Promise<StreamResult> {
   const t0 = Date.now();
   const tools = opts.tools ?? "WebSearch,WebFetch";
+  const controls = claudeControls({ ...process.env, MAX_THINKING_TOKENS: "0" });
   const proc = Bun.spawn(
     [
       "claude", "-p", prompt,
       "--model", opts.model || MODEL,
+      ...controls.args,
       "--output-format", "stream-json", "--include-partial-messages", "--verbose",
       "--tools", tools,
       ...(tools ? ["--allowedTools", tools] : []),
@@ -63,8 +68,8 @@ export async function streamClaude(prompt: string, opts: { model?: string; tools
       "--no-session-persistence",
       "--disable-slash-commands",
     ],
-    // no extended thinking: it holds back the first words by ~10 s, and a story streams to someone already walking
-    { cwd: WORKDIR, stdout: "pipe", stderr: "pipe", env: { ...process.env, MAX_THINKING_TOKENS: "0" } },
+    // Request thinking off where the CLI supports it; newer adaptive-only CLI models can ignore this.
+    { cwd: WORKDIR, stdout: "pipe", stderr: "pipe", env: controls.env },
   );
   const timer = setTimeout(() => proc.kill(), opts.timeoutMs ?? 240_000);
   let text = "", firstTextMs: number | undefined, requestMs: number | undefined, thoughtMs = 0, thinkStart = 0, result: any, model: string | undefined, pending = "";
@@ -99,5 +104,5 @@ export async function streamClaude(prompt: string, opts: { model?: string; tools
     throw new Error(`claude stream failed (${code}): ${[result?.subtype, result?.api_error_status, result?.result].filter(Boolean).join(" · ").slice(0, 300) || stderr.slice(0, 300)}`);
   }
   const searches = Object.values(result.modelUsage ?? {}).reduce((n: number, m: any) => n + (m.webSearchRequests ?? 0), 0);
-  return { text, ms: Date.now() - t0, firstTextMs, requestMs, thoughtMs, costUsd: result.total_cost_usd, webSearches: searches as number, model };
+  return { text, ms: Date.now() - t0, firstTextMs, requestMs, thoughtMs, costUsd: result.total_cost_usd, webSearches: searches as number, model, thinkingTokens: Object.values(result.modelUsage ?? {}).reduce((n: number, m: any) => n + (m.thinkingTokens ?? 0), 0) as number };
 }

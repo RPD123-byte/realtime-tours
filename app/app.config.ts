@@ -3,7 +3,7 @@ import type { ExpoConfig } from "expo/config";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Server URL + token: env vars win (use them for EAS builds), else read the local server/.env for dev.
+// Server URL: env vars win (use them for EAS builds), else read the local server/.env for dev.
 function serverEnv() {
   const p = join(__dirname, "..", "server", ".env");
   if (!existsSync(p)) return {} as Record<string, string>;
@@ -49,7 +49,6 @@ const config: ExpoConfig = {
   ],
   extra: {
     serverUrl: process.env.TOURS_URL || `ws://localhost:${env.PORT || 8787}/ws`,
-    token: process.env.TOURS_TOKEN || env.TOURS_TOKEN || "",
     startSim: process.env.START_SIM === "1",
     placeProvider: process.env.PLACE_PROVIDER || "apple", // places adapter: "apple" | "osm" (shared/providers.ts)
     eas: { projectId: "eac235c8-2fd8-487e-9aa9-a80f6001bf49" },

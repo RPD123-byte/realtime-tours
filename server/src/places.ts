@@ -1,4 +1,4 @@
-import { tileBounds, type Bounds } from "../../shared/geo";
+import { tileBounds, tileCenter, tileIdAt, type Bounds } from "../../shared/geo";
 import { areaFetched, rawInBounds, saveArea } from "./db";
 import { fetchOsmArea, placesInTile, UA, type RawOsm, type OsmPlace } from "./osm";
 
@@ -7,6 +7,7 @@ const pending = new Map<string, Promise<void>>();
 const retryAfter = new Map<string, number>();
 
 function areaOf(tileId: string) {
+  if (tileId.startsWith("block-")) { const c = tileCenter(tileId); tileId = tileIdAt(c.lat, c.lng); }
   const [ix, iy] = tileId.split(":").map(Number);
   const ax = Math.floor(ix / AREA_TILES), ay = Math.floor(iy / AREA_TILES);
   const sw = tileBounds(`${ax * AREA_TILES}:${ay * AREA_TILES}`);

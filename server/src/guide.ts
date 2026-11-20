@@ -1,3 +1,4 @@
+import { getArea } from "../../shared/areas";
 import { ICON_IDS } from "../../shared/icons";
 import { tileBounds } from "../../shared/geo";
 import type { Block, GuidePlace, Icon, TileGuide } from "../../shared/types";
@@ -68,6 +69,7 @@ export function buildDraft(tileId: string, osm: OsmPlace[], enr: Map<string, Enr
   }
   return {
     tile_id: tileId, draft: true, content_version: GUIDE_VERSION,
+    area: getArea(tileId),
     summary: top.length ? `Near ${listNames(top)}.` : "A quiet block.",
     theme: { accent: "#F08A24", highlight: "#FCEFA1" },
     blocks,

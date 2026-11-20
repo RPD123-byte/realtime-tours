@@ -1,0 +1,3420 @@
+{
+  "timeline": [
+    {
+      "event": "catalog",
+      "ms": 9,
+      "areas": 64,
+      "id": "block-10ad47937028a905"
+    },
+    {
+      "event": "draft",
+      "ms": 4112,
+      "places": 133,
+      "parts": 0
+    },
+    {
+      "event": "first-part",
+      "ms": 8674,
+      "text": "Arts et Métiers is the Métro station where lines 3 and 11 cross, and the block around it is lined with Chinese restaurants. Look for Maison de Chengdu and Le Comptoir de Wuhan, two names that point to different Chinese cities, sitting within a few steps of the same station."
+    },
+    {
+      "event": "opening-replayed",
+      "ms": 8676
+    },
+    {
+      "event": "complete",
+      "ms": 75533,
+      "places": 133,
+      "parts": 12
+    }
+  ],
+  "guide": {
+    "tile_id": "block-10ad47937028a905",
+    "draft": false,
+    "content_version": 9,
+    "area": {
+      "id": "block-10ad47937028a905",
+      "name": "Rue des Vertus · Rue Réaumur · Rue Volta",
+      "polygon": [
+        {
+          "lat": 48.8643863,
+          "lng": 2.3578695
+        },
+        {
+          "lat": 48.864402,
+          "lng": 2.3579078
+        },
+        {
+          "lat": 48.8644157,
+          "lng": 2.3579286
+        },
+        {
+          "lat": 48.8644313,
+          "lng": 2.3579429
+        },
+        {
+          "lat": 48.8649162,
+          "lng": 2.358225
+        },
+        {
+          "lat": 48.8649787,
+          "lng": 2.3582579
+        },
+        {
+          "lat": 48.8652093,
+          "lng": 2.3572164
+        },
+        {
+          "lat": 48.8652296,
+          "lng": 2.3571175
+        },
+        {
+          "lat": 48.8651735,
+          "lng": 2.3570622
+        },
+        {
+          "lat": 48.8648239,
+          "lng": 2.3569117
+        },
+        {
+          "lat": 48.8647469,
+          "lng": 2.3568893
+        },
+        {
+          "lat": 48.8646381,
+          "lng": 2.3568185
+        },
+        {
+          "lat": 48.8646237,
+          "lng": 2.3568098
+        },
+        {
+          "lat": 48.8646082,
+          "lng": 2.3568061
+        },
+        {
+          "lat": 48.864596,
+          "lng": 2.3568087
+        },
+        {
+          "lat": 48.8645838,
+          "lng": 2.3568154
+        },
+        {
+          "lat": 48.8645714,
+          "lng": 2.3568289
+        },
+        {
+          "lat": 48.864563,
+          "lng": 2.356845
+        },
+        {
+          "lat": 48.8645528,
+          "lng": 2.3569024
+        },
+        {
+          "lat": 48.8643843,
+          "lng": 2.357796
+        },
+        {
+          "lat": 48.8643818,
+          "lng": 2.3578203
+        },
+        {
+          "lat": 48.8643826,
+          "lng": 2.3578448
+        }
+      ],
+      "bounds": {
+        "south": 48.8643818,
+        "north": 48.8652296,
+        "west": 2.3568061,
+        "east": 2.3582579
+      },
+      "source": "osm-streets"
+    },
+    "summary": "Near Arts et Métiers, Arrow And Beast Skateshop and Dynasty Vintage.",
+    "theme": {
+      "accent": "#F08A24",
+      "highlight": "#FCEFA1"
+    },
+    "blocks": [
+      {
+        "type": "lede",
+        "text": "Around you: Arts et Métiers, Arrow And Beast Skateshop and Dynasty Vintage.",
+        "highlight": [
+          "Arts et Métiers",
+          "Arrow And Beast Skateshop",
+          "Dynasty Vintage"
+        ]
+      },
+      {
+        "type": "carousel",
+        "title": "Worth a look",
+        "size": "large",
+        "place_ids": [
+          "apple:I61223F46ADF99363",
+          "apple:IE5E20C5EF59AF93",
+          "apple:IFD1C9D9626ACAE04",
+          "apple:IC403463475EA3EA2",
+          "apple:ID1FBC492D9FE6E6D",
+          "apple:I5B11E37B1A1A3050",
+          "apple:I7CE529F04F1DB7E4",
+          "apple:IF31C9948A0B75B85",
+          "apple:I12648CC98D430D4B",
+          "apple:IA8BBF4788D702DEB",
+          "apple:I1E8F079868C7BC67",
+          "apple:I9EE904A1E628DEE9",
+          "apple:I5891890DF8BEF750",
+          "apple:I8A7CA3B355C30788",
+          "apple:I75B0146AE5B66AAF",
+          "apple:IA7E413D6145324B1",
+          "apple:IBA07C623D8A4F9F",
+          "apple:I813933368137472",
+          "apple:IEEB03C36559BC267",
+          "apple:I47F5AD39A999A329",
+          "apple:IFFD28ED0566FDE0",
+          "apple:I2A25D9E8D621064B",
+          "apple:I9CAD879B4C937EE1",
+          "apple:IEE93A62D10C4F36D",
+          "apple:I2366E97254E34340",
+          "apple:I78ECE01465C4C322",
+          "apple:I931F4AB1C117570E",
+          "apple:IFD71F743FB73C4ED",
+          "apple:I3246DA501C6C5056",
+          "apple:I6D4212A109041DBC",
+          "apple:IFD39F59937E70D31",
+          "apple:I37D202CF78A88EEF",
+          "apple:IDF5CC083A5698E5D",
+          "apple:ID5F06F3AF878CAC3",
+          "apple:IDA19F9A5714A52C1",
+          "apple:I19308BD60FF3BAFC",
+          "apple:IBA06AE0CADEC5FE3",
+          "apple:IC80961E33F5D1C26",
+          "apple:I5D29DCED3BED3860",
+          "apple:I8458854CAB88688A",
+          "apple:I4C38626B14A4C389",
+          "apple:I86EF03704EB02C18",
+          "apple:IA29799AA254BAC25",
+          "apple:I9A4BE91E227302F5",
+          "apple:I7CC1E7B40596EC0A",
+          "apple:ID426CEC608F47A07",
+          "apple:I79DC2D6E6D5DC453",
+          "apple:IC4A77077FE43A73E",
+          "apple:IB5A5AEC956A92172",
+          "apple:I1F6E1A95C24D24C7",
+          "apple:I7877D35183F65ED9",
+          "apple:I1C8ECB4F4CDBA2AC",
+          "apple:IA422488E9D98DD34",
+          "apple:I78276B882E89C02D",
+          "apple:I88C9442B759CB81F",
+          "apple:I18C5DF7213C7B6F7",
+          "apple:11 typical parisian studiole maraisbeaubourgac:48.864346:2.357955",
+          "apple:2 rooms design arts and crafts:48.864857:2.358333",
+          "apple:IB67F2B7C80D582B9",
+          "apple:IC07BA95BF8B56D1B",
+          "apple:I8140BC24F663583D",
+          "apple:I67D3525BA2DBF1FF",
+          "apple:appart sur les toits de paris - arts et métiers:48.86491:2.356824",
+          "apple:appartement center of marais - one-bedroom apartment:48.865059:2.3573",
+          "apple:IE673ED3E6EC81557",
+          "apple:charmant studio paris 3 marais - one-bedroom apartment:48.864748:2.3579461",
+          "apple:ID461CBD3C3D43E13",
+          "apple:I3951FB079FE46F11",
+          "apple:I3E13A04BED745A33",
+          "apple:I3CFB52339E6D0C9C",
+          "apple:I9C6976A4126F099F",
+          "apple:IAE70746727190812",
+          "apple:heart of le marais - entire place:48.864494:2.358089",
+          "apple:IA7B96FF64F462872",
+          "apple:ID863F3675D2FD505",
+          "apple:I4327D2A724374FD0",
+          "apple:I769F451A4D42C027",
+          "apple:I352D39787A61EA26",
+          "apple:lavie maison - comfortable studio near the marais - apartment:48.86491:2.35682",
+          "apple:I709C6DE96E9D460B",
+          "apple:IF7C274BE12976395",
+          "apple:IC2F81FF807BC5DBE",
+          "apple:luxurious apartment in the center of paris, near metro, attractions, restaurants:48.86446:2.3580016",
+          "apple:I84214AFEE7CFDCE2",
+          "apple:I992B61C9EC25B0C4",
+          "apple:IB759F3D05B7D6068",
+          "apple:IC088B8252AA83E31",
+          "apple:I176B12F5A60C708D",
+          "apple:IF175B61FE125812C",
+          "apple:I2C997536E59B0A7D",
+          "apple:ID3EE8B0F916CA798",
+          "apple:IBF18B1505D47BFEE",
+          "apple:IA5CA354C364994DF",
+          "apple:IDE8C11F5D95FC29F",
+          "apple:IA12E6F5E0236257A",
+          "apple:splendeur de 187m climatisé au cœur de paris:48.864365:2.358041",
+          "apple:ICAD51D7A0326A927",
+          "apple:IF0A6FFB619BD40B9",
+          "apple:I1D6BCCDBA753AEEE",
+          "apple:I79D23A1D35D0DE5C",
+          "apple:welcome to our cosy studio in the marais:48.864849:2.35702",
+          "apple:I1B1861C13A2EABBA",
+          "apple:I4BFC23BA39A509CB",
+          "apple:I7FCB39E6B46A3CCF"
+        ]
+      },
+      {
+        "type": "carousel",
+        "title": "Eat and drink",
+        "size": "small",
+        "place_ids": [
+          "apple:I5A92A358917B4C5E",
+          "apple:I62989E7E84AB4324",
+          "apple:IA018FC435D174743",
+          "apple:I4EA71EFD0C7B51C",
+          "apple:I7C802608DFBFABCF",
+          "apple:I1D6CA73482B14F1",
+          "apple:IE44DD9DDF868286D",
+          "apple:I21EFB37C7C48811B",
+          "apple:I3C1F7B867ACC768F",
+          "apple:IA718D34381C04083",
+          "apple:I79D98865873030D2",
+          "apple:IEE507CBB90E5974D",
+          "apple:IF15CFE781E0D9E1C",
+          "apple:I7DBDBF5E078B4C13",
+          "apple:IEB8F0B8AEB094C43",
+          "apple:IBD1F5E1D1F295633",
+          "apple:IAD229C1B1AAA9741",
+          "apple:I8020637673F14D92",
+          "apple:I67B15506EF5A3D5D",
+          "apple:ID9A7D9D5D00B4BE5",
+          "apple:I4B6935317B108662",
+          "apple:I2B2C05F10506B0F3",
+          "apple:I56004CC290CAC5A9",
+          "apple:I37DCBF9EA4ED71BC",
+          "apple:IB62FD085F6FA1C31",
+          "apple:ICB9A11F8ACCD22F2",
+          "apple:IDC772FC6FAE4DAAB",
+          "apple:I1C7E13BF9FA90A39",
+          "apple:I81B2460BE960A14F"
+        ]
+      },
+      {
+        "type": "map",
+        "title": "On the map",
+        "place_ids": [
+          "apple:I61223F46ADF99363",
+          "apple:I5A92A358917B4C5E",
+          "apple:I62989E7E84AB4324",
+          "apple:IA018FC435D174743",
+          "apple:I4EA71EFD0C7B51C",
+          "apple:I7C802608DFBFABCF",
+          "apple:I1D6CA73482B14F1",
+          "apple:IE44DD9DDF868286D",
+          "apple:I21EFB37C7C48811B",
+          "apple:I3C1F7B867ACC768F",
+          "apple:IA718D34381C04083",
+          "apple:I79D98865873030D2",
+          "apple:IEE507CBB90E5974D",
+          "apple:IF15CFE781E0D9E1C",
+          "apple:I7DBDBF5E078B4C13",
+          "apple:IEB8F0B8AEB094C43",
+          "apple:IBD1F5E1D1F295633",
+          "apple:IAD229C1B1AAA9741",
+          "apple:I8020637673F14D92",
+          "apple:I67B15506EF5A3D5D",
+          "apple:ID9A7D9D5D00B4BE5",
+          "apple:I4B6935317B108662",
+          "apple:I2B2C05F10506B0F3",
+          "apple:I56004CC290CAC5A9",
+          "apple:I37DCBF9EA4ED71BC",
+          "apple:IB62FD085F6FA1C31",
+          "apple:ICB9A11F8ACCD22F2",
+          "apple:IDC772FC6FAE4DAAB",
+          "apple:I1C7E13BF9FA90A39",
+          "apple:I81B2460BE960A14F",
+          "apple:IE5E20C5EF59AF93",
+          "apple:IFD1C9D9626ACAE04",
+          "apple:IC403463475EA3EA2",
+          "apple:ID1FBC492D9FE6E6D",
+          "apple:I5B11E37B1A1A3050",
+          "apple:I7CE529F04F1DB7E4",
+          "apple:IF31C9948A0B75B85",
+          "apple:I12648CC98D430D4B",
+          "apple:IA8BBF4788D702DEB",
+          "apple:I1E8F079868C7BC67",
+          "apple:I9EE904A1E628DEE9",
+          "apple:I5891890DF8BEF750",
+          "apple:I8A7CA3B355C30788",
+          "apple:I75B0146AE5B66AAF",
+          "apple:IA7E413D6145324B1",
+          "apple:IBA07C623D8A4F9F",
+          "apple:I813933368137472",
+          "apple:IEEB03C36559BC267",
+          "apple:I47F5AD39A999A329",
+          "apple:IFFD28ED0566FDE0",
+          "apple:I2A25D9E8D621064B",
+          "apple:I9CAD879B4C937EE1",
+          "apple:IEE93A62D10C4F36D",
+          "apple:I2366E97254E34340",
+          "apple:I78ECE01465C4C322",
+          "apple:I931F4AB1C117570E",
+          "apple:IFD71F743FB73C4ED",
+          "apple:I3246DA501C6C5056",
+          "apple:I6D4212A109041DBC",
+          "apple:IFD39F59937E70D31",
+          "apple:I37D202CF78A88EEF",
+          "apple:IDF5CC083A5698E5D",
+          "apple:ID5F06F3AF878CAC3",
+          "apple:IDA19F9A5714A52C1",
+          "apple:I19308BD60FF3BAFC",
+          "apple:IBA06AE0CADEC5FE3",
+          "apple:IC80961E33F5D1C26",
+          "apple:I5D29DCED3BED3860",
+          "apple:I8458854CAB88688A",
+          "apple:I4C38626B14A4C389",
+          "apple:I86EF03704EB02C18",
+          "apple:IA29799AA254BAC25",
+          "apple:I9A4BE91E227302F5",
+          "apple:I7CC1E7B40596EC0A",
+          "apple:ID426CEC608F47A07",
+          "apple:I79DC2D6E6D5DC453",
+          "apple:IC4A77077FE43A73E",
+          "apple:IB5A5AEC956A92172",
+          "apple:I1F6E1A95C24D24C7",
+          "apple:I7877D35183F65ED9",
+          "apple:I1C8ECB4F4CDBA2AC",
+          "apple:IA422488E9D98DD34",
+          "apple:I78276B882E89C02D",
+          "apple:I88C9442B759CB81F",
+          "apple:I18C5DF7213C7B6F7",
+          "apple:11 typical parisian studiole maraisbeaubourgac:48.864346:2.357955",
+          "apple:2 rooms design arts and crafts:48.864857:2.358333",
+          "apple:IB67F2B7C80D582B9",
+          "apple:IC07BA95BF8B56D1B",
+          "apple:I8140BC24F663583D",
+          "apple:I67D3525BA2DBF1FF",
+          "apple:appart sur les toits de paris - arts et métiers:48.86491:2.356824",
+          "apple:appartement center of marais - one-bedroom apartment:48.865059:2.3573",
+          "apple:IE673ED3E6EC81557",
+          "apple:charmant studio paris 3 marais - one-bedroom apartment:48.864748:2.3579461",
+          "apple:ID461CBD3C3D43E13",
+          "apple:I3951FB079FE46F11",
+          "apple:I3E13A04BED745A33",
+          "apple:I3CFB52339E6D0C9C",
+          "apple:I9C6976A4126F099F",
+          "apple:IAE70746727190812",
+          "apple:heart of le marais - entire place:48.864494:2.358089",
+          "apple:IA7B96FF64F462872",
+          "apple:ID863F3675D2FD505",
+          "apple:I4327D2A724374FD0",
+          "apple:I769F451A4D42C027",
+          "apple:I352D39787A61EA26",
+          "apple:lavie maison - comfortable studio near the marais - apartment:48.86491:2.35682",
+          "apple:I709C6DE96E9D460B",
+          "apple:IF7C274BE12976395",
+          "apple:IC2F81FF807BC5DBE",
+          "apple:luxurious apartment in the center of paris, near metro, attractions, restaurants:48.86446:2.3580016",
+          "apple:I84214AFEE7CFDCE2",
+          "apple:I992B61C9EC25B0C4",
+          "apple:IB759F3D05B7D6068",
+          "apple:IC088B8252AA83E31",
+          "apple:I176B12F5A60C708D",
+          "apple:IF175B61FE125812C",
+          "apple:I2C997536E59B0A7D",
+          "apple:ID3EE8B0F916CA798",
+          "apple:IBF18B1505D47BFEE",
+          "apple:IA5CA354C364994DF",
+          "apple:IDE8C11F5D95FC29F",
+          "apple:IA12E6F5E0236257A",
+          "apple:splendeur de 187m climatisé au cœur de paris:48.864365:2.358041",
+          "apple:ICAD51D7A0326A927",
+          "apple:IF0A6FFB619BD40B9",
+          "apple:I1D6BCCDBA753AEEE",
+          "apple:I79D23A1D35D0DE5C",
+          "apple:welcome to our cosy studio in the marais:48.864849:2.35702",
+          "apple:I1B1861C13A2EABBA",
+          "apple:I4BFC23BA39A509CB",
+          "apple:I7FCB39E6B46A3CCF"
+        ]
+      }
+    ],
+    "tile_narration": "You're near Arts et Métiers, Arrow And Beast Skateshop and Dynasty Vintage.",
+    "places": [
+      {
+        "id": "apple:I61223F46ADF99363",
+        "name": "Arts et Métiers",
+        "lat": 48.865192,
+        "lng": 2.356939,
+        "category": "Public transport",
+        "icon": "pin",
+        "tags": [
+          "Public transport"
+        ],
+        "one_liner": "Paris Métro station",
+        "description": "Arts et Métiers is a station on lines 3 and 11 of the Paris Metro.  It is located in the 3rd arrondissement.",
+        "narration": "Arts et Métiers is a station on lines 3 and 11 of the Paris Metro.  It is located in the 3rd arrondissement.",
+        "images": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Station%20Arts%20M%C3%A9tiers%20M%C3%A9tro%20Paris%20Ligne%2011%20-%20Paris%20III%20(FR75)%20-%202022-06-24%20-%202.jpg?width=900",
+            "credit": "Wikimedia Commons"
+          }
+        ],
+        "sources": [
+          "https://en.wikipedia.org/wiki/Arts_et_M%C3%A9tiers_station",
+          "https://maps.apple.com/?ll=48.865192,2.356939&q=Arts%20et%20M%C3%A9tiers"
+        ],
+        "importance": 5,
+        "notability": 60,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I5A92A358917B4C5E",
+        "name": "Bistrotier du coin by Le Lafon",
+        "lat": 48.865126,
+        "lng": 2.3571523,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Bistrotier du coin by Le Lafon is listed in Apple Maps as restaurant.",
+        "narration": "Bistrotier du coin by Le Lafon. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865126,2.3571523&q=Bistrotier%20du%20coin%20by%20Le%20Lafon"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I62989E7E84AB4324",
+        "name": "Bo Bun",
+        "lat": 48.8650453,
+        "lng": 2.3570982,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Bo Bun is listed in Apple Maps as restaurant.",
+        "narration": "Bo Bun. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650453,2.3570982&q=Bo%20Bun"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA018FC435D174743",
+        "name": "Chez XU",
+        "lat": 48.8649856,
+        "lng": 2.3569221,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Chez XU is listed in Apple Maps as restaurant.",
+        "narration": "Chez XU. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649856,2.3569221&q=Chez%20XU"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I4EA71EFD0C7B51C",
+        "name": "Horiz",
+        "lat": 48.8645925,
+        "lng": 2.3569728,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Horiz is listed in Apple Maps as restaurant.",
+        "narration": "Horiz. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645925,2.3569728&q=Horiz"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7C802608DFBFABCF",
+        "name": "L'Étoile Berbère",
+        "lat": 48.8643175,
+        "lng": 2.3579035,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "L'Étoile Berbère is listed in Apple Maps as restaurant.",
+        "narration": "L'Étoile Berbère. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8643175,2.3579035&q=L'%C3%89toile%20Berb%C3%A8re"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1D6CA73482B14F1",
+        "name": "le lac de l'ouest",
+        "lat": 48.8649028,
+        "lng": 2.3568098,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "le lac de l'ouest is listed in Apple Maps as restaurant.",
+        "narration": "le lac de l'ouest. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649028,2.3568098&q=le%20lac%20de%20l'ouest"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IE44DD9DDF868286D",
+        "name": "Le Temple Celeste",
+        "lat": 48.8650558,
+        "lng": 2.3569523,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Le Temple Celeste is listed in Apple Maps as restaurant.",
+        "narration": "Le Temple Celeste. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650558,2.3569523&q=Le%20Temple%20Celeste"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I21EFB37C7C48811B",
+        "name": "Les Chartrons",
+        "lat": 48.8644408,
+        "lng": 2.3577592,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Les Chartrons is listed in Apple Maps as restaurant.",
+        "narration": "Les Chartrons. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644408,2.3577592&q=Les%20Chartrons"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I3C1F7B867ACC768F",
+        "name": "Maison de Chengdu",
+        "lat": 48.8649248,
+        "lng": 2.3570316,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Maison de Chengdu is listed in Apple Maps as restaurant.",
+        "narration": "Maison de Chengdu. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649248,2.3570316&q=Maison%20de%20Chengdu"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA718D34381C04083",
+        "name": "Restaurant Emeraude Au Maire",
+        "lat": 48.8645098,
+        "lng": 2.3577419,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Restaurant Emeraude Au Maire is listed in Apple Maps as restaurant.",
+        "narration": "Restaurant Emeraude Au Maire. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645098,2.3577419&q=Restaurant%20Emeraude%20Au%20Maire"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I79D98865873030D2",
+        "name": "Restaurant Émeraude AU MAIRE",
+        "lat": 48.864475,
+        "lng": 2.357819,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Restaurant Émeraude AU MAIRE is listed in Apple Maps as restaurant.",
+        "narration": "Restaurant Émeraude AU MAIRE. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864475,2.357819&q=Restaurant%20%C3%89meraude%20AU%20MAIRE"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IEE507CBB90E5974D",
+        "name": "Shodai Matcha",
+        "lat": 48.8649296,
+        "lng": 2.3568987,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Shodai Matcha is listed in Apple Maps as restaurant.",
+        "narration": "Shodai Matcha. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649296,2.3568987&q=Shodai%20Matcha"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IF15CFE781E0D9E1C",
+        "name": "Supermarche Volta",
+        "lat": 48.8645501,
+        "lng": 2.3571496,
+        "category": "Food market",
+        "icon": "food",
+        "tags": [
+          "Food market"
+        ],
+        "one_liner": "Food market",
+        "description": "Supermarche Volta is listed in Apple Maps as food market.",
+        "narration": "Supermarche Volta. Food market.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645501,2.3571496&q=Supermarche%20Volta"
+        ],
+        "importance": 2,
+        "notability": 10,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7DBDBF5E078B4C13",
+        "name": "Tango",
+        "lat": 48.8645228,
+        "lng": 2.3568588,
+        "category": "Nightlife",
+        "icon": "bar",
+        "tags": [
+          "Nightlife"
+        ],
+        "one_liner": "Nightlife",
+        "description": "Tango is listed in Apple Maps as nightlife.",
+        "narration": "Tango. Nightlife.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645228,2.3568588&q=Tango"
+        ],
+        "importance": 2,
+        "notability": 9,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IEB8F0B8AEB094C43",
+        "name": "Arui",
+        "lat": 48.864819,
+        "lng": 2.357083,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Arui is listed in Apple Maps as restaurant.",
+        "narration": "Arui. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864819,2.357083&q=Arui"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IBD1F5E1D1F295633",
+        "name": "Ben Thanh",
+        "lat": 48.8647227,
+        "lng": 2.3579932,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Ben Thanh is listed in Apple Maps as restaurant.",
+        "narration": "Ben Thanh. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647227,2.3579932&q=Ben%20Thanh"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IAD229C1B1AAA9741",
+        "name": "Bistrotier du coin by Le Lafon",
+        "lat": 48.8650964,
+        "lng": 2.3572942,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Bistrotier du coin by Le Lafon is listed in Apple Maps as restaurant.",
+        "narration": "Bistrotier du coin by Le Lafon. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650964,2.3572942&q=Bistrotier%20du%20coin%20by%20Le%20Lafon"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I8020637673F14D92",
+        "name": "Cai Lin Ji",
+        "lat": 48.865126,
+        "lng": 2.3571523,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Cai Lin Ji is listed in Apple Maps as restaurant.",
+        "narration": "Cai Lin Ji. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865126,2.3571523&q=Cai%20Lin%20Ji"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I67B15506EF5A3D5D",
+        "name": "confiserie",
+        "lat": 48.86491,
+        "lng": 2.356824,
+        "category": "Food market",
+        "icon": "food",
+        "tags": [
+          "Food market"
+        ],
+        "one_liner": "Food market",
+        "description": "confiserie is listed in Apple Maps as food market.",
+        "narration": "confiserie. Food market.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86491,2.356824&q=confiserie"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "notable",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID9A7D9D5D00B4BE5",
+        "name": "Double V",
+        "lat": 48.8649686,
+        "lng": 2.3575372,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Double V is listed in Apple Maps as restaurant.",
+        "narration": "Double V. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649686,2.3575372&q=Double%20V"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I4B6935317B108662",
+        "name": "Jun",
+        "lat": 48.864865,
+        "lng": 2.356852,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Jun is listed in Apple Maps as restaurant.",
+        "narration": "Jun. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864865,2.356852&q=Jun"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I2B2C05F10506B0F3",
+        "name": "L'Auberge de Chine",
+        "lat": 48.864481,
+        "lng": 2.3579145,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "L'Auberge de Chine is listed in Apple Maps as restaurant.",
+        "narration": "L'Auberge de Chine. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864481,2.3579145&q=L'Auberge%20de%20Chine"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I56004CC290CAC5A9",
+        "name": "Lao Bian Raviolis",
+        "lat": 48.865009,
+        "lng": 2.357108,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Lao Bian Raviolis is listed in Apple Maps as restaurant.",
+        "narration": "Lao Bian Raviolis. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865009,2.357108&q=Lao%20Bian%20Raviolis"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I37DCBF9EA4ED71BC",
+        "name": "Le Comptoir de Wuhan",
+        "lat": 48.8650964,
+        "lng": 2.3572942,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Le Comptoir de Wuhan is listed in Apple Maps as restaurant.",
+        "narration": "Le Comptoir de Wuhan. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650964,2.3572942&q=Le%20Comptoir%20de%20Wuhan"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IB62FD085F6FA1C31",
+        "name": "MCS Fruits",
+        "lat": 48.8648242,
+        "lng": 2.3567766,
+        "category": "Food market",
+        "icon": "food",
+        "tags": [
+          "Food market"
+        ],
+        "one_liner": "Food market",
+        "description": "MCS Fruits is listed in Apple Maps as food market.",
+        "narration": "MCS Fruits. Food market.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648242,2.3567766&q=MCS%20Fruits"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ICB9A11F8ACCD22F2",
+        "name": "MCS Fruits",
+        "lat": 48.8648041,
+        "lng": 2.3567866,
+        "category": "Food market",
+        "icon": "food",
+        "tags": [
+          "Food market"
+        ],
+        "one_liner": "Food market",
+        "description": "MCS Fruits is listed in Apple Maps as food market.",
+        "narration": "MCS Fruits. Food market.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648041,2.3567866&q=MCS%20Fruits"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IDC772FC6FAE4DAAB",
+        "name": "SAN",
+        "lat": 48.8647317,
+        "lng": 2.3567734,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "SAN is listed in Apple Maps as restaurant.",
+        "narration": "SAN. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647317,2.3567734&q=SAN"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1C7E13BF9FA90A39",
+        "name": "Song Heng",
+        "lat": 48.8647098,
+        "lng": 2.3568014,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Song Heng is listed in Apple Maps as restaurant.",
+        "narration": "Song Heng. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647098,2.3568014&q=Song%20Heng"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I81B2460BE960A14F",
+        "name": "Tanori",
+        "lat": 48.8648184,
+        "lng": 2.3570758,
+        "category": "Restaurant",
+        "icon": "food",
+        "tags": [
+          "Restaurant"
+        ],
+        "one_liner": "Restaurant",
+        "description": "Tanori is listed in Apple Maps as restaurant.",
+        "narration": "Tanori. Restaurant.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648184,2.3570758&q=Tanori"
+        ],
+        "importance": 2,
+        "notability": 8,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IE5E20C5EF59AF93",
+        "name": "Arrow And Beast Skateshop",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Arrow And Beast Skateshop is listed in Apple Maps as store.",
+        "narration": "Arrow And Beast Skateshop. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=Arrow%20And%20Beast%20Skateshop"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IFD1C9D9626ACAE04",
+        "name": "Dynasty Vintage",
+        "lat": 48.8647227,
+        "lng": 2.3579932,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Dynasty Vintage is listed in Apple Maps as store.",
+        "narration": "Dynasty Vintage. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647227,2.3579932&q=Dynasty%20Vintage"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC403463475EA3EA2",
+        "name": "L'Atelier Ponce",
+        "lat": 48.864948,
+        "lng": 2.35777,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "L'Atelier Ponce is listed in Apple Maps as store.",
+        "narration": "L'Atelier Ponce. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864948,2.35777&q=L'Atelier%20Ponce"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID1FBC492D9FE6E6D",
+        "name": "llOSA",
+        "lat": 48.864921,
+        "lng": 2.358013,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "llOSA is listed in Apple Maps as store.",
+        "narration": "llOSA. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864921,2.358013&q=llOSA"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I5B11E37B1A1A3050",
+        "name": "Luxury Avenue",
+        "lat": 48.8649686,
+        "lng": 2.3575372,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Luxury Avenue is listed in Apple Maps as store.",
+        "narration": "Luxury Avenue. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649686,2.3575372&q=Luxury%20Avenue"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7CE529F04F1DB7E4",
+        "name": "Maurice Or",
+        "lat": 48.864911,
+        "lng": 2.357999,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Maurice Or is listed in Apple Maps as store.",
+        "narration": "Maurice Or. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864911,2.357999&q=Maurice%20Or"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IF31C9948A0B75B85",
+        "name": "PSC Showroom",
+        "lat": 48.864685,
+        "lng": 2.358006,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "PSC Showroom is listed in Apple Maps as store.",
+        "narration": "PSC Showroom. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864685,2.358006&q=PSC%20Showroom"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I12648CC98D430D4B",
+        "name": "Ruppenthal France",
+        "lat": 48.8648675,
+        "lng": 2.358126,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Ruppenthal France is listed in Apple Maps as store.",
+        "narration": "Ruppenthal France. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648675,2.358126&q=Ruppenthal%20France"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA8BBF4788D702DEB",
+        "name": "Selfor",
+        "lat": 48.86504,
+        "lng": 2.357562,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Selfor is listed in Apple Maps as store.",
+        "narration": "Selfor. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86504,2.357562&q=Selfor"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1E8F079868C7BC67",
+        "name": "Sold Out",
+        "lat": 48.8645162,
+        "lng": 2.3568484,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Sold Out is listed in Apple Maps as store.",
+        "narration": "Sold Out. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645162,2.3568484&q=Sold%20Out"
+        ],
+        "importance": 1,
+        "notability": 6,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I9EE904A1E628DEE9",
+        "name": "A Warning System Sàrl",
+        "lat": 48.8647436,
+        "lng": 2.3581525,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "A Warning System Sàrl is listed in Apple Maps as store.",
+        "narration": "A Warning System Sàrl. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647436,2.3581525&q=A%20Warning%20System%20S%C3%A0rl"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I5891890DF8BEF750",
+        "name": "Caroline Schmitt Hairstylist",
+        "lat": 48.8645349,
+        "lng": 2.3581161,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Caroline Schmitt Hairstylist is listed in Apple Maps as store.",
+        "narration": "Caroline Schmitt Hairstylist. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645349,2.3581161&q=Caroline%20Schmitt%20Hairstylist"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I8A7CA3B355C30788",
+        "name": "Cessy",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Cessy is listed in Apple Maps as store.",
+        "narration": "Cessy. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=Cessy"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I75B0146AE5B66AAF",
+        "name": "compack",
+        "lat": 48.864903,
+        "lng": 2.35803,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "compack is listed in Apple Maps as store.",
+        "narration": "compack. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864903,2.35803&q=compack"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA7E413D6145324B1",
+        "name": "Heldiam",
+        "lat": 48.8650908,
+        "lng": 2.357354,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Heldiam is listed in Apple Maps as store.",
+        "narration": "Heldiam. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650908,2.357354&q=Heldiam"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IBA07C623D8A4F9F",
+        "name": "KIMCO",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "KIMCO is listed in Apple Maps as store.",
+        "narration": "KIMCO. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=KIMCO"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I813933368137472",
+        "name": "Mimsy's",
+        "lat": 48.8650759,
+        "lng": 2.357423,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Mimsy's is listed in Apple Maps as store.",
+        "narration": "Mimsy's. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650759,2.357423&q=Mimsy's"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IEEB03C36559BC267",
+        "name": "Mode Heure Horlogerie Bijouterie S.A.R.L.",
+        "lat": 48.864911,
+        "lng": 2.357999,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Mode Heure Horlogerie Bijouterie S.A.R.L. is listed in Apple Maps as store.",
+        "narration": "Mode Heure Horlogerie Bijouterie S.A.R.L.. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864911,2.357999&q=Mode%20Heure%20Horlogerie%20Bijouterie%20S.A.R.L."
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I47F5AD39A999A329",
+        "name": "Vertus Textiles",
+        "lat": 48.8644429,
+        "lng": 2.3580579,
+        "category": "Store",
+        "icon": "shop",
+        "tags": [
+          "Store"
+        ],
+        "one_liner": "Store",
+        "description": "Vertus Textiles is listed in Apple Maps as store.",
+        "narration": "Vertus Textiles. Store.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644429,2.3580579&q=Vertus%20Textiles"
+        ],
+        "importance": 1,
+        "notability": 4,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IFFD28ED0566FDE0",
+        "name": "37 Voyage",
+        "lat": 48.8651548,
+        "lng": 2.3569327,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "37 Voyage is listed in Apple Maps as place.",
+        "narration": "37 Voyage. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8651548,2.3569327&q=37%20Voyage"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I2A25D9E8D621064B",
+        "name": "Agence Le 6",
+        "lat": 48.864952,
+        "lng": 2.357995,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Agence Le 6 is listed in Apple Maps as place.",
+        "narration": "Agence Le 6. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864952,2.357995&q=Agence%20Le%206"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I9CAD879B4C937EE1",
+        "name": "Aldabra Films",
+        "lat": 48.8644111,
+        "lng": 2.3572253,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Aldabra Films is listed in Apple Maps as place.",
+        "narration": "Aldabra Films. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644111,2.3572253&q=Aldabra%20Films"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IEE93A62D10C4F36D",
+        "name": "Arcancil Paris",
+        "lat": 48.864972,
+        "lng": 2.357531,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Arcancil Paris is listed in Apple Maps as place.",
+        "narration": "Arcancil Paris. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864972,2.357531&q=Arcancil%20Paris"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I2366E97254E34340",
+        "name": "Association des Commerçants de Wenzhou en France",
+        "lat": 48.8651223,
+        "lng": 2.3569134,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Association des Commerçants de Wenzhou en France is listed in Apple Maps as place.",
+        "narration": "Association des Commerçants de Wenzhou en France. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8651223,2.3569134&q=Association%20des%20Commer%C3%A7ants%20de%20Wenzhou%20en%20France"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I78ECE01465C4C322",
+        "name": "Bed & Breakfast Volta",
+        "lat": 48.8648041,
+        "lng": 2.3567867,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Bed & Breakfast Volta is listed in Apple Maps as place.",
+        "narration": "Bed & Breakfast Volta. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648041,2.3567867&q=Bed%20%26%20Breakfast%20Volta"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I931F4AB1C117570E",
+        "name": "BJ ARCHI",
+        "lat": 48.864599,
+        "lng": 2.3578271,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "BJ ARCHI is listed in Apple Maps as place.",
+        "narration": "BJ ARCHI. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864599,2.3578271&q=BJ%20ARCHI"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IFD71F743FB73C4ED",
+        "name": "Célia Némoz, Mindset & Business Coach",
+        "lat": 48.86491,
+        "lng": 2.356824,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Célia Némoz, Mindset & Business Coach is listed in Apple Maps as place.",
+        "narration": "Célia Némoz, Mindset & Business Coach. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86491,2.356824&q=C%C3%A9lia%20N%C3%A9moz,%20Mindset%20%26%20Business%20Coach"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I3246DA501C6C5056",
+        "name": "Centre De Protection Maternelle Et Infantile Pmi",
+        "lat": 48.8645098,
+        "lng": 2.3577419,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Centre De Protection Maternelle Et Infantile Pmi is listed in Apple Maps as place.",
+        "narration": "Centre De Protection Maternelle Et Infantile Pmi. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645098,2.3577419&q=Centre%20De%20Protection%20Maternelle%20Et%20Infantile%20Pmi"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I6D4212A109041DBC",
+        "name": "Centres de Santé",
+        "lat": 48.8648306,
+        "lng": 2.3573291,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Centres de Santé is listed in Apple Maps as place.",
+        "narration": "Centres de Santé. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648306,2.3573291&q=Centres%20de%20Sant%C3%A9"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IFD39F59937E70D31",
+        "name": "CONCORDE DUTY-FREE",
+        "lat": 48.8650097,
+        "lng": 2.3577409,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "CONCORDE DUTY-FREE is listed in Apple Maps as place.",
+        "narration": "CONCORDE DUTY-FREE. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8650097,2.3577409&q=CONCORDE%20DUTY-FREE"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I37D202CF78A88EEF",
+        "name": "Dr Raphaëlle DAREAU",
+        "lat": 48.8649002,
+        "lng": 2.3570332,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Dr Raphaëlle DAREAU is listed in Apple Maps as place.",
+        "narration": "Dr Raphaëlle DAREAU. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649002,2.3570332&q=Dr%20Rapha%C3%ABlle%20DAREAU"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IDF5CC083A5698E5D",
+        "name": "ESL - Séjours Linguistiques",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "School",
+        "icon": "pin",
+        "tags": [
+          "School"
+        ],
+        "one_liner": "School",
+        "description": "ESL - Séjours Linguistiques is listed in Apple Maps as school.",
+        "narration": "ESL - Séjours Linguistiques. School.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=ESL%20-%20S%C3%A9jours%20Linguistiques"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID5F06F3AF878CAC3",
+        "name": "Esthetic Strategy",
+        "lat": 48.864853,
+        "lng": 2.358328,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Esthetic Strategy is listed in Apple Maps as place.",
+        "narration": "Esthetic Strategy. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864853,2.358328&q=Esthetic%20Strategy"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IDA19F9A5714A52C1",
+        "name": "Federgy",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Federgy is listed in Apple Maps as place.",
+        "narration": "Federgy. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=Federgy"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I19308BD60FF3BAFC",
+        "name": "Formation trading",
+        "lat": 48.8649686,
+        "lng": 2.3575372,
+        "category": "School",
+        "icon": "pin",
+        "tags": [
+          "School"
+        ],
+        "one_liner": "School",
+        "description": "Formation trading is listed in Apple Maps as school.",
+        "narration": "Formation trading. School.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649686,2.3575372&q=Formation%20trading"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IBA06AE0CADEC5FE3",
+        "name": "Fourchette et Nutrition",
+        "lat": 48.865019,
+        "lng": 2.356906,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Fourchette et Nutrition is listed in Apple Maps as place.",
+        "narration": "Fourchette et Nutrition. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865019,2.356906&q=Fourchette%20et%20Nutrition"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC80961E33F5D1C26",
+        "name": "Groupe Ceido Santé",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Groupe Ceido Santé is listed in Apple Maps as place.",
+        "narration": "Groupe Ceido Santé. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=Groupe%20Ceido%20Sant%C3%A9"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I5D29DCED3BED3860",
+        "name": "Instinct Agency",
+        "lat": 48.864341,
+        "lng": 2.357973,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Instinct Agency is listed in Apple Maps as place.",
+        "narration": "Instinct Agency. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864341,2.357973&q=Instinct%20Agency"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I8458854CAB88688A",
+        "name": "Les Nuits des Vertus",
+        "lat": 48.8649271,
+        "lng": 2.3580762,
+        "category": "Hotel",
+        "icon": "pin",
+        "tags": [
+          "Hotel"
+        ],
+        "one_liner": "Hotel",
+        "description": "Les Nuits des Vertus is listed in Apple Maps as hotel.",
+        "narration": "Les Nuits des Vertus. Hotel.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649271,2.3580762&q=Les%20Nuits%20des%20Vertus"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I4C38626B14A4C389",
+        "name": "Lo Brutto Stahl",
+        "lat": 48.8647183,
+        "lng": 2.3579031,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Lo Brutto Stahl is listed in Apple Maps as place.",
+        "narration": "Lo Brutto Stahl. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647183,2.3579031&q=Lo%20Brutto%20Stahl"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "lazy",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I86EF03704EB02C18",
+        "name": "Marion Godart",
+        "lat": 48.864761,
+        "lng": 2.3582603,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Marion Godart is listed in Apple Maps as place.",
+        "narration": "Marion Godart. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864761,2.3582603&q=Marion%20Godart"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA29799AA254BAC25",
+        "name": "Mauro Di Fino",
+        "lat": 48.8646148,
+        "lng": 2.358168,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Mauro Di Fino is listed in Apple Maps as place.",
+        "narration": "Mauro Di Fino. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8646148,2.358168&q=Mauro%20Di%20Fino"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I9A4BE91E227302F5",
+        "name": "Mcs Btp",
+        "lat": 48.8648041,
+        "lng": 2.3567867,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Mcs Btp is listed in Apple Maps as place.",
+        "narration": "Mcs Btp. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648041,2.3567867&q=Mcs%20Btp"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7CC1E7B40596EC0A",
+        "name": "ML CONSEIL",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "ML CONSEIL is listed in Apple Maps as place.",
+        "narration": "ML CONSEIL. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=ML%20CONSEIL"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID426CEC608F47A07",
+        "name": "Mon Chasseur Immo - Paris Bureaux",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Mon Chasseur Immo - Paris Bureaux is listed in Apple Maps as place.",
+        "narration": "Mon Chasseur Immo - Paris Bureaux. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=Mon%20Chasseur%20Immo%20-%20Paris%20Bureaux"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I79DC2D6E6D5DC453",
+        "name": "My Private Paris",
+        "lat": 48.8651223,
+        "lng": 2.3569134,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "My Private Paris is listed in Apple Maps as place.",
+        "narration": "My Private Paris. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8651223,2.3569134&q=My%20Private%20Paris"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC4A77077FE43A73E",
+        "name": "Nexem",
+        "lat": 48.8643475,
+        "lng": 2.3576667,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Nexem is listed in Apple Maps as place.",
+        "narration": "Nexem. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8643475,2.3576667&q=Nexem"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IB5A5AEC956A92172",
+        "name": "Paris local guides",
+        "lat": 48.8651223,
+        "lng": 2.3569134,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Paris local guides is listed in Apple Maps as place.",
+        "narration": "Paris local guides. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8651223,2.3569134&q=Paris%20local%20guides"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1F6E1A95C24D24C7",
+        "name": "REWARDPULSE",
+        "lat": 48.8648041,
+        "lng": 2.3567867,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "REWARDPULSE is listed in Apple Maps as place.",
+        "narration": "REWARDPULSE. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648041,2.3567867&q=REWARDPULSE"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7877D35183F65ED9",
+        "name": "So Digital",
+        "lat": 48.864928,
+        "lng": 2.3580721,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "So Digital is listed in Apple Maps as place.",
+        "narration": "So Digital. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864928,2.3580721&q=So%20Digital"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1C8ECB4F4CDBA2AC",
+        "name": "Sophrologue F.H. Khan",
+        "lat": 48.864733,
+        "lng": 2.357934,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Sophrologue F.H. Khan is listed in Apple Maps as place.",
+        "narration": "Sophrologue F.H. Khan. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864733,2.357934&q=Sophrologue%20F.H.%20Khan"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA422488E9D98DD34",
+        "name": "SOS Médecin Paris 3",
+        "lat": 48.8648306,
+        "lng": 2.3573291,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "SOS Médecin Paris 3 is listed in Apple Maps as place.",
+        "narration": "SOS Médecin Paris 3. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648306,2.3573291&q=SOS%20M%C3%A9decin%20Paris%203"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I78276B882E89C02D",
+        "name": "Superb apartment with AC - 1BR/2P - Arts et Métiers- Belvilla by Oyo",
+        "lat": 48.8649096,
+        "lng": 2.3568237,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Superb apartment with AC - 1BR/2P - Arts et Métiers- Belvilla by Oyo is listed in Apple Maps as place.",
+        "narration": "Superb apartment with AC - 1BR/2P - Arts et Métiers- Belvilla by Oyo. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649096,2.3568237&q=Superb%20apartment%20with%20AC%20-%201BR/2P%20-%20Arts%20et%20M%C3%A9tiers-%20Belvilla%20by%20Oyo"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I88C9442B759CB81F",
+        "name": "Sysk",
+        "lat": 48.864903,
+        "lng": 2.35803,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Sysk is listed in Apple Maps as place.",
+        "narration": "Sysk. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864903,2.35803&q=Sysk"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I18C5DF7213C7B6F7",
+        "name": "Turenne Transaction & Patrimoine",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Turenne Transaction & Patrimoine is listed in Apple Maps as place.",
+        "narration": "Turenne Transaction & Patrimoine. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=Turenne%20Transaction%20%26%20Patrimoine"
+        ],
+        "importance": 1,
+        "notability": 2,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:11 typical parisian studiole maraisbeaubourgac:48.864346:2.357955",
+        "name": "11 Typical Parisian StudioLe MaraisBeaubourgAC",
+        "lat": 48.864346,
+        "lng": 2.357955,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "11 Typical Parisian StudioLe MaraisBeaubourgAC is listed in Apple Maps as place.",
+        "narration": "11 Typical Parisian StudioLe MaraisBeaubourgAC. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864346,2.357955&q=11%20Typical%20Parisian%20StudioLe%20MaraisBeaubourgAC"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:2 rooms design arts and crafts:48.864857:2.358333",
+        "name": "2 rooms design Arts and Crafts",
+        "lat": 48.864857,
+        "lng": 2.358333,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "2 rooms design Arts and Crafts is listed in Apple Maps as place.",
+        "narration": "2 rooms design Arts and Crafts. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864857,2.358333&q=2%20rooms%20design%20Arts%20and%20Crafts"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IB67F2B7C80D582B9",
+        "name": "3, rue Volta",
+        "lat": 48.864718,
+        "lng": 2.356771,
+        "category": "Landmark",
+        "icon": "pin",
+        "tags": [
+          "Landmark"
+        ],
+        "one_liner": "Landmark",
+        "description": "3, rue Volta is listed in Apple Maps as landmark.",
+        "narration": "3, rue Volta. Landmark.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864718,2.356771&q=3,%20rue%20Volta"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC07BA95BF8B56D1B",
+        "name": "AN RAN",
+        "lat": 48.8646025,
+        "lng": 2.3571434,
+        "category": "Beauty",
+        "icon": "pin",
+        "tags": [
+          "Beauty"
+        ],
+        "one_liner": "Beauty",
+        "description": "AN RAN is listed in Apple Maps as beauty.",
+        "narration": "AN RAN. Beauty.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8646025,2.3571434&q=AN%20RAN"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I8140BC24F663583D",
+        "name": "Andelma",
+        "lat": 48.8649686,
+        "lng": 2.3575372,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Andelma is listed in Apple Maps as place.",
+        "narration": "Andelma. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649686,2.3575372&q=Andelma"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I67D3525BA2DBF1FF",
+        "name": "Antoine Billault",
+        "lat": 48.8644865,
+        "lng": 2.3568561,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Antoine Billault is listed in Apple Maps as place.",
+        "narration": "Antoine Billault. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644865,2.3568561&q=Antoine%20Billault"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:appart sur les toits de paris - arts et métiers:48.86491:2.356824",
+        "name": "Appart sur les toits de Paris - Arts et Métiers",
+        "lat": 48.86491,
+        "lng": 2.356824,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Appart sur les toits de Paris - Arts et Métiers is listed in Apple Maps as place.",
+        "narration": "Appart sur les toits de Paris - Arts et Métiers. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86491,2.356824&q=Appart%20sur%20les%20toits%20de%20Paris%20-%20Arts%20et%20M%C3%A9tiers"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:appartement center of marais - one-bedroom apartment:48.865059:2.3573",
+        "name": "Appartement center of marais - One-Bedroom Apartment",
+        "lat": 48.865059,
+        "lng": 2.3573,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Appartement center of marais - One-Bedroom Apartment is listed in Apple Maps as place.",
+        "narration": "Appartement center of marais - One-Bedroom Apartment. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865059,2.3573&q=Appartement%20center%20of%20marais%20-%20One-Bedroom%20Apartment"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IE673ED3E6EC81557",
+        "name": "Chanson Pierre",
+        "lat": 48.8649633,
+        "lng": 2.3570721,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Chanson Pierre is listed in Apple Maps as place.",
+        "narration": "Chanson Pierre. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649633,2.3570721&q=Chanson%20Pierre"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:charmant studio paris 3 marais - one-bedroom apartment:48.864748:2.3579461",
+        "name": "Charmant studio Paris 3 Marais - One-Bedroom Apartment",
+        "lat": 48.864748,
+        "lng": 2.3579461,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Charmant studio Paris 3 Marais - One-Bedroom Apartment is listed in Apple Maps as place.",
+        "narration": "Charmant studio Paris 3 Marais - One-Bedroom Apartment. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864748,2.3579461&q=Charmant%20studio%20Paris%203%20Marais%20-%20One-Bedroom%20Apartment"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID461CBD3C3D43E13",
+        "name": "Chenel Chantal",
+        "lat": 48.8644665,
+        "lng": 2.3578913,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Chenel Chantal is listed in Apple Maps as place.",
+        "narration": "Chenel Chantal. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644665,2.3578913&q=Chenel%20Chantal"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I3951FB079FE46F11",
+        "name": "Crêches Familiales Municipales",
+        "lat": 48.8643662,
+        "lng": 2.3574528,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Crêches Familiales Municipales is listed in Apple Maps as place.",
+        "narration": "Crêches Familiales Municipales. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8643662,2.3574528&q=Cr%C3%AAches%20Familiales%20Municipales"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I3E13A04BED745A33",
+        "name": "Dupont Jimmy",
+        "lat": 48.8649882,
+        "lng": 2.3570921,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Dupont Jimmy is listed in Apple Maps as place.",
+        "narration": "Dupont Jimmy. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649882,2.3570921&q=Dupont%20Jimmy"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I3CFB52339E6D0C9C",
+        "name": "F.A. Studio",
+        "lat": 48.864956,
+        "lng": 2.357768,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "F.A. Studio is listed in Apple Maps as place.",
+        "narration": "F.A. Studio. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864956,2.357768&q=F.A.%20Studio"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I9C6976A4126F099F",
+        "name": "Hanif Faisal",
+        "lat": 48.8647227,
+        "lng": 2.3579932,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Hanif Faisal is listed in Apple Maps as place.",
+        "narration": "Hanif Faisal. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647227,2.3579932&q=Hanif%20Faisal"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IAE70746727190812",
+        "name": "Harmonia",
+        "lat": 48.8645597,
+        "lng": 2.3570966,
+        "category": "Beauty",
+        "icon": "pin",
+        "tags": [
+          "Beauty"
+        ],
+        "one_liner": "Beauty",
+        "description": "Harmonia is listed in Apple Maps as beauty.",
+        "narration": "Harmonia. Beauty.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8645597,2.3570966&q=Harmonia"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:heart of le marais - entire place:48.864494:2.358089",
+        "name": "Heart of le Marais - Entire Place",
+        "lat": 48.864494,
+        "lng": 2.358089,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Heart of le Marais - Entire Place is listed in Apple Maps as place.",
+        "narration": "Heart of le Marais - Entire Place. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864494,2.358089&q=Heart%20of%20le%20Marais%20-%20Entire%20Place"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA7B96FF64F462872",
+        "name": "Jard Architecte et Associes",
+        "lat": 48.8649334,
+        "lng": 2.3577672,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Jard Architecte et Associes is listed in Apple Maps as place.",
+        "narration": "Jard Architecte et Associes. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649334,2.3577672&q=Jard%20Architecte%20et%20Associes"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID863F3675D2FD505",
+        "name": "La Menuiserie Solidaire et Circulaire",
+        "lat": 48.8649994,
+        "lng": 2.3571376,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "La Menuiserie Solidaire et Circulaire is listed in Apple Maps as place.",
+        "narration": "La Menuiserie Solidaire et Circulaire. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649994,2.3571376&q=La%20Menuiserie%20Solidaire%20et%20Circulaire"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I4327D2A724374FD0",
+        "name": "La Superette, L'Information En Libre Service",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "La Superette, L'Information En Libre Service is listed in Apple Maps as place.",
+        "narration": "La Superette, L'Information En Libre Service. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=La%20Superette,%20L'Information%20En%20Libre%20Service"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I769F451A4D42C027",
+        "name": "Lagarrigue Corinne",
+        "lat": 48.8648184,
+        "lng": 2.3570758,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Lagarrigue Corinne is listed in Apple Maps as place.",
+        "narration": "Lagarrigue Corinne. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648184,2.3570758&q=Lagarrigue%20Corinne"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I352D39787A61EA26",
+        "name": "Lav' Speed",
+        "lat": 48.8646845,
+        "lng": 2.3569998,
+        "category": "Laundry",
+        "icon": "pin",
+        "tags": [
+          "Laundry"
+        ],
+        "one_liner": "Laundry",
+        "description": "Lav' Speed is listed in Apple Maps as laundry.",
+        "narration": "Lav' Speed. Laundry.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8646845,2.3569998&q=Lav'%20Speed"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:lavie maison - comfortable studio near the marais - apartment:48.86491:2.35682",
+        "name": "Lavie maison - Comfortable studio near the Marais - Apartment",
+        "lat": 48.86491,
+        "lng": 2.35682,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Lavie maison - Comfortable studio near the Marais - Apartment is listed in Apple Maps as place.",
+        "narration": "Lavie maison - Comfortable studio near the Marais - Apartment. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86491,2.35682&q=Lavie%20maison%20-%20Comfortable%20studio%20near%20the%20Marais%20-%20Apartment"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I709C6DE96E9D460B",
+        "name": "Le Poisson Soluble",
+        "lat": 48.8644931,
+        "lng": 2.3578123,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Le Poisson Soluble is listed in Apple Maps as place.",
+        "narration": "Le Poisson Soluble. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644931,2.3578123&q=Le%20Poisson%20Soluble"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IF7C274BE12976395",
+        "name": "Les Editions Du Boudoir Et De La Bouillotte Ebb",
+        "lat": 48.8648184,
+        "lng": 2.3570758,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Les Editions Du Boudoir Et De La Bouillotte Ebb is listed in Apple Maps as place.",
+        "narration": "Les Editions Du Boudoir Et De La Bouillotte Ebb. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648184,2.3570758&q=Les%20Editions%20Du%20Boudoir%20Et%20De%20La%20Bouillotte%20Ebb"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC2F81FF807BC5DBE",
+        "name": "Lovely Marais Sudio with Mezzanine",
+        "lat": 48.864758,
+        "lng": 2.35825,
+        "category": "Hotel",
+        "icon": "pin",
+        "tags": [
+          "Hotel"
+        ],
+        "one_liner": "Hotel",
+        "description": "Lovely Marais Sudio with Mezzanine is listed in Apple Maps as hotel.",
+        "narration": "Lovely Marais Sudio with Mezzanine. Hotel.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864758,2.35825&q=Lovely%20Marais%20Sudio%20with%20Mezzanine"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:luxurious apartment in the center of paris, near metro, attractions, restaurants:48.86446:2.3580016",
+        "name": "Luxurious apartment in the center of Paris, near Metro, Attractions, Restaurants",
+        "lat": 48.86446,
+        "lng": 2.3580016,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Luxurious apartment in the center of Paris, near Metro, Attractions, Restaurants is listed in Apple Maps as place.",
+        "narration": "Luxurious apartment in the center of Paris, near Metro, Attractions, Restaurants. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86446,2.3580016&q=Luxurious%20apartment%20in%20the%20center%20of%20Paris,%20near%20Metro,%20Attractions,%20Restaurants"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I84214AFEE7CFDCE2",
+        "name": "M FASHION",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "M FASHION is listed in Apple Maps as place.",
+        "narration": "M FASHION. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=M%20FASHION"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I992B61C9EC25B0C4",
+        "name": "Maison la plus ancienne",
+        "lat": 48.864733,
+        "lng": 2.356787,
+        "category": "Landmark",
+        "icon": "pin",
+        "tags": [
+          "Landmark"
+        ],
+        "one_liner": "Landmark",
+        "description": "Maison la plus ancienne is listed in Apple Maps as landmark.",
+        "narration": "Maison la plus ancienne. Landmark.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864733,2.356787&q=Maison%20la%20plus%20ancienne"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IB759F3D05B7D6068",
+        "name": "Martinez Pazos John Williams",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Martinez Pazos John Williams is listed in Apple Maps as place.",
+        "narration": "Martinez Pazos John Williams. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=Martinez%20Pazos%20John%20Williams"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IC088B8252AA83E31",
+        "name": "Maxime Villiers",
+        "lat": 48.864941,
+        "lng": 2.357783,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Maxime Villiers is listed in Apple Maps as place.",
+        "narration": "Maxime Villiers. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864941,2.357783&q=Maxime%20Villiers"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I176B12F5A60C708D",
+        "name": "Monsieur Vu Tan",
+        "lat": 48.8646307,
+        "lng": 2.3568932,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Monsieur Vu Tan is listed in Apple Maps as place.",
+        "narration": "Monsieur Vu Tan. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8646307,2.3568932&q=Monsieur%20Vu%20Tan"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IF175B61FE125812C",
+        "name": "Odile Munck",
+        "lat": 48.8644111,
+        "lng": 2.3572253,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Odile Munck is listed in Apple Maps as place.",
+        "narration": "Odile Munck. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644111,2.3572253&q=Odile%20Munck"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I2C997536E59B0A7D",
+        "name": "PARIS AVENIR NATATION PAN",
+        "lat": 48.8648967,
+        "lng": 2.3580159,
+        "category": "Swimming",
+        "icon": "pin",
+        "tags": [
+          "Swimming"
+        ],
+        "one_liner": "Swimming",
+        "description": "PARIS AVENIR NATATION PAN is listed in Apple Maps as swimming.",
+        "narration": "PARIS AVENIR NATATION PAN. Swimming.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8648967,2.3580159&q=PARIS%20AVENIR%20NATATION%20PAN"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ID3EE8B0F916CA798",
+        "name": "Pick A Flat's Marais Vertus Apartments",
+        "lat": 48.8647896,
+        "lng": 2.3580288,
+        "category": "Hotel",
+        "icon": "pin",
+        "tags": [
+          "Hotel"
+        ],
+        "one_liner": "Hotel",
+        "description": "Pick A Flat's Marais Vertus Apartments is listed in Apple Maps as hotel.",
+        "narration": "Pick A Flat's Marais Vertus Apartments. Hotel.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8647896,2.3580288&q=Pick%20A%20Flat's%20Marais%20Vertus%20Apartments"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IBF18B1505D47BFEE",
+        "name": "Pink Factory - Pkfy",
+        "lat": 48.8649028,
+        "lng": 2.3568098,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Pink Factory - Pkfy is listed in Apple Maps as place.",
+        "narration": "Pink Factory - Pkfy. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8649028,2.3568098&q=Pink%20Factory%20-%20Pkfy"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA5CA354C364994DF",
+        "name": "Residence au maire",
+        "lat": 48.864475,
+        "lng": 2.357819,
+        "category": "Hotel",
+        "icon": "pin",
+        "tags": [
+          "Hotel"
+        ],
+        "one_liner": "Hotel",
+        "description": "Residence au maire is listed in Apple Maps as hotel.",
+        "narration": "Residence au maire. Hotel.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864475,2.357819&q=Residence%20au%20maire"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IDE8C11F5D95FC29F",
+        "name": "Saad F&L",
+        "lat": 48.86491,
+        "lng": 2.356824,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Saad F&L is listed in Apple Maps as place.",
+        "narration": "Saad F&L. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86491,2.356824&q=Saad%20F%26L"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IA12E6F5E0236257A",
+        "name": "SCAT Productions",
+        "lat": 48.864424,
+        "lng": 2.357147,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "SCAT Productions is listed in Apple Maps as place.",
+        "narration": "SCAT Productions. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864424,2.357147&q=SCAT%20Productions"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:splendeur de 187m climatisé au cœur de paris:48.864365:2.358041",
+        "name": "Splendeur de 187m Climatisé au Cœur de Paris",
+        "lat": 48.864365,
+        "lng": 2.358041,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Splendeur de 187m Climatisé au Cœur de Paris is listed in Apple Maps as place.",
+        "narration": "Splendeur de 187m Climatisé au Cœur de Paris. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864365,2.358041&q=Splendeur%20de%20187m%20Climatis%C3%A9%20au%20C%C5%93ur%20de%20Paris"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:ICAD51D7A0326A927",
+        "name": "Sublime and new Apartment Le Marais / Beaubourg",
+        "lat": 48.864341,
+        "lng": 2.357961,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Sublime and new Apartment Le Marais / Beaubourg is listed in Apple Maps as place.",
+        "narration": "Sublime and new Apartment Le Marais / Beaubourg. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864341,2.357961&q=Sublime%20and%20new%20Apartment%20Le%20Marais%20/%20Beaubourg"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:IF0A6FFB619BD40B9",
+        "name": "Tenenhaus Mathias",
+        "lat": 48.8644111,
+        "lng": 2.3572253,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Tenenhaus Mathias is listed in Apple Maps as place.",
+        "narration": "Tenenhaus Mathias. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644111,2.3572253&q=Tenenhaus%20Mathias"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1D6BCCDBA753AEEE",
+        "name": "Trentesaux Chantal",
+        "lat": 48.8644275,
+        "lng": 2.3572355,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Trentesaux Chantal is listed in Apple Maps as place.",
+        "narration": "Trentesaux Chantal. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644275,2.3572355&q=Trentesaux%20Chantal"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I79D23A1D35D0DE5C",
+        "name": "Trentesaux Hervé",
+        "lat": 48.8644111,
+        "lng": 2.3572253,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Trentesaux Hervé is listed in Apple Maps as place.",
+        "narration": "Trentesaux Hervé. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.8644111,2.3572253&q=Trentesaux%20Herv%C3%A9"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:welcome to our cosy studio in the marais:48.864849:2.35702",
+        "name": "Welcome to our Cosy Studio in the Marais",
+        "lat": 48.864849,
+        "lng": 2.35702,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "Welcome to our Cosy Studio in the Marais is listed in Apple Maps as place.",
+        "narration": "Welcome to our Cosy Studio in the Marais. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864849,2.35702&q=Welcome%20to%20our%20Cosy%20Studio%20in%20the%20Marais"
+        ],
+        "importance": 1,
+        "notability": 0,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I1B1861C13A2EABBA",
+        "name": "VOI",
+        "lat": 48.865074,
+        "lng": 2.357056,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "VOI is listed in Apple Maps as place.",
+        "narration": "VOI. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.865074,2.357056&q=VOI"
+        ],
+        "importance": 1,
+        "notability": -8,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I4BFC23BA39A509CB",
+        "name": "VOI",
+        "lat": 48.86443,
+        "lng": 2.357433,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "VOI is listed in Apple Maps as place.",
+        "narration": "VOI. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.86443,2.357433&q=VOI"
+        ],
+        "importance": 1,
+        "notability": -8,
+        "tier": "minor",
+        "unresearched": true
+      },
+      {
+        "id": "apple:I7FCB39E6B46A3CCF",
+        "name": "VOI",
+        "lat": 48.864975,
+        "lng": 2.358121,
+        "category": "Place",
+        "icon": "pin",
+        "tags": [
+          "Place"
+        ],
+        "one_liner": "Place",
+        "description": "VOI is listed in Apple Maps as place.",
+        "narration": "VOI. Place.",
+        "images": [],
+        "sources": [
+          "https://maps.apple.com/?ll=48.864975,2.358121&q=VOI"
+        ],
+        "importance": 1,
+        "notability": -8,
+        "tier": "minor",
+        "unresearched": true
+      }
+    ],
+    "place_source": "apple",
+    "discovery_complete": true,
+    "generated_ms": 75515,
+    "story": [
+      {
+        "place_id": "apple:I61223F46ADF99363",
+        "text": "Arts et Métiers is the Métro station where lines 3 and 11 cross, and the block around it is lined with Chinese restaurants. Look for Maison de Chengdu and Le Comptoir de Wuhan, two names that point to different Chinese cities, sitting within a few steps of the same station."
+      },
+      {
+        "place_id": "apple:I61223F46ADF99363",
+        "text": "Until October 1994 this station looked like any other in Paris, white tiles and all. Then it was refitted for the 200th anniversary of the Conservatoire national des Arts et Métiers, and it became Jules Verne's Nautilus. The designer was the Belgian comics artist François Schuiten, working with scriptwriter Benoît Peeters."
+      },
+      {
+        "place_id": "apple:I61223F46ADF99363",
+        "text": "Look for riveted copper plates, gilded bolts and station names in brass. Round portholes hold small models of historic inventions. Big gears hang from the vault, the seats are wood, and there is no advertising at all. The museum nearby is the reason for the theme. The story that the Resistance used the station while it was closed from 1939 to 1944 is only a rumour."
+      },
+      {
+        "text": "The Chinese restaurants have a precise origin. In 1916 about 140 Chinese labourers from the Wenzhou region were recruited for the Somme front. Many refused repatriation around 1920 and settled near Gare de Lyon. Some worked at Renault and Panhard in Boulogne-Billancourt. From the late 1940s they moved to this area, taking up leather goods, clothing and catering."
+      },
+      {
+        "place_id": "apple:I2366E97254E34340",
+        "text": "The Association des Commerçants de Wenzhou en France belongs to that story. Wenzhou people make up about 70 percent of France's residents of mainland Chinese origin. Around 8,000 Asians lived in the Temple and Arts et Métiers area in 1998. That is why this is the Marais Chinatown, often called the oldest in Paris. It is much smaller than the one in the 13th arrondissement, which grew from Indochina refugees between 1975 and 1987."
+      },
+      {
+        "text": "The shop names show the other half of the economy. Vertus Textiles, Selfor, Heldiam, Cessy and compack are wholesalers and workshops, not souvenir stands. Gold and jewellery sellers such as Maurice Or, L'Atelier Ponce and Mode Heure sit alongside them. The same garment trade runs through the clothing and press firms on Rue Réaumur, so the block works mostly for people in the business."
+      },
+      {
+        "text": "Rue Réaumur is a newcomer. It was cut through the old streets in the 1890s, with dates given as 1895 or 1897. The City of Paris ran a façade competition here in 1898 and later extended it citywide. Look up for metal frames with wide glass bays and early reinforced concrete. The street is named for the naturalist René-Antoine Ferchault de Réaumur."
+      },
+      {
+        "text": "Rue des Vertus is far older. Archives record the name in 1546. A street dictionary of 1844 suggests it comes from the road's direction, out past the Philippe-Auguste wall toward Aubervilliers. That village was then commonly called Notre-Dame-des-Vertus, after its pilgrimage church. It is offered as a hypothesis, but the street is an old road to a pilgrimage village, not a lesson in morals."
+      },
+      {
+        "place_id": "apple:I7DBDBF5E078B4C13",
+        "text": "Tango has been a dance hall since the late 19th century. It began as a bal musette, a dance hall used by migrants from the Massif Central. In the 1980s it turned to salsa, Caribbean and African music. From 1997 it became a gay and lesbian dance night, and it still opens with a musette waltz and a Madison set before the disco starts. It closed in 2020. The City of Paris bought the building, reportedly for about seven million euros, to keep the venue and turn the flats above into social housing. It reopened on 10 March 2023."
+      },
+      {
+        "text": "Now the house everyone photographs, at 3 rue Volta. Timber frame, a plaque reading 1240, and a long billing as the oldest house in Paris. The plaque was added after 1914, when street realignment threatened the building. Studies in 1979 showed it is a pastiche, built by a bourgeois in 1644 on a plot that had been empty until then."
+      },
+      {
+        "text": "The clue is the timber. Timber-frame construction was banned in Paris to limit the spread of fire, which makes a wooden front from 1644 odd. The legend grew in the mid-19th-century campaign against Haussmann's demolitions, and Victor Hugo is named among its supporters. Today the ground floor holds two Chinese businesses, and five flats, one per floor, are reached by a very narrow stair."
+      },
+      {
+        "text": "The real oldest house in Paris is the Flamel house at 51 rue de Montmorency, a few streets away. It dates from 1407, was listed in 1911, and is now the Auberge Nicolas Flamel restaurant. So one building here is a 1407 survivor and the other is a 1644 imitation that held the oldest label for decades. Look for the 1240 plaque and the timber above the shopfronts, and decide which you believe."
+      }
+    ]
+  }
+}

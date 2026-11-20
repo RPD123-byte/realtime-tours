@@ -43,3 +43,18 @@ export function deviceId(): string {
   d.runSync("INSERT INTO settings (key, value) VALUES ('device_id', ?)", id);
   return id;
 }
+
+// Separate from the disposable guide cache. Retain history, including uploaded events.
+export function appendDiagnostic(json: string) {
+  const d = database();
+  d.execSync("CREATE TABLE IF NOT EXISTS diagnostics (id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0)");
+  d.runSync("INSERT INTO diagnostics (json) VALUES (?)", json);
+}
+export function pendingDiagnostics() {
+  const d = database();
+  d.execSync("CREATE TABLE IF NOT EXISTS diagnostics (id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0)");
+  return d.getAllSync<{ id: number; json: string }>("SELECT id, json FROM diagnostics WHERE uploaded = 0 ORDER BY id LIMIT 50");
+}
+export function acknowledgeDiagnostics(ids: number[]) {
+  if (ids.length) database().runSync(`UPDATE diagnostics SET uploaded = 1 WHERE id IN (${ids.map(() => "?").join(",")})`, ...ids);
+}

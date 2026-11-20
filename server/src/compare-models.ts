@@ -14,6 +14,7 @@ const raw = new Database(new URL("../data/tours.sqlite", import.meta.url).pathna
   .query("SELECT guide_json FROM tiles WHERE tile_id = ?").get(tileKey) as { guide_json?: string } | null;
 if (!raw?.guide_json) throw new Error(`no saved guide for ${tileKey}`);
 const guide = JSON.parse(raw.guide_json) as TileGuide;
+if (guide.area) { const { registerAreas } = await import("../../shared/areas"); registerAreas([guide.area]); }
 const src = new Map(placeSources(guide.places.map((p) => p.id)).map((s) => [s.id, s]));
 const ranked = [...guide.places].sort((a, b) => (b.notability ?? 0) - (a.notability ?? 0));
 const osm: OsmPlace[] = ranked.map((p) => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng, tags: src.get(p.id)?.tags ?? {},

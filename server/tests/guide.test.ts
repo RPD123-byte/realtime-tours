@@ -49,6 +49,7 @@ test("the narrative is researched first, then written by a tool-free call that i
   const streamed: string[] = [];
   const many = Array.from({ length: 80 }, (_, i) => ({ ...input[0], id: `osm:node/${i}`, name: `Venue ${i}` }));
   const res = await writeNarrative(tile, many, new Map(), (p) => streamed.push(p.text), {
+    opening: false,
     search: (async (...args: any[]) => {
       calls.push("search"); searchArgs = args;
       return { output: { findings: [{ place_id: "osm:node/1", finding: "Hoof marks on the ramp from a 1716 ride.", source: "https://example.org" }] }, ms: 1, webSearches: 3, costUsd: 0.2 };
@@ -78,9 +79,36 @@ test("the narrative is researched first, then written by a tool-free call that i
 test("if the research call fails, the narrative is still written from what is known", async () => {
   let writePrompt = "";
   const res = await writeNarrative(tile, input.slice(0, 3), new Map(), () => {}, {
+    opening: false,
     search: (async () => { throw new Error("rate limited"); }) as any,
     stream: (async (prompt: string, o: any) => { writePrompt = prompt; o.onText("@@ block\nA block of curry houses."); return { text: "", ms: 1 }; }) as any,
   });
   expect(writePrompt).toContain("[]"); // no findings
   expect(res.parts).toEqual([{ text: "A block of curry houses." }]);
+});
+
+test("a factual opening reaches playback before research resolves, with stable continuation indices", async () => {
+  let finishResearch!: (value: any) => void;
+  const research = new Promise(resolve => { finishResearch = resolve; });
+  const seen: {index: number; text: string}[] = [];
+  let calls = 0;
+  const work = writeNarrative(tile, input.slice(0,2), new Map(), (p,index)=>seen.push({index,text:p.text}), {
+    search: (() => research) as any,
+    stream: (async (prompt: string, o: any) => {
+      calls++;
+      if (calls === 1) o.onText("@@ block\nVenue 0 occupies this street. Look at its storefront.");
+      else {
+        expect(prompt).toContain("ALREADY SPOKEN OPENING");
+        expect(prompt).toContain("600–900 words"); // findings override a sparse Apple map score
+        o.onText("@@ block\nA researched thread.\n@@ block\nA second thread.");
+      }
+      return {text:"",ms:1};
+    }) as any,
+  });
+  await new Promise(resolve=>setTimeout(resolve,0));
+  expect(seen).toEqual([{index:0,text:"Venue 0 occupies this street. Look at its storefront."}]);
+  finishResearch({output:{findings:Array.from({length:8},()=>({place_id:null,finding:"A verified detail."}))},ms:1});
+  const result = await work;
+  expect(seen.map(p=>p.index)).toEqual([0,1,2]);
+  expect(result.parts.map(p=>p.text)).toEqual(seen.map(p=>p.text));
 });

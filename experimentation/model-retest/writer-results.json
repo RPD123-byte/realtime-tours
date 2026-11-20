@@ -1,0 +1,397 @@
+{
+  "researchSource": {
+    "block": "block-0db0bb321271f112",
+    "model": "sonnet",
+    "findings": 19
+  },
+  "rows": [
+    {
+      "round": 0,
+      "name": "haiku45-off",
+      "model": "claude-haiku-4-5",
+      "firstPartMs": 2964,
+      "totalMs": 19637,
+      "words": 793,
+      "parts": 10,
+      "taggedParts": 2,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "A medieval hospital once filled this block, and its name got worn down into the street itself. Rue Greneta started as the Hospital of the Holy Trinity in the 12th century, a place for pilgrims and travellers who arrived after the city gates shut. The hospital's name, Trinité, became Trenetei, became Greneta—the Parisian tongue made it its own. What you see now is what Haussmann left behind when he cut through with his boulevard in the 1850s."
+        },
+        {
+          "text": "Haussmann's Boulevard de Sébastopol opened in 1858, named after the Allied capture of Sevastopol in the Crimean War just three years before. It swallowed the old passage that threaded through the hospital's grounds and replaced the medieval lane network with a spine running north to south across Paris. The boulevard was first planned as the Boulevard du Centre, but the news from Crimea gave it a different name. When you walk here now, you're walking on a street named for a Victorian military victory."
+        },
+        {
+          "text": "Look at the corner of rue Greneta and rue Saint-Denis for the remnants of the Fontaine de la Reine. It was rebuilt in 1732 on the spot where the hospital's main entrance stood, at number 28. The fountain doesn't run now, but it marks the place where Haussmann's street-cutter stopped digging. The hospital and the fountain form one thread: this was always a place where people arrived, rested, and moved on."
+        },
+        {
+          "text": "Before Haussmann, Rue Greneta was a small-trade district. Balzac wrote it in 1818 as filthy and crowded with workshops, their makers' names painted in gold on red-lacquered sheet metal at the landings. The button makers Trelon Weldon Weil opened at number 29 in 1845. The same craft-and-wholesale character runs through the textile buildings that came later. This block is part of the Sentier, the rag-trade district where Parisian fabrics were made and sold by the bolt."
+        },
+        {
+          "text": "Rue Réaumur was cut through in 1895 as an industrial boulevard for the fabric trade, with big glass bays and cast-iron columns so the merchants could see their wares in natural light. The city held a facade competition in 1897 to reward original buildings after Haussmann's strict rules loosened. Rue Réaumur became the showcase—130 rue Réaumur, the corner rotunda, is the standard example. The prize-winning glass-and-iron fronts were advertisements for the trades inside."
+        },
+        {
+          "text": "The street became the seat of French journalism. Le Parisien Libéré was at 124 rue Réaumur from 1944 to 1973. L'Équipe, France-Soir and Le Figaro all clustered within a few hundred metres. That's why the métro station has newspaper front pages as decoration on the Line 3 platforms, some of them tied to the Second World War. The press district left its mark even after the presses moved away."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "The Réaumur–Sébastopol métro station opened in 1904 as \"Rue Saint-Denis\" on Line 3. It was renamed in 1907 when Line 4 came through, opening on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath. The 1910 Seine flood shut Line 4 for weeks. Look at the Hector Guimard entrances on rue Réaumur and rue Saint-Denis—the fixed stairs and narrow portals reading \"Métro\" instead of \"Métropolitain\" because the access is tight. Those entrances are heritage-listed. Line 4's decor was rebuilt for automation with screen doors in late 2019, so the contrast with Line 3's white tiled vault is stark."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Krorän is a Uyghur halal restaurant whose name evokes Loulan, the ancient Silk Road city in Xinjiang. The menu runs to lamb skewers, hand-pulled noodle dishes, beef manti dumplings, crispy chicken naan and samsa. Mains cost about ten to thirteen euros. The honey cake is worth trying for dessert. Book ahead. A Silk Road kitchen sits in a textile-trade district—the narrative loops back to itself. The wholesalers once supplied fabrics; the restaurant brings Silk Road food to the same street grid."
+        },
+        {
+          "text": "Cour Greneta is a tiny lane, 55 metres long and 3.1 metres wide, running from rue Saint-Denis to rue Greneta. It was once called passage du Renard, then passage Greneta, then cour Greneta. It's a surviving fragment of the old lane network that the boulevard and rue Réaumur cut through. Look for the gate on the rue Saint-Denis side. Don't claim a link to the Cour des Miracles, the beggars' quarter near Saint-Sauveur that was destroyed in 1784—no source connects them."
+        },
+        {
+          "text": "At number 48 rue Greneta is the cité Beaurepaire, partly from 1780, partly from the 19th century—a surviving artisan courtyard. Beaurepaire was one of the streets merged into Greneta by an arrêté of 2 April 1868, when the street grew from 239 metres to 465. The courtyard is what's left of the old maze of lanes that the boulevard erased. The hospital, the fountain, the métro, the pressed lanes—this block is built from what Haussmann didn't demolish."
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "name": "sonnet5-off",
+      "model": "claude-sonnet-5",
+      "firstPartMs": 2419,
+      "totalMs": 22693,
+      "words": 839,
+      "parts": 11,
+      "taggedParts": 3,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "A métro station named after a thermometer and a battlefield. A street whose name may come from a dead hospital, mangled by centuries of Parisian tongues. This block sits where medieval Paris, Haussmann's boulevard, and a Silk Road kitchen all land on the same corner."
+        },
+        {
+          "text": "Rue Greneta started life as rue de la Trinité, named in a document from 1236. The entrance to the Hôpital de la Trinité, a hospital founded in the 1100s under the name hôpital de la Croix-de-la-Reine, opened onto this street. It took in travellers who arrived too late, after the gates of Philippe Auguste's city wall had already shut for the night. The hospital's cemetery ran along the street's north side."
+        },
+        {
+          "text": "Nobody agrees on where the name Greneta came from. One theory says a bourgeois named Darnetal gave his name to the street, which was called rue d'Arnetal by 1262, then wore down through Guernetat and Grenétat into Greneta. The royal censor Johanneau had another idea: that it comes from Trinitas, the hospital's own name, filtered through Trenetei and Trenetat. Either way, the street may still be whispering the name of a hospital that vanished centuries ago."
+        },
+        {
+          "place_id": "apple:ID1F6DCDC0FB80AB",
+          "text": "Cour Greneta is what's left of the old lane network the boulevard tore through. Fifty-five metres long, just over three metres wide, it ran from rue Saint-Denis to rue Greneta under three different names: passage du Renard, then passage Greneta, then cour Greneta. Look for the gate on the rue Saint-Denis side. Skip any story that ties it to the Cour des Miracles. No source backs that up, it's just local lore."
+        },
+        {
+          "text": "By 1868 the street had swallowed two others, rue du Renard-Saint-Sauveur and rue Beaurepaire, and doubled in length to 465 metres. That same decade, Haussmann's new boulevard was cutting straight through the old Trinité hospital grounds. Balzac had already captured what this street was before all that: in César Birotteau, he describes rue Greneta in 1818 as filthy, crowded with workshops, craftsmen's names painted in gold on red-lacquered sheet metal at every landing."
+        },
+        {
+          "text": "Boulevard de Sébastopol was planned under a dull working name, Boulevard du Centre. Then Sevastopol fell to the Allies on the 8th of September 1855, in the middle of the Crimean War, and the boulevard got its name instead. It became the spine of Haussmann's new Paris, its Right Bank section open to Châtelet by 1858. So the word on the métro sign overhead is a battle, not a place most Parisians have ever seen."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "Réaumur - Sébastopol opened in 1904 on Line 3, running for its first month under the name Rue Saint-Denis, with trains passing through without even stopping. Line 4 arrived in 1908, crossing underneath at right angles. The station's own name splices two unrelated men: René-Antoine Ferchault de Réaumur, the 18th-century polymath who gave his name to a thermometer scale, and the Crimean port of Sébastopol. A comic strip once joked about a traveller asking directions and being told to change at Vous-Sébastopol. On the Line 3 platforms, look for old newspaper front pages mounted as decor, some from the Second World War, a nod to the press houses that once lined rue Réaumur above."
+        },
+        {
+          "text": "That press connection is real. Rue Réaumur, cut through in 1895 and opened by President Félix Faure in 1897, became the beating heart of the French newspaper trade. Le Parisien Libéré ran out of 124 rue Réaumur from 1944 to 1973. By the 1950s, L'Équipe, France-Soir and Le Figaro all worked within a few hundred metres of here. The media habit never fully left the block, it just changed format: Agence TikTok has an office here now."
+        },
+        {
+          "text": "The street's glass-and-iron buildings exist because the city ran a competition. In 1897 Paris opened a facade contest, the concours de façades, to reward original buildings after Haussmann's strict rules eased up. Six buildings a year won. Rue Réaumur became the showcase, its fabric wholesalers building big glass bays and cast-iron columns behind stone fronts, essentially advertising the textile trade inside with architecture. That trade is the Sentier, Paris's rag district, and it explains why a department store called À Réaumur opened here in 1897 making its own ready-to-wear in house."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Krorän takes its name from Loulan, a lost city on the Silk Road in what's now Xinjiang. It's Uyghur food, and the lamb skewers, called kawap, are the thing to order, alongside hand-pulled noodle dishes like lagman and qoruma chöp, beef manti dumplings, and salted milk tea. A Silk Road kitchen sitting in a street built on textile wholesaling isn't a coincidence of geography so much as two trade routes meeting at the same corner, centuries apart."
+        },
+        {
+          "text": "Stand at the crossing and you've got a thermometer's inventor and a Crimean siege sharing a métro sign, a vanished hospital hiding inside a street name nobody can quite agree on, and a Uyghur restaurant serving lamb skewers where silk merchants once sold bolts of cloth behind cast-iron windows. Look up at the buildings around rue Réaumur for those glass-and-iron facades, they were built to be looked at."
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "name": "haiku55-low",
+      "model": "haiku",
+      "firstPartMs": 28657,
+      "totalMs": 33998,
+      "words": 705,
+      "parts": 12,
+      "taggedParts": 2,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "Rue Greneta is named after a hospital, and centuries of Parisian speech wore its name down. Haussmann's boulevard then cut through the old lanes beside it, and the street signs here now mark a Crimean War victory."
+        },
+        {
+          "text": "Rue Greneta's oldest layer is medieval. An act of 1236 calls it rue de la Trinité, because the main entrance of the Hôpital de la Trinité stood on it. The hospital began in the twelfth century as the Croix-de-la-Reine. It lodged travellers who reached the city after the gates of Philippe Auguste's wall had shut. Its cemetery bordered the street too."
+        },
+        {
+          "text": "Nobody agrees where the name Greneta came from. One theory names a bourgeois called Darnetal, who appears in an 1262 record as rue d'Arnetal, later worn down to Guernetat and Grenétat. The royal censor Johanneau proposed Trinitas, passed through Trenetei and Trenetat. If he is right, the street still carries the hospital's name, mangled by Parisian mouths."
+        },
+        {
+          "text": "Look at the corner where no. 28 rue Greneta meets 142 rue Saint-Denis. Sculpted remnants of the second Fontaine de la Reine survive there. It replaced a sixteenth-century fountain in 1732 and is disused now. It stands on the old Trinité entrance, so the fountain and the hospital are one story."
+        },
+        {
+          "text": "In 1868 an arrêté joined rue du Renard-Saint-Sauveur and rue Beaurepaire to Greneta, which grew from about 240 metres to 465. That merger is the street you walk today. On the Sébastopol side, Haussmann cut the boulevard from 1854, and it opened in 1858. A decree of 23 August 1858 governed its link to rue Greneta, replacing the old passage Greneta inside the Trinité enclosure."
+        },
+        {
+          "text": "The boulevard was first planned as boulevard du Centre. It was renamed after the Allied capture of Sevastopol on 8 September 1855, a Crimean port taken during the Crimean War. Its Right Bank section reached the Châtelet in 1858. The Left Bank continuation became boulevard Saint-Michel in 1867. The name on the street sign here is a war victory."
+        },
+        {
+          "text": "In 1818 Balzac's César Birotteau describes rue Greneta as filthy and crowded with workshops. Makers' names were painted in gold on red-lacquered sheet metal at the landings. The button makers Trelon Weldon Weil opened their first business at no. 29 in 1845. At no. 48 the entrance to the cité Beaurepaire is an artisan courtyard, partly from 1780."
+        },
+        {
+          "text": "Cour Greneta is a tiny lane, 55 metres long and 3.1 metres wide, running from 163 rue Saint-Denis to 32 rue Greneta. It was first called passage du Renard, then passage Greneta, then cour Greneta. Look for the gate on the rue Saint-Denis side. Locals tell a legend that links the area to the Grande Cour des Miracles, the beggars' quarter destroyed in 1784. No source ties cour Greneta to it."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "The station Réaumur - Sébastopol opened on Line 3 in 1904 under the name Rue Saint-Denis. It was renamed in 1907, ahead of Line 4, which opened on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath Line 4. On the Line 3 platforms, look for newspaper front pages used as decor, some from the Second World War."
+        },
+        {
+          "text": "Rue Réaumur's western section was cut in 1895 and inaugurated by President Félix Faure in 1897. Its buildings were fabric wholesalers' premises with big glass bays and cast-iron columns. At 130 rue Réaumur a corner rotunda is the standard example. The city's façade competition, opened on 6 December 1897, rewarded these glass-and-iron fronts, so the street works as a showcase for its trades."
+        },
+        {
+          "text": "124 rue Réaumur was built in 1904 for a consortium of silk merchants who wanted maximum light. From 1944 to 1973 it housed Le Parisien Libéré, under Claude Bellanger and Émilien Amaury. In the 1950s L'Équipe, France-Soir and Le Figaro were a few hundred metres away. That press world explains the newspapers on the métro platforms. The department store À Réaumur opened in 1897 and made its ready-to-wear in its own workshops."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Sentier's wholesalers once supplied fabrics to this district, and the Krorän Restaurant Uyghur brings Silk Road cooking to the same grid. Order the lamb skewers, the lagman noodles, the beef manti and a salted milk tea. Mains cost about €10 to €13, and booking ahead is advised."
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "name": "sonnet55-low",
+      "model": "sonnet",
+      "firstPartMs": 2279,
+      "totalMs": 11320,
+      "words": 616,
+      "parts": 10,
+      "taggedParts": 3,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "Rue Greneta started as the street of a medieval hospital for travellers locked out of Paris at night. Its name may be a mangled version of the hospital's own. Then Haussmann cut a boulevard through it, and the rag trade moved in."
+        },
+        {
+          "text": "In 1236 this street was called rue de la Trinité. The Hôpital de la Trinité stood here, founded in the twelfth century to lodge travellers who reached Paris after the gates of Philippe Auguste's wall had shut. The north side of the street bordered the hospital's cemetery. The name Greneta may be that word Trinité, worn down by Parisian tongues over centuries. A rival theory says it came from a bourgeois named Darnetal."
+        },
+        {
+          "place_id": "apple:ID1F6DCDC0FB80AB",
+          "text": "Look at the corner of number 28, where the hospital's entrance once stood. There you can find sculpted remnants of the Fontaine de la Reine, rebuilt in 1732 and long disused. Close by, Cour Greneta survives as a lane just over three metres wide. It was once the passage du Renard. Some call this the Cour des Miracles district. No source ties this lane to it, so treat that as local lore."
+        },
+        {
+          "text": "The street you see is a merger. In 1868 an arrêté joined rue du Renard-Saint-Sauveur and rue Beaurepaire onto Greneta, and it stretched from 239 metres to 465. Before that, Balzac described it in 1818 as filthy and crowded with workshops, makers' names painted in gold on red lacquered sheet metal at every landing. Button makers opened a first shop here in 1845."
+        },
+        {
+          "text": "Then came Haussmann. Boulevard de Sébastopol was first planned as Boulevard du Centre. After the Allies took Sevastopol on 8 September 1855, in the Crimean War, it got its name. It opened in 1858, and it swallowed the old passage Greneta inside the hospital enclosure. So the name on the métro sign is a battle victory, laid across a medieval lane."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "Réaumur - Sébastopol opened in 1904 as Rue Saint-Denis on Line 3. It was renamed in 1907, ahead of Line 4, which opened in April 1908. The lines cross at right angles, with Line 3 underneath. On the Line 3 platforms, look for newspaper front pages used as decor. Outside, the Guimard entrances are heritage-listed. Their portals read Métro, not Métropolitain, because the access is so narrow."
+        },
+        {
+          "text": "The Réaumur half of the name honours René-Antoine Ferchault de Réaumur, the polymath who gave his name to a temperature scale. The street itself is much younger than he is. Its western section was cut in 1895 and opened by President Félix Faure in 1897, lined with fabric wholesalers in iron frames with huge glass bays, meant to flood the cloth with light."
+        },
+        {
+          "text": "The city even held a facade competition from December 1897, rewarding original buildings after Haussmann's strict rules were relaxed. Six facades a year won honours, and Réaumur became the showcase. The big department store À Réaumur opened in 1897 and made its own ready-to-wear in house. This is the Sentier, Paris's rag-trade district, and the button makers on Greneta belong to the same story."
+        },
+        {
+          "text": "Cloth gave way to newspapers. Number 124 rue Réaumur, built in 1904 for silk merchants who wanted maximum light, housed Le Parisien Libéré from 1944 to 1973. L'Équipe, France-Soir and Le Figaro sat within a few hundred metres. That is why the métro has newspaper panels, and why media tenants like Agence TikTok still cluster around here."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Krorän Restaurant Uyghur serves Silk Road food to a street grid built on cloth. The name evokes Loulan, an ancient Silk Road city in Xinjiang. Reviewers point to the lamb skewers, the hand-pulled lagman noodles, beef manti dumplings, and the salted milk tea. Mains run about ten to thirteen euros, and booking is wise."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "sonnet55-low",
+      "model": "sonnet",
+      "firstPartMs": 2201,
+      "totalMs": 11788,
+      "words": 621,
+      "parts": 11,
+      "taggedParts": 3,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "Under your feet is a thirteenth-century hospital for travellers who arrived too late. The gates of Paris had shut, so they slept here instead. The street's odd name may be that hospital's name, worn down by centuries of Parisian mouths."
+        },
+        {
+          "text": "Start with the name. In 1236 this was the rue de la Trinité, because the main entrance of the Hôpital de la Trinité opened onto it. By 1262 it was the rue d'Arnetal. One theory says a bourgeois named Darnetal gave it that name, and it slowly wore down to Greneta. The royal censor Johanneau argued for Trinitas, through Trenetei and Trenetat."
+        },
+        {
+          "text": "The hospital began in the twelfth century as the hôpital de la Croix-de-la-Reine. It took in travellers who reached Paris after the gates of Philippe Auguste's wall had closed. The north side of the street ran along its cemetery. Today the street is longer than it was: in 1868 two neighbouring streets were folded into it, and it grew from 239 metres to 465."
+        },
+        {
+          "place_id": "apple:ID1F6DCDC0FB80AB",
+          "text": "L'Aparté sits beside a survivor of the old lane network. Cour Greneta is 55 metres long and barely three wide. It was first the passage du Renard, then passage Greneta, then cour Greneta. Look for its gate on the rue Saint-Denis side. Some people link it to the Cour des Miracles, but no source does. Treat that as local lore."
+        },
+        {
+          "text": "The hospital's entrance left one more trace. At the corner of number 28 and 142 rue Saint-Denis, look for sculpted fragments of the second Fontaine de la Reine. It replaced a sixteenth-century fountain in 1732 and has been dry for a long time. Those carved stones mark exactly where the pilgrims once knocked."
+        },
+        {
+          "text": "Then Haussmann arrived. Boulevard de Sébastopol was planned as the Boulevard du Centre, then renamed after the Allied capture of Sevastopol on 8 September 1855, in the Crimean War. Cut from 1854 and opened in 1858, it swallowed the old passage Greneta inside the hospital enclosure. The name on the métro sign is a Crimean War victory."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "Réaumur - Sébastopol opened in 1904 as Rue Saint-Denis on Line 3, and got its present name in 1907 in anticipation of Line 4, which opened on 21 April 1908. The two lines cross at right angles. The name joins Réaumur, the polymath of the thermometer scale, and the Crimean port. On Line 3, look for newspaper front pages used as decoration."
+        },
+        {
+          "text": "Those newspapers have a reason. Rue Réaumur's western stretch was cut in 1895 and opened by President Félix Faure in 1897. The buildings were for fabric wholesalers, with big glass bays and cast-iron columns. The city even ran a facade competition from December 1897, so the iron-and-glass fronts were prize-hunting advertisements for the trades inside."
+        },
+        {
+          "text": "The press moved in beside the cloth. Number 124 rue Réaumur, built in 1904 for silk merchants who wanted maximum light, housed Le Parisien Libéré from 1944 to 1973. In the fifties L'Équipe, France-Soir and Le Figaro were all within a few hundred metres. Today's media and agency tenants, like Agence TikTok, are the latest in that line."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Cloth explains the food too. Krorän Restaurant Uyghur serves Silk Road cooking, and its name evokes Loulan, an ancient Silk Road city in Xinjiang. Order the lamb skewers, the hand-pulled lagman noodles, or the beef manti dumplings. Mains run about ten to thirteen euros, and booking helps. It feeds a district that once sold the fabrics."
+        },
+        {
+          "text": "Balzac knew this trade street before any boulevard existed. In César Birotteau, he describes rue Greneta in 1818 as filthy and crowded with workshops, makers' names painted in gold on red-lacquered metal at each landing. Button makers opened at number 29 in 1845. Look up at the upper windows and imagine those gold letters."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "haiku55-low",
+      "model": "haiku",
+      "firstPartMs": 46801,
+      "totalMs": 51924,
+      "words": 779,
+      "parts": 12,
+      "taggedParts": 3,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "Here three streets meet, and each carries a different century. Rue Greneta may take its name from a medieval hospital, worn down by Parisian speech. Boulevard de Sébastopol honours a Crimean victory. Rue Réaumur is a showcase of iron and glass."
+        },
+        {
+          "text": "Begin with the hospital. In the twelfth century a hospital called the Croix-de-la-Reine opened here to lodge travellers who arrived after the gates of Philippe Auguste's wall had shut. An act of 1236 calls the street rue de la Trinité, because the hospital's main entrance stood on it. Its doors opened at number 28 rue Greneta and at 142 to 164 rue Saint-Denis, and its cemetery lay along the north side."
+        },
+        {
+          "text": "The name is a puzzle. One theory says a bourgeois called Darnetal lent the street his name, worn down through Guernetat and Grenétat. The royal censor Johanneau argued instead that Greneta comes from Trinitas, through Trenetei and Trenetat. If he is right, the street carries the hospital's own name, mangled by Parisian speech. Local lore links the area to the Grande Cour des Miracles, but no source ties this street to it."
+        },
+        {
+          "text": "In 1868 an arrêté joined rue du Renard-Saint-Sauveur and rue Beaurepaire to Greneta, and the street grew from 239 metres to 465. Haussmann's boulevard, cut from 1854, swallowed old lanes here. One survivor is cour Greneta, a lane 55 metres long and 3.1 metres wide that runs from 163 rue Saint-Denis to 32 rue Greneta. Look for its gate on the rue Saint-Denis side."
+        },
+        {
+          "text": "Boulevard de Sébastopol was first planned as the Boulevard du Centre. It took its present name after the Allied capture of Sevastopol on 8 September 1855, in the Crimean War. Haussmann's north-south spine opened its Right Bank section to the Châtelet in 1858. The name on the sign at the corner is a Crimean War victory."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "Réaumur - Sébastopol opened in 1904 as Rue Saint-Denis on Line 3, and took its present name in 1907, ahead of Line 4, which opened on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath Line 4. The name joins René-Antoine Ferchault de Réaumur, the polymath who gave his name to the Réaumur thermometer scale, and the Crimean port. The 1910 Seine flood shut Line 4 for several weeks."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "On the Line 3 platforms, newspaper front pages hang as decor, some tied to the Second World War, a nod to the press houses that once lined rue Réaumur. Outside, Hector Guimard's entrances on rue Réaumur and rue Saint-Denis are heritage-listed, and their portals read Métro in short form because the access is narrow. A Gotlib joke has Réaumur asking the way to Châtelet and being told to change at Vous-Sébastopol."
+        },
+        {
+          "text": "Rue Réaumur's western section was cut in 1895 and inaugurated by President Félix Faure in 1897. Its fabric wholesalers built with big glass bays and cast-iron columns, and stone cladding over metal frames. The city opened a facade competition on 6 December 1897, and six fronts a year were honoured. Those glass and iron fronts were prize entries in a contest that rewarded attractive buildings once Haussmann's strict rules loosened. Find the corner rotunda at 130 rue Réaumur and look at its glass bays."
+        },
+        {
+          "text": "Rue Réaumur became the centre of the French press. 124 rue Réaumur, built in 1904 for a consortium of silk merchants who wanted maximum light, housed Le Parisien Libéré from 1944 to 1973. In the 1950s L'Équipe, France-Soir and Le Figaro sat within a few hundred metres. Agence TikTok, with an office on this block, keeps the media tenancy going."
+        },
+        {
+          "text": "Greneta was a workshop street long before the boulevard. In 1818 Balzac's César Birotteau describes it as filthy and crowded, with makers' names painted in gold on red lacquered sheet metal at the landings. The button makers Trelon Weldon Weil opened at number 29 in 1845. In 1897 the department store À Réaumur made its ready-to-wear in its own workshops, the same rag trade that filled the Sentier."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Krorän Restaurant Uyghur is a halal kitchen named after Loulan, the ancient Silk Road city in Xinjiang. Order the lamb kawap skewers or the lagman noodles. Reviewers also praise the beef manti dumplings and the salted milk tea. Mains run about 10 to 13 euros, and booking is advised, so reserve before you arrive."
+        },
+        {
+          "text": "At the corner of number 28 rue Greneta and 142 rue Saint-Denis, look for sculpted remnants of the second Fontaine de la Reine. It replaced a sixteenth-century fountain in 1732 and is disused now. It stands on the site of the old Trinité entrance, so the fountain and the hospital form one thread. Stand at that corner and look for the carved stone."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "sonnet5-off",
+      "model": "claude-sonnet-5",
+      "firstPartMs": 2734,
+      "totalMs": 21687,
+      "words": 779,
+      "parts": 10,
+      "taggedParts": 3,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "In 1236, this street had a different name: rue de la Trinité, after a hospital whose main gate stood right here, taking in travelers who arrived after the city gates had already shut for the night. The hospital is gone. But the name that replaced it, Greneta, might still be a mangled echo of that lost word, Trinitas, worn down by Parisian tongues over five centuries."
+        },
+        {
+          "text": "Nobody agrees on where Greneta came from. One theory says a bourgeois named Darnetal gave his name to the street, which by 1262 was rue d'Arnetal, then slid into Guernetat, then Grenétat. The other theory, from a royal censor named Johanneau, says it is Trinitas all along, filed down through Trenetei and Trenetat. Either way, at the corner where this street meets rue Saint-Denis, look for carved stone fragments built into the wall. They're what remains of the Fontaine de la Reine, rebuilt in 1732 on the exact spot where the old hospital's entrance once stood."
+        },
+        {
+          "text": "By 1818, Balzac was writing about this street in César Birotteau and calling it filthy, packed with workshops, makers' names painted in gold on red lacquered sheet metal above every doorway. It was a trade street long before anyone called it fashionable. A button-making firm, Trelon Weldon Weil, opened here in 1845. That small-goods, wholesale character never really left. It just changed products."
+        },
+        {
+          "text": "In 1868, the street as you're walking it now didn't exist in this form. An arrêté that April fused two older lanes, rue du Renard-Saint-Sauveur and rue Beaurepaire, into Greneta, nearly doubling its length. This was Haussmann's doing. Boulevard de Sébastopol had already been cut through in 1854, swallowing a tangle of medieval passages, including one that ran straight through the old Trinité hospital grounds. The boulevard itself was first going to be called Boulevard du Centre. It got renamed after Sébastopol fell to the allies in the Crimean War on 8 September 1855, which is why a French street carries the name of a captured Russian port."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "That same war gave its name to the métro station below you. Réaumur-Sébastopol opened in 1904 as a stop called Rue Saint-Denis, and legend has it trains ran through without even stopping for the first month. It only became Réaumur-Sébastopol in 1907, ahead of a second line arriving in 1908. The two lines cross at right angles down there, one running beneath the other. Up top, look for the station's Hector Guimard entrances on rue Réaumur and rue Saint-Denis. They're narrow, with fixed stairs, and the portal reads Métro, not Métropolitain, simply because there wasn't room to fit the longer word."
+        },
+        {
+          "text": "Rue Réaumur itself is younger than you'd think. The stretch nearest you wasn't cut through until 1895, opened by President Félix Faure in 1897, built for fabric wholesalers who wanted light. The city had just loosened its old Haussmann building rules and launched a facade competition that same year, rewarding builders for originality instead of uniformity. That's why this street looks different from a typical Paris boulevard: iron frames, glass bays, cast stone dressing up what are basically factory fronts. It made the street a showcase for the textile trade working behind that glass."
+        },
+        {
+          "text": "That trade brought the newspapers. One of the big buildings nearby, put up in 1904 for a group of silk merchants chasing maximum daylight, later became the seat of a major Paris newspaper into the 1970s. Within a few hundred meters, other papers set up shop too. That's the real reason the métro platforms below display old newspaper front pages as wall decor. It's not random decoration. It's advertising for a trade the street actually ran on."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Walk past Krorän and you're looking at a Uyghur halal kitchen named for Loulan, an ancient Silk Road city in what's now Xinjiang. Order the lamb skewers, the hand-pulled noodles, or the beef manti dumplings, and finish with salted milk tea if you want the full local order. It's a strange but fitting pairing: a Silk Road kitchen sitting in a neighborhood that spent two centuries moving fabric and thread for a living."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "The station's name itself is a collision of two unrelated men. Réaumur was the 18th-century polymath who gave us a thermometer scale. Sébastopol was a Crimean port nobody here had ever seen. A French cartoonist once made a running joke out of it, a character asking directions to Châtelet and getting told to change at Vous-Sébastopol instead."
+        },
+        {
+          "text": "Before you move on, find that worn stone at the Greneta and Saint-Denis corner. It's the last visible trace of a hospital gate that gave this street its first name, seven hundred years before the métro, the boulevard, or the noodle shop ever existed."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "haiku45-off",
+      "model": "claude-haiku-4-5",
+      "firstPartMs": 2957,
+      "totalMs": 25376,
+      "words": 1038,
+      "parts": 9,
+      "taggedParts": 2,
+      "spokenUrls": false,
+      "metaNarration": false,
+      "story": [
+        {
+          "text": "This block sits on the border between the 2nd and 3rd arrondissements, where three street names meet: Rue Greneta, Boulevard de Sébastopol, and Rue Réaumur. All three are accidents of history, remade by war, urban planning, and the trades that shaped them. Medieval pilgrims used to arrive here too late at the city gates, and the hospital that sheltered them left its name in the street. Walk these blocks and you're walking through layers of Paris that each thought they'd remade the city forever, until the next one came along."
+        },
+        {
+          "text": "In 1236 an act called this street rue de la Trinité after the hospital that stood here. The Hôpital de la Trinité was founded in the 12th century—it goes back further as the hôpital de la Croix-de-la-Reine—and its purpose was shelter. When the gates of Philippe Auguste's wall shut at night, travellers who'd arrived too late slept here. The hospital's main entrance was at number 28 Rue Greneta, and its cemetery lined the north side of the street. The name Greneta itself is a puzzle. Medieval Parisians may have mangled Trinitas into Trenetei and Grenétat, or perhaps it corrupted from a bourgeois called Darnetal. Either way, the street's name is the hospital's name, worn down by time."
+        },
+        {
+          "text": "In 1732, long after the hospital was gone, the city rebuilt the Fontaine de la Reine at the corner of number 28 Rue Greneta and 142 Rue Saint-Denis. It replaced a 16th-century fountain that had stood on the same spot—the old hospital entrance. Look at that corner now and you'll see carved remnants of the second fountain still there, disused and built into the modern wall. The fountain and the hospital form one thread: the street's past as a place where travellers stopped, where charity was built into the city's grid."
+        },
+        {
+          "text": "Rue Greneta as it exists today is a merger. In 1868 the city joined rue du Renard-Saint-Sauveur and rue Beaurepaire to Greneta, nearly doubling its length from 239 metres to 465 metres. The same decade, Haussmann's Boulevard de Sébastopol was cut through, finished in 1858. That boulevard swallowed old lanes. Where the passage Greneta once ran inside the old Trinité enclosure, the boulevard now cuts straight through. Haussmann didn't name it Boulevard du Centre, though that was the plan. In September 1855, the Allies captured the port of Sevastopol in the Crimean War, and Paris renamed the boulevard to celebrate. The sign on your métro says Réaumur-Sébastopol, which is a Crimean War victory."
+        },
+        {
+          "text": "Rue Réaumur was cut in 1895 and opened in 1897 by President Félix Faure. It was built for the textile trade. The buildings were for fabric wholesalers and had enormous glass bays and cast-iron columns—metal frames with stone cladding, with iron and glass left exposed on purpose. In 1897 the city held a façade competition to reward original, attractive buildings. Rue Réaumur became the showcase. Six buildings a year were honoured after Haussmann's rules had loosened, and the street's glass-and-iron fronts were prize-winning advertisements for the trades inside. Number 130, a corner rotunda, is the clearest example. Walk the street and you're walking past a commerce competition in stone and glass."
+        },
+        {
+          "place_id": "apple:I4F09F91DE734C1C4",
+          "text": "Réaumur-Sébastopol opened as Rue Saint-Denis station in 1904 on Line 3. For a month trains ran through without stopping. It was renamed in 1907 when Line 4 was planned, and Line 4 opened on 21 April 1908. The two lines cross at right angles, with Line 3 running beneath Line 4. The 1910 Seine flood shut Line 4 for weeks. On the Line 3 platforms, look for old newspaper front pages displayed as decor—some tied to the Second World War. They nod to the press houses that once lined Rue Réaumur, what people called the République du Croissant. The Hector Guimard entrances on Rue Réaumur and Rue Saint-Denis have narrow fixed stairs because the access was tight. They're heritage-listed. Line 4's old decor was rebuilt for automation, with screen doors fitted in 2019, so the contrast with Line 3's white tiled vault is easy to see."
+        },
+        {
+          "text": "In the 1950s and 1960s, Rue Réaumur was the spine of French journalism. Le Parisien Libéré sat at 124 Rue Réaumur from 1944 to 1973 under Claude Bellanger and Émilien Amaury. L'Équipe, France-Soir and Le Figaro were all within a few hundred metres. Number 124 was built in 1904 for a consortium of silk merchants who wanted maximum light—the building has a rotunda skylight. The press moved on, but the building memory stays. Today the block holds media tenants: Agence TikTok and Skyrock at 37 bis Rue Greneta carry forward the same use of these buildings as gathering places for people who broadcast and distribute words."
+        },
+        {
+          "place_id": "apple:IF123E2185E373E28",
+          "text": "Krorän Restaurant Uyghur sits on this block, also listed as Feu de Krorän or Le 831. It's a halal Uyghur kitchen, and the name evokes Loulan, the ancient Silk Road city in Xinjiang. Order the lamb skewers called kawap, hand-pulled noodles with qoruma chöp or lagman, beef manti dumplings, or crispy chicken naan with salted milk tea. Mains run about 10 to 13 euros. Booking is advised. A Silk Road kitchen sits in a textile-trade district. Sentier's wholesalers once supplied fabrics to the city. The restaurant brings Silk Road food to the same street grid where cloth merchants built their warehouses."
+        },
+        {
+          "text": "Rue Greneta runs a short way beyond the block to Au Rocher de Cancale at numbers 73 to 75, whose main entrance is at 78 Rue Montorgueil. This is the neighbourhood's famous old oyster house and a literary haunt. The block is at the edge of the Montorgueil food quarter, where small trades and food have always mixed. At number 48 is the entrance to the cité Beaurepaire, partly from 1780 and partly from the first half of the 19th century—a surviving artisan courtyard. The Beaurepaire name is one of the streets the city merged into Greneta in 1868. Cour Greneta is a tiny lane off Rue Saint-Denis, 55 metres long and 3.1 metres wide, running from 163 Rue Saint-Denis to 32 Rue Greneta. It was first called passage du Renard, then passage Greneta, then cour Greneta. It's a surviving fragment of the old lane network that the boulevard and Rue Réaumur cut through. Look for the gate on the Rue Saint-Denis side."
+        }
+      ]
+    }
+  ]
+}

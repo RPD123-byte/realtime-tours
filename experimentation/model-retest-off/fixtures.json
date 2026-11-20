@@ -1,0 +1,2936 @@
+[
+  {
+    "id": "block-0db0bb321271f112",
+    "area": {
+      "id": "block-0db0bb321271f112",
+      "name": "Rue Greneta · Boulevard de Sébastopol · Rue Réaumur",
+      "polygon": [
+        {
+          "lat": 48.8652156,
+          "lng": 2.3514138
+        },
+        {
+          "lat": 48.865212,
+          "lng": 2.3515083
+        },
+        {
+          "lat": 48.8652254,
+          "lng": 2.3518096
+        },
+        {
+          "lat": 48.8652347,
+          "lng": 2.3518919
+        },
+        {
+          "lat": 48.8652497,
+          "lng": 2.3519977
+        },
+        {
+          "lat": 48.8656907,
+          "lng": 2.3522467
+        },
+        {
+          "lat": 48.8661192,
+          "lng": 2.3524895
+        },
+        {
+          "lat": 48.8661386,
+          "lng": 2.3524995
+        },
+        {
+          "lat": 48.8662121,
+          "lng": 2.3525614
+        },
+        {
+          "lat": 48.866236,
+          "lng": 2.352448
+        },
+        {
+          "lat": 48.8662558,
+          "lng": 2.3523575
+        },
+        {
+          "lat": 48.8662638,
+          "lng": 2.3523207
+        },
+        {
+          "lat": 48.8663289,
+          "lng": 2.3520232
+        },
+        {
+          "lat": 48.866269,
+          "lng": 2.3519889
+        },
+        {
+          "lat": 48.8660423,
+          "lng": 2.3518603
+        },
+        {
+          "lat": 48.8657528,
+          "lng": 2.3517067
+        },
+        {
+          "lat": 48.865267,
+          "lng": 2.3514404
+        }
+      ],
+      "bounds": {
+        "south": 48.865212,
+        "north": 48.8663289,
+        "west": 2.3514138,
+        "east": 2.3525614
+      },
+      "source": "osm-streets"
+    },
+    "places": [
+      {
+        "id": "apple:réaumur - sébastopol:48.866171:2.351863",
+        "name": "Réaumur - Sébastopol",
+        "lat": 48.866171,
+        "lng": 2.351863,
+        "tags": {
+          "name": "Réaumur - Sébastopol",
+          "description": "Réaumur - Sébastopol is listed in Apple Maps as parking.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866171,2.351863&q=R%C3%A9aumur%20-%20S%C3%A9bastopol",
+          "apple_category": "Parking",
+          "contact:phone": "+33 890 177 598",
+          "addr:full": "29 Rue de Palestro, 75002 Paris, France",
+          "wikidata": "Q669850",
+          "wikipedia": "fr:Réaumur - Sébastopol (métro de Paris)"
+        },
+        "kind": "place=Parking",
+        "icon": "park",
+        "score": 75
+      },
+      {
+        "id": "apple:I4F09F91DE734C1C4",
+        "name": "Réaumur - Sébastopol",
+        "lat": 48.865673,
+        "lng": 2.352332,
+        "tags": {
+          "name": "Réaumur - Sébastopol",
+          "description": "Réaumur - Sébastopol is listed in Apple Maps as public transport.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865673,2.352332&q=R%C3%A9aumur%20-%20S%C3%A9bastopol",
+          "apple_category": "PublicTransport",
+          "addr:full": "Paris, France",
+          "wikidata": "Q669850",
+          "wikipedia": "fr:Réaumur - Sébastopol (métro de Paris)"
+        },
+        "kind": "place=Public transport",
+        "icon": "pin",
+        "score": 60
+      },
+      {
+        "id": "apple:IF123E2185E373E28",
+        "name": "Krorän Restaurant Uyghur",
+        "lat": 48.8654664,
+        "lng": 2.3518789,
+        "tags": {
+          "name": "Krorän Restaurant Uyghur",
+          "description": "Krorän Restaurant Uyghur is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654664,2.3518789&q=Kror%C3%A4n%20Restaurant%20Uyghur",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "website": "https://www.instagram.com/kroran_restauran/",
+          "contact:phone": "+33 6 64 80 79 26",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 10
+      },
+      {
+        "id": "apple:I1DAE98F24B43D0A8",
+        "name": "Le 831",
+        "lat": 48.8654659,
+        "lng": 2.3519228,
+        "tags": {
+          "name": "Le 831",
+          "description": "Le 831 is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654659,2.3519228&q=Le%20831",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "website": "https://www.restaurant-le-831.com/",
+          "contact:phone": "+33 9 79 26 25 57",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 10
+      },
+      {
+        "id": "apple:I9969828AFE21B33D",
+        "name": "Sushi Gourmet",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "Sushi Gourmet",
+          "description": "Sushi Gourmet is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=Sushi%20Gourmet",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "website": "https://sushigourmet.com",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 10
+      },
+      {
+        "id": "apple:I65B68BCCF0FA44D1",
+        "name": "Wasabi",
+        "lat": 48.8655261,
+        "lng": 2.3519184,
+        "tags": {
+          "name": "Wasabi",
+          "description": "Wasabi is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8655261,2.3519184&q=Wasabi",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "website": "https://wasabicorner.fr",
+          "contact:phone": "+33 1 40 26 44 78",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 10
+      },
+      {
+        "id": "apple:ID1F9CDF1C0A18E0E",
+        "name": "Chez JeanJean",
+        "lat": 48.8656453,
+        "lng": 2.3515159,
+        "tags": {
+          "name": "Chez JeanJean",
+          "description": "Chez JeanJean is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656453,2.3515159&q=Chez%20JeanJean",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "contact:phone": "+33 6 17 74 78 06",
+          "addr:full": "19 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:I1125CC695552FB64",
+        "name": "Infinity Life",
+        "lat": 48.8654777,
+        "lng": 2.3518758,
+        "tags": {
+          "name": "Infinity Life",
+          "description": "Infinity Life is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654777,2.3518758&q=Infinity%20Life",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:I8081974514FA441C",
+        "name": "Restaurant Feu de Kiroran",
+        "lat": 48.8654876,
+        "lng": 2.3518467,
+        "tags": {
+          "name": "Restaurant Feu de Kiroran",
+          "description": "Restaurant Feu de Kiroran is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654876,2.3518467&q=Restaurant%20Feu%20de%20Kiroran",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "contact:phone": "+33 6 46 72 73 21",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:soupe pho:48.8654366:2.3521234",
+        "name": "Soupe Pho",
+        "lat": 48.8654366,
+        "lng": 2.3521234,
+        "tags": {
+          "name": "Soupe Pho",
+          "description": "Soupe Pho is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654366,2.3521234&q=Soupe%20Pho",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "addr:full": "75003 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:I172F6CE9D4C0B194",
+        "name": "Tanritar",
+        "lat": 48.8654911,
+        "lng": 2.3518413,
+        "tags": {
+          "name": "Tanritar",
+          "description": "Tanritar is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654911,2.3518413&q=Tanritar",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:I3EC56899BA93A14E",
+        "name": "Atlantis Press",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Atlantis Press",
+          "description": "Atlantis Press is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Atlantis%20Press",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.atlantis-press.com/",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:I4A4E08529330E112",
+        "name": "Cinna",
+        "lat": 48.8652946,
+        "lng": 2.3517747,
+        "tags": {
+          "name": "Cinna",
+          "description": "Cinna is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652946,2.3517747&q=Cinna",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.cinna.fr/en/shop/paris",
+          "contact:phone": "+33 1 40 26 99 32",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IC2DA12710EC3B013",
+        "name": "Monoprix",
+        "lat": 48.865783,
+        "lng": 2.352023,
+        "tags": {
+          "name": "Monoprix",
+          "description": "Monoprix is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865783,2.352023&q=Monoprix",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.monoprix.fr/763.html",
+          "contact:phone": "+33 1 42 33 36 15",
+          "addr:full": "97 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:I81842584DE910F9D",
+        "name": "NYX Professional Makeup",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "NYX Professional Makeup",
+          "description": "NYX Professional Makeup is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=NYX%20Professional%20Makeup",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "http://www.nyxcosmetics.fr",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:I60F3CF8DB80CB69B",
+        "name": "Quadro",
+        "lat": 48.865394,
+        "lng": 2.3518523,
+        "tags": {
+          "name": "Quadro",
+          "description": "Quadro is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865394,2.3518523&q=Quadro",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.quadro.fr/magasins/paris-2-75002",
+          "contact:phone": "+33 1 85 53 70 17",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IFD4587B17604DFEC",
+        "name": "Springer Nature",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Springer Nature",
+          "description": "Springer Nature is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Springer%20Nature",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "http://www.springernature.com/fr",
+          "contact:phone": "+33 1 40 26 80 09",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IB768ED3BE7B7320F",
+        "name": "Veneta Cucine",
+        "lat": 48.866268,
+        "lng": 2.3518957,
+        "tags": {
+          "name": "Veneta Cucine",
+          "description": "Veneta Cucine is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866268,2.3518957&q=Veneta%20Cucine",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://venetacucine.fr/retailer/veneta-cucine-paris-2eme/",
+          "contact:phone": "+33 9 53 14 44 56",
+          "addr:full": "53 Rue Réaumur, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:f.l.conseils paris:48.865281:2.351345",
+        "name": "F.L.Conseils Paris",
+        "lat": 48.865281,
+        "lng": 2.351345,
+        "tags": {
+          "name": "F.L.Conseils Paris",
+          "description": "F.L.Conseils Paris is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865281,2.351345&q=F.L.Conseils%20Paris",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 7 45 17 82 80",
+          "addr:full": "14 Rue Greneta, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:I641A156BCFC92CEE",
+        "name": "Need for Slots France",
+        "lat": 48.865354,
+        "lng": 2.3514,
+        "tags": {
+          "name": "Need for Slots France",
+          "description": "Need for Slots France is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865354,2.3514&q=Need%20for%20Slots%20France",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 7 59 15 29 15",
+          "addr:full": "15 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:ICE1D2871C0AFAC18",
+        "name": "Promotion Sept",
+        "lat": 48.86537,
+        "lng": 2.351825,
+        "tags": {
+          "name": "Promotion Sept",
+          "description": "Promotion Sept is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.86537,2.351825&q=Promotion%20Sept",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 1 40 26 56 30",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:I58F863ABC4C8DD8",
+        "name": "A.B.C",
+        "lat": 48.865869,
+        "lng": 2.352042,
+        "tags": {
+          "name": "A.B.C",
+          "description": "A.B.C is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865869,2.352042&q=A.B.C",
+          "apple_category": "Place",
+          "website": "http://www.agrapresse.fr",
+          "contact:phone": "+33 1 42 74 28 00",
+          "addr:full": "84 Boulevard de Sébastopol, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I6F078B4E2DDB64A",
+        "name": "ACTANCES",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "ACTANCES",
+          "description": "ACTANCES is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=ACTANCES",
+          "apple_category": "Place",
+          "website": "http://actances.com/",
+          "contact:phone": "+33 6 31 50 08 61",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IE3DFDA21DF25BC1",
+        "name": "Agence TikTok",
+        "lat": 48.865485,
+        "lng": 2.351884,
+        "tags": {
+          "name": "Agence TikTok",
+          "description": "Agence TikTok is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865485,2.351884&q=Agence%20TikTok",
+          "apple_category": "Place",
+          "website": "https://www.theutopia.fr/",
+          "contact:phone": "+33 7 56 88 68 18",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IAFB28F9E8C3D4C0A",
+        "name": "Agof",
+        "lat": 48.8653816,
+        "lng": 2.3518199,
+        "tags": {
+          "name": "Agof",
+          "description": "Agof is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653816,2.3518199&q=Agof",
+          "apple_category": "Place",
+          "website": "http://www.agof.info/contact/",
+          "contact:phone": "+33 1 43 43 01 00",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I3E8FC776B31C5DBC",
+        "name": "Antoine Lorgnier",
+        "lat": 48.865506,
+        "lng": 2.351687,
+        "tags": {
+          "name": "Antoine Lorgnier",
+          "description": "Antoine Lorgnier is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865506,2.351687&q=Antoine%20Lorgnier",
+          "apple_category": "Place",
+          "website": "http://antoinelorgnier.com/",
+          "contact:phone": "+33 6 85 71 00 44",
+          "addr:full": "14 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I1A38BD1FFCFF377D",
+        "name": "Breega Capital",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Breega Capital",
+          "description": "Breega Capital is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Breega%20Capital",
+          "apple_category": "Place",
+          "website": "https://breega.org/",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I5C0D6CDFBC298A61",
+        "name": "Causidicor",
+        "lat": 48.865402,
+        "lng": 2.351426,
+        "tags": {
+          "name": "Causidicor",
+          "description": "Causidicor is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865402,2.351426&q=Causidicor",
+          "apple_category": "Place",
+          "website": "http://www.causidicor.com",
+          "contact:phone": "+33 1 45 41 04 03",
+          "addr:full": "15 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I9FDEDC11833483A6",
+        "name": "CGA Partenaire",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "CGA Partenaire",
+          "description": "CGA Partenaire is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=CGA%20Partenaire",
+          "apple_category": "Place",
+          "website": "https://www.oga-francepartenaire.fr/",
+          "contact:phone": "+33 1 44 50 51 51",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IC7140A32F842A976",
+        "name": "Circeo",
+        "lat": 48.866107,
+        "lng": 2.352091,
+        "tags": {
+          "name": "Circeo",
+          "description": "Circeo is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866107,2.352091&q=Circeo",
+          "apple_category": "Place",
+          "website": "https://circeo.today/",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I1E5C28E9C6F3D39",
+        "name": "Cnp Go Gm",
+        "lat": 48.8653632,
+        "lng": 2.3518033,
+        "tags": {
+          "name": "Cnp Go Gm",
+          "description": "Cnp Go Gm is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653632,2.3518033&q=Cnp%20Go%20Gm",
+          "apple_category": "Place",
+          "website": "https://cnpgo-gm.fr/",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I3E1329CB45D51595",
+        "name": "COGICEO",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "COGICEO",
+          "description": "COGICEO is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=COGICEO",
+          "apple_category": "Place",
+          "website": "https://www.cogiceo.com/",
+          "contact:phone": "+33 1 83 06 11 46",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I23A9373FC423A200",
+        "name": "Collège National Des Gynécologues Et Obstétricien Français",
+        "lat": 48.8653694,
+        "lng": 2.3517716,
+        "tags": {
+          "name": "Collège National Des Gynécologues Et Obstétricien Français",
+          "description": "Collège National Des Gynécologues Et Obstétricien Français is listed in Apple Maps as university.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653694,2.3517716&q=Coll%C3%A8ge%20National%20Des%20Gyn%C3%A9cologues%20Et%20Obst%C3%A9tricien%20Fran%C3%A7ais",
+          "apple_category": "University",
+          "website": "https://cngof.fr/",
+          "contact:phone": "+33 1 43 43 01 00",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=University",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IDEA015D7AAA7C292",
+        "name": "Conseil International Des Musées ICOM",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Conseil International Des Musées ICOM",
+          "description": "Conseil International Des Musées ICOM is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Conseil%20International%20Des%20Mus%C3%A9es%20ICOM",
+          "apple_category": "Place",
+          "website": "https://www.facebook.com/ObsTraffic",
+          "contact:phone": "+33 1 47 34 05 00",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:ID3D7983F74BAF965",
+        "name": "Consigne Pickup",
+        "lat": 48.865818,
+        "lng": 2.351965,
+        "tags": {
+          "name": "Consigne Pickup",
+          "description": "Consigne Pickup is listed in Apple Maps as post office.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865818,2.351965&q=Consigne%20Pickup",
+          "apple_category": "PostOffice",
+          "website": "http://consigne.pickup.fr/info.php?p=6111X",
+          "addr:full": "99 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Post office",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IC5F0E09ECADCDCA2",
+        "name": "Enrsur",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Enrsur",
+          "description": "Enrsur is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Enrsur",
+          "apple_category": "Place",
+          "website": "https://www.enrsur.com/",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IEAA8DADD0A44FAD6",
+        "name": "FL Conseils",
+        "lat": 48.865366,
+        "lng": 2.351737,
+        "tags": {
+          "name": "FL Conseils",
+          "description": "FL Conseils is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865366,2.351737&q=FL%20Conseils",
+          "apple_category": "Place",
+          "website": "http://www.flconseilsparis.com",
+          "contact:phone": "+33 1 40 41 99 61",
+          "addr:full": "13 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IA2EE812C57D1B063",
+        "name": "Flynt",
+        "lat": 48.865372,
+        "lng": 2.351803,
+        "tags": {
+          "name": "Flynt",
+          "description": "Flynt is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865372,2.351803&q=Flynt",
+          "apple_category": "Place",
+          "website": "https://www.goflynt.io/",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:ICA6096EF5BD84BB7",
+        "name": "Fonds pour la Sante des Femmes",
+        "lat": 48.8653632,
+        "lng": 2.3518033,
+        "tags": {
+          "name": "Fonds pour la Sante des Femmes",
+          "description": "Fonds pour la Sante des Femmes is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653632,2.3518033&q=Fonds%20pour%20la%20Sante%20des%20Femmes",
+          "apple_category": "Place",
+          "website": "http://fsf-cngof.com/",
+          "contact:phone": "+33 7 82 79 46 65",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IF5BDF671C0ABFAF5",
+        "name": "GM Granit et Marbre",
+        "lat": 48.866144,
+        "lng": 2.351778,
+        "tags": {
+          "name": "GM Granit et Marbre",
+          "description": "GM Granit et Marbre is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866144,2.351778&q=GM%20Granit%20et%20Marbre",
+          "apple_category": "Place",
+          "website": "http://gmgranitetmarbre.com/",
+          "contact:phone": "+33 9 81 46 35 12",
+          "addr:full": "29 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I1D3C31C60A0988DF",
+        "name": "Ideuzo",
+        "lat": 48.8661182,
+        "lng": 2.3520344,
+        "tags": {
+          "name": "Ideuzo",
+          "description": "Ideuzo is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8661182,2.3520344&q=Ideuzo",
+          "apple_category": "Place",
+          "website": "https://ideuzo.com/en/agencies/paris-agency/",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:ID1F6DCDC0FB80AB",
+        "name": "L'Aparté",
+        "lat": 48.8662126,
+        "lng": 2.3518665,
+        "tags": {
+          "name": "L'Aparté",
+          "description": "L'Aparté is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8662126,2.3518665&q=L'Apart%C3%A9",
+          "apple_category": "Place",
+          "website": "https://www.lesapartes.com/locations/appartement-evenementiel-palestro",
+          "contact:phone": "+33 1 84 80 52 02",
+          "addr:full": "29 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IBDD144B50DE38C1F",
+        "name": "Le Marais - Arts et Metiers City Apartment",
+        "lat": 48.8657346,
+        "lng": 2.351895,
+        "tags": {
+          "name": "Le Marais - Arts et Metiers City Apartment",
+          "description": "Le Marais - Arts et Metiers City Apartment is listed in Apple Maps as hotel.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8657346,2.351895&q=Le%20Marais%20-%20Arts%20et%20Metiers%20City%20Apartment",
+          "apple_category": "Hotel",
+          "website": "https://www.booking.com/hotel/fr/le-marais-arts-et-metiers-city-apartment-paris.fr.html?",
+          "contact:phone": "+33 7 55 52 14 96",
+          "addr:full": "16 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Hotel",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I2EB1773B526B7E0F",
+        "name": "Libr",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Libr",
+          "description": "Libr is listed in Apple Maps as fitness center.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Libr",
+          "apple_category": "FitnessCenter",
+          "website": "https://www.libr.care/",
+          "contact:phone": "+33 6 20 55 65 20",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Fitness center",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IDBCC8E5A14CF637F",
+        "name": "Mademoiselle M",
+        "lat": 48.8656906,
+        "lng": 2.3515524,
+        "tags": {
+          "name": "Mademoiselle M",
+          "description": "Mademoiselle M is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656906,2.3515524&q=Mademoiselle%20M",
+          "apple_category": "Place",
+          "website": "https://www.mademoisellem.com",
+          "contact:phone": "+33 1 42 36 16 02",
+          "addr:full": "19 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I2F575D5F84573038",
+        "name": "Nextlane France",
+        "lat": 48.866107,
+        "lng": 2.352091,
+        "tags": {
+          "name": "Nextlane France",
+          "description": "Nextlane France is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866107,2.352091&q=Nextlane%20France",
+          "apple_category": "Place",
+          "website": "https://www.nextlane.com/",
+          "contact:phone": "+33 4 78 78 11 00",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I4F8AD596CD7829E8",
+        "name": "Pat Prosphair",
+        "lat": 48.8660107,
+        "lng": 2.351766,
+        "tags": {
+          "name": "Pat Prosphair",
+          "description": "Pat Prosphair is listed in Apple Maps as beauty.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660107,2.351766&q=Pat%20Prosphair",
+          "apple_category": "Beauty",
+          "website": "https://www.facebook.com/prosphair/",
+          "contact:phone": "+33 9 83 57 60 69",
+          "addr:full": "25 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Beauty",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I481875F7CE9CF346",
+        "name": "Photomaton",
+        "lat": 48.8656315,
+        "lng": 2.3518625,
+        "tags": {
+          "name": "Photomaton",
+          "description": "Photomaton is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656315,2.3518625&q=Photomaton",
+          "apple_category": "Place",
+          "website": "https://www.photomaton.com/fr-fr/trouver-un-photomaton",
+          "contact:phone": "+33 9 70 82 32 46",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I5ED34F0D7DDFCF2B",
+        "name": "Platform.sh",
+        "lat": 48.866024,
+        "lng": 2.3519707,
+        "tags": {
+          "name": "Platform.sh",
+          "description": "Platform.sh is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866024,2.3519707&q=Platform.sh",
+          "apple_category": "Place",
+          "website": "http://platform.sh",
+          "contact:phone": "+33 1 40 09 30 00",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I21B18BF19ECB19A0",
+        "name": "Public Toilet",
+        "lat": 48.865896,
+        "lng": 2.352462,
+        "tags": {
+          "name": "Public Toilet",
+          "description": "Public Toilet is listed in Apple Maps as restroom.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865896,2.352462&q=Public%20Toilet",
+          "apple_category": "Restroom",
+          "website": "https://www.jrustonapps.com/apps/flush-toilet-finder",
+          "addr:full": "88 Boulevard de Sébastopol, 75003 Paris, France"
+        },
+        "kind": "place=Restroom",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IFCCDEB81CCF892CB",
+        "name": "Reflex Réaumur Sébastopol",
+        "lat": 48.865372,
+        "lng": 2.351803,
+        "tags": {
+          "name": "Reflex Réaumur Sébastopol",
+          "description": "Reflex Réaumur Sébastopol is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865372,2.351803&q=Reflex%20R%C3%A9aumur%20S%C3%A9bastopol",
+          "apple_category": "Place",
+          "website": "https://www.instagram.com/reflexoffice/",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I8144D85B62C3AC5D",
+        "name": "Restroom",
+        "lat": 48.8660179,
+        "lng": 2.3525444,
+        "tags": {
+          "name": "Restroom",
+          "description": "Restroom is listed in Apple Maps as restroom.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660179,2.3525444&q=Restroom",
+          "apple_category": "Restroom",
+          "website": "https://www.jrustonapps.com/apps/flush-toilet-finder",
+          "addr:full": "109 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Restroom",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IF6C2C3CC7DF1C155",
+        "name": "Restroom",
+        "lat": 48.8655035,
+        "lng": 2.3522491,
+        "tags": {
+          "name": "Restroom",
+          "description": "Restroom is listed in Apple Maps as restroom.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8655035,2.3522491&q=Restroom",
+          "apple_category": "Restroom",
+          "website": "https://data.smartidf.services/explore/dataset/sanisettes-donnees-geographiques0/table/?flg=fr&disjunctive.type&disjunctive.statut&disjunctive.arrondissement&disjunctive.horaire&disjunctive.acces_pmr&disjunctive.relais_bebe",
+          "addr:full": "82 Boulevard de Sébastopol, 75003 Paris, France"
+        },
+        "kind": "place=Restroom",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IE7F8B389ABACDD03",
+        "name": "Sec4ad",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "Sec4ad",
+          "description": "Sec4ad is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=Sec4ad",
+          "apple_category": "Place",
+          "website": "https://www.sec4ad.com/",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IFD361CD9E8D623E5",
+        "name": "Springer Healthcare France",
+        "lat": 48.8661134,
+        "lng": 2.3520318,
+        "tags": {
+          "name": "Springer Healthcare France",
+          "description": "Springer Healthcare France is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8661134,2.3520318&q=Springer%20Healthcare%20France",
+          "apple_category": "Place",
+          "website": "http://springerhealthcare.fr/contact/",
+          "contact:phone": "+33 1 53 00 98 81",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:ICCF3D592E851184E",
+        "name": "Tilkal",
+        "lat": 48.8653632,
+        "lng": 2.3518033,
+        "tags": {
+          "name": "Tilkal",
+          "description": "Tilkal is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653632,2.3518033&q=Tilkal",
+          "apple_category": "Place",
+          "website": "http://www.tilkal.com/",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IBDAAD8B13333C735",
+        "name": "Vélib' Métropole",
+        "lat": 48.865314,
+        "lng": 2.351713,
+        "tags": {
+          "name": "Vélib' Métropole",
+          "description": "Vélib' Métropole is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865314,2.351713&q=V%C3%A9lib'%20M%C3%A9tropole",
+          "apple_category": "Place",
+          "website": "https://www.velib-metropole.fr",
+          "contact:phone": "+33 1 76 49 12 34",
+          "addr:full": "12 Rue Greneta, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I3481AF9D54EBAA75",
+        "name": "Virginie Picon-Lefebvre",
+        "lat": 48.8653632,
+        "lng": 2.3518033,
+        "tags": {
+          "name": "Virginie Picon-Lefebvre",
+          "description": "Virginie Picon-Lefebvre is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653632,2.3518033&q=Virginie%20Picon-Lefebvre",
+          "apple_category": "Place",
+          "website": "https://virginie-picon-lefebvre.com/",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I589DE958EE100308",
+        "name": "VisiVTC",
+        "lat": 48.86626,
+        "lng": 2.3519,
+        "tags": {
+          "name": "VisiVTC",
+          "description": "VisiVTC is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.86626,2.3519&q=VisiVTC",
+          "apple_category": "Place",
+          "website": "https://www.visivtc.com/",
+          "contact:phone": "+33 9 80 80 05 15",
+          "addr:full": "53 Rue Réaumur, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I6F37C3CCAAA40E5E",
+        "name": "VOI",
+        "lat": 48.866314,
+        "lng": 2.352209,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866314,2.352209&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "26 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IDC31D1551BFBFD07",
+        "name": "VOI",
+        "lat": 48.865814,
+        "lng": 2.352178,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865814,2.352178&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "99 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IA60F421092587D70",
+        "name": "Vos Travaux Eco",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Vos Travaux Eco",
+          "description": "Vos Travaux Eco is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Vos%20Travaux%20Eco",
+          "apple_category": "Place",
+          "website": "http://vostravauxeco.fr",
+          "contact:phone": "+33 1 40 13 40 13",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I40EA693B83A2FE22",
+        "name": "WPO",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "WPO",
+          "description": "WPO is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=WPO",
+          "apple_category": "Place",
+          "website": "http://www.wpo.eu",
+          "contact:phone": "+33 1 75 77 06 80",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:200m2 montorgueil luxury home for the super enchanting parisian experience:48.865742:2.35172",
+        "name": "200m2 Montorgueil luxury home for the super enchanting Parisian experience",
+        "lat": 48.865742,
+        "lng": 2.35172,
+        "tags": {
+          "name": "200m2 Montorgueil luxury home for the super enchanting Parisian experience",
+          "description": "200m2 Montorgueil luxury home for the super enchanting Parisian experience is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865742,2.35172&q=200m2%20Montorgueil%20luxury%20home%20for%20the%20super%20enchanting%20Parisian%20experience",
+          "apple_category": "Place",
+          "addr:full": "16 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I72B906767D0D87C6",
+        "name": "Adobe Fotolia",
+        "lat": 48.8660557,
+        "lng": 2.3520005,
+        "tags": {
+          "name": "Adobe Fotolia",
+          "description": "Adobe Fotolia is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660557,2.3520005&q=Adobe%20Fotolia",
+          "apple_category": "Place",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I42BCA6E7F5F2756",
+        "name": "Adrien Giordana",
+        "lat": 48.8652857,
+        "lng": 2.3513435,
+        "tags": {
+          "name": "Adrien Giordana",
+          "description": "Adrien Giordana is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652857,2.3513435&q=Adrien%20Giordana",
+          "apple_category": "Place",
+          "contact:phone": "+33 6 12 76 80 02",
+          "addr:full": "13 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I46530FA22F5D003D",
+        "name": "Apolo Apolo",
+        "lat": 48.865386,
+        "lng": 2.351414,
+        "tags": {
+          "name": "Apolo Apolo",
+          "description": "Apolo Apolo is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865386,2.351414&q=Apolo%20Apolo",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 42 33 61 31",
+          "addr:full": "15 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IE8AF63F401D1104A",
+        "name": "Benefits Consulting & Services",
+        "lat": 48.8662227,
+        "lng": 2.3518618,
+        "tags": {
+          "name": "Benefits Consulting & Services",
+          "description": "Benefits Consulting & Services is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8662227,2.3518618&q=Benefits%20Consulting%20%26%20Services",
+          "apple_category": "Place",
+          "contact:phone": "+33 6 87 71 54 04",
+          "addr:full": "29 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I21DE6CD8D0F7F94C",
+        "name": "Catsai Design",
+        "lat": 48.8660641,
+        "lng": 2.3522107,
+        "tags": {
+          "name": "Catsai Design",
+          "description": "Catsai Design is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660641,2.3522107&q=Catsai%20Design",
+          "apple_category": "Place",
+          "contact:phone": "+33 6 62 58 61 85",
+          "addr:full": "103 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IB6028E5464B96E14",
+        "name": "CPDPN",
+        "lat": 48.8653632,
+        "lng": 2.3518033,
+        "tags": {
+          "name": "CPDPN",
+          "description": "CPDPN is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653632,2.3518033&q=CPDPN",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 23 45 67 89",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IDFEF9F771DBCC072",
+        "name": "Deni Zlati",
+        "lat": 48.865307,
+        "lng": 2.3513729,
+        "tags": {
+          "name": "Deni Zlati",
+          "description": "Deni Zlati is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865307,2.3513729&q=Deni%20Zlati",
+          "apple_category": "Place",
+          "addr:full": "13 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IA0E2CCF6073C50A2",
+        "name": "Drinking Fountain",
+        "lat": 48.866006,
+        "lng": 2.352505,
+        "tags": {
+          "name": "Drinking Fountain",
+          "description": "Drinking Fountain is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866006,2.352505&q=Drinking%20Fountain",
+          "apple_category": "Place",
+          "addr:full": "88 Boulevard de Sébastopol, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IE132FB7B410D93A9",
+        "name": "Elitis Conseil",
+        "lat": 48.86549,
+        "lng": 2.351848,
+        "tags": {
+          "name": "Elitis Conseil",
+          "description": "Elitis Conseil is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.86549,2.351848&q=Elitis%20Conseil",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 45 08 09 20",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I35DA0DE56153D305",
+        "name": "Etre Handicap Information",
+        "lat": 48.865314,
+        "lng": 2.3517924,
+        "tags": {
+          "name": "Etre Handicap Information",
+          "description": "Etre Handicap Information is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865314,2.3517924&q=Etre%20Handicap%20Information",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 40 68 07 04",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I78ACE76966D395A5",
+        "name": "Félix Potin Building",
+        "lat": 48.866203,
+        "lng": 2.352207,
+        "tags": {
+          "name": "Félix Potin Building",
+          "description": "Félix Potin Building is listed in Apple Maps as landmark.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866203,2.352207&q=F%C3%A9lix%20Potin%20Building",
+          "apple_category": "Landmark",
+          "addr:full": "51 Rue Réaumur, 75002 Paris, France"
+        },
+        "kind": "place=Landmark",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IB829A55B338F54BC",
+        "name": "Guerineau Teddy",
+        "lat": 48.8654659,
+        "lng": 2.3519228,
+        "tags": {
+          "name": "Guerineau Teddy",
+          "description": "Guerineau Teddy is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654659,2.3519228&q=Guerineau%20Teddy",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 71 93 11 98",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I3AE3D3F8D4A80B8",
+        "name": "INSET 2",
+        "lat": 48.8654659,
+        "lng": 2.3519228,
+        "tags": {
+          "name": "INSET 2",
+          "description": "INSET 2 is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8654659,2.3519228&q=INSET%202",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 42 33 38 25",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IB52B3B8B19B6C823",
+        "name": "Institut Montségur",
+        "lat": 48.866012,
+        "lng": 2.351704,
+        "tags": {
+          "name": "Institut Montségur",
+          "description": "Institut Montségur is listed in Apple Maps as beauty.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866012,2.351704&q=Institut%20Monts%C3%A9gur",
+          "apple_category": "Beauty",
+          "contact:phone": "+33 9 50 21 15 99",
+          "addr:full": "25 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Beauty",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:institut rafaël:48.8661106:2.3520303",
+        "name": "Institut Rafaël",
+        "lat": 48.8661106,
+        "lng": 2.3520303,
+        "tags": {
+          "name": "Institut Rafaël",
+          "description": "Institut Rafaël is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8661106,2.3520303&q=Institut%20Rafa%C3%ABl",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 85 08 84 00",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IC1A0624683224FB7",
+        "name": "Invader PA 977",
+        "lat": 48.866003,
+        "lng": 2.351962,
+        "tags": {
+          "name": "Invader PA 977",
+          "description": "Invader PA 977 is listed in Apple Maps as landmark.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866003,2.351962&q=Invader%20PA%20977",
+          "apple_category": "Landmark",
+          "addr:full": "20 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Landmark",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IE27FEE081FB65E6C",
+        "name": "La Poivrière de Félix Potin",
+        "lat": 48.8661924,
+        "lng": 2.3522154,
+        "tags": {
+          "name": "La Poivrière de Félix Potin",
+          "description": "La Poivrière de Félix Potin is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8661924,2.3522154&q=La%20Poivri%C3%A8re%20de%20F%C3%A9lix%20Potin",
+          "apple_category": "Place",
+          "addr:full": "51 Rue Réaumur, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I7633513DD9FCF515",
+        "name": "Martin Média",
+        "lat": 48.865372,
+        "lng": 2.351803,
+        "tags": {
+          "name": "Martin Média",
+          "description": "Martin Média is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865372,2.351803&q=Martin%20M%C3%A9dia",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 40 68 07 04",
+          "addr:full": "91 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I275925C19240AB7",
+        "name": "Musedoma International",
+        "lat": 48.8660802,
+        "lng": 2.352076,
+        "tags": {
+          "name": "Musedoma International",
+          "description": "Musedoma International is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8660802,2.352076&q=Musedoma%20International",
+          "apple_category": "Place",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I6B56EE506CC96BE9",
+        "name": "Nassi Evelyne",
+        "lat": 48.866168,
+        "lng": 2.351842,
+        "tags": {
+          "name": "Nassi Evelyne",
+          "description": "Nassi Evelyne is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866168,2.351842&q=Nassi%20Evelyne",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 77 14 31 21",
+          "addr:full": "53 Rue Réaumur, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:pierre-louis sevegrand:48.865498:2.351792",
+        "name": "Pierre-Louis Sevegrand",
+        "lat": 48.865498,
+        "lng": 2.351792,
+        "tags": {
+          "name": "Pierre-Louis Sevegrand",
+          "description": "Pierre-Louis Sevegrand is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865498,2.351792&q=Pierre-Louis%20Sevegrand",
+          "apple_category": "Place",
+          "contact:phone": "+33 9 50 23 69 17",
+          "addr:full": "93 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I2BB0B50636B96E62",
+        "name": "Serenya Connect",
+        "lat": 48.865354,
+        "lng": 2.3514,
+        "tags": {
+          "name": "Serenya Connect",
+          "description": "Serenya Connect is listed in Apple Maps as hotel.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865354,2.3514&q=Serenya%20Connect",
+          "apple_category": "Hotel",
+          "contact:phone": "+33 7 88 71 80 48",
+          "addr:full": "15 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Hotel",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:IC96405276E589D0D",
+        "name": "Speedlab",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "Speedlab",
+          "description": "Speedlab is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=Speedlab",
+          "apple_category": "Place",
+          "contact:phone": "+33 890 213 016",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:studio à beaubourg, paris:48.865521:2.35187",
+        "name": "Studio à Beaubourg, Paris",
+        "lat": 48.865521,
+        "lng": 2.35187,
+        "tags": {
+          "name": "Studio à Beaubourg, Paris",
+          "description": "Studio à Beaubourg, Paris is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865521,2.35187&q=Studio%20%C3%A0%20Beaubourg,%20Paris",
+          "apple_category": "Place",
+          "addr:full": "14 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I8C622E762BD3B374",
+        "name": "Thierry Longé",
+        "lat": 48.865998,
+        "lng": 2.351754,
+        "tags": {
+          "name": "Thierry Longé",
+          "description": "Thierry Longé is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865998,2.351754&q=Thierry%20Long%C3%A9",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 44 76 00 39",
+          "addr:full": "25 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I6CD894DFDB5AC7C9",
+        "name": "UNIMAK BATIMENT",
+        "lat": 48.8656188,
+        "lng": 2.351971,
+        "tags": {
+          "name": "UNIMAK BATIMENT",
+          "description": "UNIMAK BATIMENT is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8656188,2.351971&q=UNIMAK%20BATIMENT",
+          "apple_category": "Place",
+          "contact:phone": "+33 6 59 06 92 94",
+          "addr:full": "95 Boulevard de Sébastopol, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I787E43EFD5DF2D9A",
+        "name": "Wind Prospect",
+        "lat": 48.866033,
+        "lng": 2.352055,
+        "tags": {
+          "name": "Wind Prospect",
+          "description": "Wind Prospect is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.866033,2.352055&q=Wind%20Prospect",
+          "apple_category": "Place",
+          "contact:phone": "+33 1 75 77 06 80",
+          "addr:full": "22 Rue de Palestro, 75002 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      }
+    ],
+    "enrichment": [
+      [
+        "apple:réaumur - sébastopol:48.866171:2.351863",
+        {
+          "wikidata": "Q669850",
+          "wiki_lang": "en",
+          "wiki_title": "Réaumur–Sébastopol station",
+          "description": "Paris Métro station",
+          "sitelinks": 19,
+          "image": {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Metro%20-%20Paris%20-%20Ligne%203%20-%20station%20Reaumur%20-%20Sebastopol.jpg?width=900",
+            "credit": "Wikimedia Commons"
+          },
+          "extract": "Réaumur–Sébastopol is a station on Line 3 and Line 4 of the Paris Métro. Located on the border between the 2nd arrondissement and 3rd arrondissement, it was used by 4,925,640 passengers in 2013, making it the 88th busiest station out of 302 on the Métro network.",
+          "wiki_url": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+        }
+      ],
+      [
+        "apple:I4F09F91DE734C1C4",
+        {
+          "wikidata": "Q669850",
+          "wiki_lang": "en",
+          "wiki_title": "Réaumur–Sébastopol station",
+          "description": "Paris Métro station",
+          "sitelinks": 19,
+          "image": {
+            "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Metro%20-%20Paris%20-%20Ligne%203%20-%20station%20Reaumur%20-%20Sebastopol.jpg?width=900",
+            "credit": "Wikimedia Commons"
+          },
+          "extract": "Réaumur–Sébastopol is a station on Line 3 and Line 4 of the Paris Métro. Located on the border between the 2nd arrondissement and 3rd arrondissement, it was used by 4,925,640 passengers in 2013, making it the 88th busiest station out of 302 on the Métro network.",
+          "wiki_url": "https://en.wikipedia.org/wiki/R%C3%A9aumur%E2%80%93S%C3%A9bastopol_station"
+        }
+      ],
+      [
+        "apple:IF123E2185E373E28",
+        {}
+      ],
+      [
+        "apple:I1DAE98F24B43D0A8",
+        {}
+      ],
+      [
+        "apple:I9969828AFE21B33D",
+        {}
+      ],
+      [
+        "apple:I65B68BCCF0FA44D1",
+        {}
+      ],
+      [
+        "apple:ID1F9CDF1C0A18E0E",
+        {}
+      ],
+      [
+        "apple:I1125CC695552FB64",
+        {}
+      ],
+      [
+        "apple:I8081974514FA441C",
+        {}
+      ],
+      [
+        "apple:soupe pho:48.8654366:2.3521234",
+        {}
+      ],
+      [
+        "apple:I172F6CE9D4C0B194",
+        {}
+      ],
+      [
+        "apple:I3EC56899BA93A14E",
+        {}
+      ],
+      [
+        "apple:I4A4E08529330E112",
+        {}
+      ],
+      [
+        "apple:IC2DA12710EC3B013",
+        {}
+      ],
+      [
+        "apple:I81842584DE910F9D",
+        {}
+      ],
+      [
+        "apple:I60F3CF8DB80CB69B",
+        {}
+      ],
+      [
+        "apple:IFD4587B17604DFEC",
+        {}
+      ],
+      [
+        "apple:IB768ED3BE7B7320F",
+        {}
+      ],
+      [
+        "apple:f.l.conseils paris:48.865281:2.351345",
+        {}
+      ],
+      [
+        "apple:I641A156BCFC92CEE",
+        {}
+      ],
+      [
+        "apple:ICE1D2871C0AFAC18",
+        {}
+      ],
+      [
+        "apple:I58F863ABC4C8DD8",
+        {}
+      ],
+      [
+        "apple:I6F078B4E2DDB64A",
+        {}
+      ],
+      [
+        "apple:IE3DFDA21DF25BC1",
+        {}
+      ],
+      [
+        "apple:IAFB28F9E8C3D4C0A",
+        {}
+      ],
+      [
+        "apple:I3E8FC776B31C5DBC",
+        {}
+      ],
+      [
+        "apple:I1A38BD1FFCFF377D",
+        {}
+      ],
+      [
+        "apple:I5C0D6CDFBC298A61",
+        {}
+      ],
+      [
+        "apple:I9FDEDC11833483A6",
+        {}
+      ],
+      [
+        "apple:IC7140A32F842A976",
+        {}
+      ],
+      [
+        "apple:I1E5C28E9C6F3D39",
+        {}
+      ],
+      [
+        "apple:I3E1329CB45D51595",
+        {}
+      ],
+      [
+        "apple:I23A9373FC423A200",
+        {}
+      ],
+      [
+        "apple:IDEA015D7AAA7C292",
+        {}
+      ],
+      [
+        "apple:ID3D7983F74BAF965",
+        {}
+      ],
+      [
+        "apple:IC5F0E09ECADCDCA2",
+        {}
+      ],
+      [
+        "apple:IEAA8DADD0A44FAD6",
+        {}
+      ],
+      [
+        "apple:IA2EE812C57D1B063",
+        {}
+      ],
+      [
+        "apple:ICA6096EF5BD84BB7",
+        {}
+      ],
+      [
+        "apple:IF5BDF671C0ABFAF5",
+        {}
+      ],
+      [
+        "apple:I1D3C31C60A0988DF",
+        {}
+      ],
+      [
+        "apple:ID1F6DCDC0FB80AB",
+        {}
+      ],
+      [
+        "apple:IBDD144B50DE38C1F",
+        {}
+      ],
+      [
+        "apple:I2EB1773B526B7E0F",
+        {}
+      ],
+      [
+        "apple:IDBCC8E5A14CF637F",
+        {}
+      ],
+      [
+        "apple:I2F575D5F84573038",
+        {}
+      ],
+      [
+        "apple:I4F8AD596CD7829E8",
+        {}
+      ],
+      [
+        "apple:I481875F7CE9CF346",
+        {}
+      ],
+      [
+        "apple:I5ED34F0D7DDFCF2B",
+        {}
+      ],
+      [
+        "apple:I21B18BF19ECB19A0",
+        {}
+      ],
+      [
+        "apple:IFCCDEB81CCF892CB",
+        {}
+      ],
+      [
+        "apple:I8144D85B62C3AC5D",
+        {}
+      ],
+      [
+        "apple:IF6C2C3CC7DF1C155",
+        {}
+      ],
+      [
+        "apple:IE7F8B389ABACDD03",
+        {}
+      ],
+      [
+        "apple:IFD361CD9E8D623E5",
+        {}
+      ],
+      [
+        "apple:ICCF3D592E851184E",
+        {}
+      ],
+      [
+        "apple:IBDAAD8B13333C735",
+        {}
+      ],
+      [
+        "apple:I3481AF9D54EBAA75",
+        {}
+      ],
+      [
+        "apple:I589DE958EE100308",
+        {}
+      ],
+      [
+        "apple:I6F37C3CCAAA40E5E",
+        {}
+      ],
+      [
+        "apple:IDC31D1551BFBFD07",
+        {}
+      ],
+      [
+        "apple:IA60F421092587D70",
+        {}
+      ],
+      [
+        "apple:I40EA693B83A2FE22",
+        {}
+      ],
+      [
+        "apple:200m2 montorgueil luxury home for the super enchanting parisian experience:48.865742:2.35172",
+        {}
+      ],
+      [
+        "apple:I72B906767D0D87C6",
+        {}
+      ],
+      [
+        "apple:I42BCA6E7F5F2756",
+        {}
+      ],
+      [
+        "apple:I46530FA22F5D003D",
+        {}
+      ],
+      [
+        "apple:IE8AF63F401D1104A",
+        {}
+      ],
+      [
+        "apple:I21DE6CD8D0F7F94C",
+        {}
+      ],
+      [
+        "apple:IB6028E5464B96E14",
+        {}
+      ],
+      [
+        "apple:IDFEF9F771DBCC072",
+        {}
+      ],
+      [
+        "apple:IA0E2CCF6073C50A2",
+        {}
+      ],
+      [
+        "apple:IE132FB7B410D93A9",
+        {}
+      ],
+      [
+        "apple:I35DA0DE56153D305",
+        {}
+      ],
+      [
+        "apple:I78ACE76966D395A5",
+        {}
+      ],
+      [
+        "apple:IB829A55B338F54BC",
+        {}
+      ],
+      [
+        "apple:I3AE3D3F8D4A80B8",
+        {}
+      ],
+      [
+        "apple:IB52B3B8B19B6C823",
+        {}
+      ],
+      [
+        "apple:institut rafaël:48.8661106:2.3520303",
+        {}
+      ],
+      [
+        "apple:IC1A0624683224FB7",
+        {}
+      ],
+      [
+        "apple:IE27FEE081FB65E6C",
+        {}
+      ],
+      [
+        "apple:I7633513DD9FCF515",
+        {}
+      ],
+      [
+        "apple:I275925C19240AB7",
+        {}
+      ],
+      [
+        "apple:I6B56EE506CC96BE9",
+        {}
+      ],
+      [
+        "apple:pierre-louis sevegrand:48.865498:2.351792",
+        {}
+      ],
+      [
+        "apple:I2BB0B50636B96E62",
+        {}
+      ],
+      [
+        "apple:IC96405276E589D0D",
+        {}
+      ],
+      [
+        "apple:studio à beaubourg, paris:48.865521:2.35187",
+        {}
+      ],
+      [
+        "apple:I8C622E762BD3B374",
+        {}
+      ],
+      [
+        "apple:I6CD894DFDB5AC7C9",
+        {}
+      ],
+      [
+        "apple:I787E43EFD5DF2D9A",
+        {}
+      ]
+    ]
+  },
+  {
+    "id": "block-86d50590b9f6bfc6",
+    "area": {
+      "id": "block-86d50590b9f6bfc6",
+      "name": "Rue Réaumur · Rue Volta",
+      "polygon": [
+        {
+          "lat": 48.8649787,
+          "lng": 2.3582579
+        },
+        {
+          "lat": 48.8650224,
+          "lng": 2.3582686
+        },
+        {
+          "lat": 48.8650553,
+          "lng": 2.3582768
+        },
+        {
+          "lat": 48.8651023,
+          "lng": 2.3582643
+        },
+        {
+          "lat": 48.865335,
+          "lng": 2.3573015
+        },
+        {
+          "lat": 48.8653523,
+          "lng": 2.3572297
+        },
+        {
+          "lat": 48.8653054,
+          "lng": 2.3571998
+        },
+        {
+          "lat": 48.8652738,
+          "lng": 2.357166
+        },
+        {
+          "lat": 48.8652296,
+          "lng": 2.3571175
+        },
+        {
+          "lat": 48.8652093,
+          "lng": 2.3572164
+        }
+      ],
+      "bounds": {
+        "south": 48.8649787,
+        "north": 48.8653523,
+        "west": 2.3571175,
+        "east": 2.3582768
+      },
+      "source": "osm-streets"
+    },
+    "places": [
+      {
+        "id": "apple:IF949CC387DAD1CB5",
+        "name": "Au Bascou",
+        "lat": 48.8653673,
+        "lng": 2.3574562,
+        "tags": {
+          "name": "Au Bascou",
+          "description": "Au Bascou is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653673,2.3574562&q=Au%20Bascou",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "website": "http://www.au-bascou.fr",
+          "contact:phone": "+33 1 42 72 69 25",
+          "addr:full": "38 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 10
+      },
+      {
+        "id": "apple:I13E9C91BA7DB7A74",
+        "name": "TOUTIA",
+        "lat": 48.8652887,
+        "lng": 2.357796,
+        "tags": {
+          "name": "TOUTIA",
+          "description": "TOUTIA is listed in Apple Maps as restaurant.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652887,2.357796&q=TOUTIA",
+          "apple_category": "Restaurant",
+          "amenity": "restaurant",
+          "contact:phone": "+33 1 40 31 70 97",
+          "addr:full": "32 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Restaurant",
+        "icon": "food",
+        "score": 8
+      },
+      {
+        "id": "apple:I371E2B7C05C66199",
+        "name": "0Fr Travail",
+        "lat": 48.8651494,
+        "lng": 2.3583357,
+        "tags": {
+          "name": "0Fr Travail",
+          "description": "0Fr Travail is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8651494,2.3583357&q=0Fr%20Travail",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.instagram.com/ofrtravail/?__d=1",
+          "addr:full": "24 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IF11D7BFE225815AA",
+        "name": "Aubry Cadoret",
+        "lat": 48.8652911,
+        "lng": 2.3577872,
+        "tags": {
+          "name": "Aubry Cadoret",
+          "description": "Aubry Cadoret is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652911,2.3577872&q=Aubry%20Cadoret",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "http://www.aubry-cadoret.com",
+          "contact:phone": "+33 1 47 00 17 22",
+          "addr:full": "32 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IAD455C2F33BC7D",
+        "name": "Lapidaire France",
+        "lat": 48.8653041,
+        "lng": 2.3577293,
+        "tags": {
+          "name": "Lapidaire France",
+          "description": "Lapidaire France is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653041,2.3577293&q=Lapidaire%20France",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "http://www.lapidairefrance.com",
+          "contact:phone": "+33 1 42 72 28 23",
+          "addr:full": "34 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IE23CEF37865E7937",
+        "name": "Salmon",
+        "lat": 48.8652683,
+        "lng": 2.3578764,
+        "tags": {
+          "name": "Salmon",
+          "description": "Salmon is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652683,2.3578764&q=Salmon",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.salmonparis.com/",
+          "contact:phone": "+33 1 84 17 24 42",
+          "addr:full": "30 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IA8BBF4788D702DEB",
+        "name": "Selfor",
+        "lat": 48.86504,
+        "lng": 2.357562,
+        "tags": {
+          "name": "Selfor",
+          "description": "Selfor is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.86504,2.357562&q=Selfor",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.selforparis.com/fr/selfordecor/",
+          "contact:phone": "+33 1 42 74 48 08",
+          "addr:full": "19 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IB61407B41A20E848",
+        "name": "Selfor Décor",
+        "lat": 48.865085,
+        "lng": 2.357632,
+        "tags": {
+          "name": "Selfor Décor",
+          "description": "Selfor Décor is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865085,2.357632&q=Selfor%20D%C3%A9cor",
+          "apple_category": "Store",
+          "shop": "store",
+          "website": "https://www.selforparis.com/fr/",
+          "contact:phone": "+33 1 42 74 48 08",
+          "addr:full": "19 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 6
+      },
+      {
+        "id": "apple:IB2F00AC42229F30E",
+        "name": "Centrale D'Horlogerie Orfevrerie Cadeaux Actor",
+        "lat": 48.865234,
+        "lng": 2.3580507,
+        "tags": {
+          "name": "Centrale D'Horlogerie Orfevrerie Cadeaux Actor",
+          "description": "Centrale D'Horlogerie Orfevrerie Cadeaux Actor is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865234,2.3580507&q=Centrale%20D'Horlogerie%20Orfevrerie%20Cadeaux%20Actor",
+          "apple_category": "Store",
+          "shop": "store",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:IA7E413D6145324B1",
+        "name": "Heldiam",
+        "lat": 48.8650908,
+        "lng": 2.357354,
+        "tags": {
+          "name": "Heldiam",
+          "description": "Heldiam is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8650908,2.357354&q=Heldiam",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 1 42 74 70 11",
+          "addr:full": "21 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:I813933368137472",
+        "name": "Mimsy's",
+        "lat": 48.8650759,
+        "lng": 2.357423,
+        "tags": {
+          "name": "Mimsy's",
+          "description": "Mimsy's is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8650759,2.357423&q=Mimsy's",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 1 42 74 67 06",
+          "addr:full": "21 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:I61C2981FA8A438B",
+        "name": "Mineria",
+        "lat": 48.8652005,
+        "lng": 2.3581796,
+        "tags": {
+          "name": "Mineria",
+          "description": "Mineria is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652005,2.3581796&q=Mineria",
+          "apple_category": "Store",
+          "shop": "store",
+          "contact:phone": "+33 9 87 17 81 24",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:IC5E89B00E1925354",
+        "name": "Tanzanite France",
+        "lat": 48.865249,
+        "lng": 2.3580072,
+        "tags": {
+          "name": "Tanzanite France",
+          "description": "Tanzanite France is listed in Apple Maps as store.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865249,2.3580072&q=Tanzanite%20France",
+          "apple_category": "Store",
+          "shop": "store",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Store",
+        "icon": "shop",
+        "score": 4
+      },
+      {
+        "id": "apple:I2A25D9E8D621064B",
+        "name": "Agence Le 6",
+        "lat": 48.864952,
+        "lng": 2.357995,
+        "tags": {
+          "name": "Agence Le 6",
+          "description": "Agence Le 6 is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.864952,2.357995&q=Agence%20Le%206",
+          "apple_category": "Place",
+          "website": "http://www.agencele6.com/",
+          "contact:phone": "+33 6 82 66 64 20",
+          "addr:full": "15 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I31C8E659A47D17B9",
+        "name": "Bureau Lucas",
+        "lat": 48.865344,
+        "lng": 2.357624,
+        "tags": {
+          "name": "Bureau Lucas",
+          "description": "Bureau Lucas is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865344,2.357624&q=Bureau%20Lucas",
+          "apple_category": "Place",
+          "website": "http://bureaulucas.com/",
+          "addr:full": "36 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I38044EA760C8FBA3",
+        "name": "CASHPAD",
+        "lat": 48.865234,
+        "lng": 2.3580507,
+        "tags": {
+          "name": "CASHPAD",
+          "description": "CASHPAD is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865234,2.3580507&q=CASHPAD",
+          "apple_category": "Place",
+          "website": "http://www.cashpad.fr/wp",
+          "contact:phone": "+33 1 79 35 34 60",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IA91FDDEF412E06AD",
+        "name": "Célia Charpentier Psychopraticienne & Coach certifiée",
+        "lat": 48.865314,
+        "lng": 2.357727,
+        "tags": {
+          "name": "Célia Charpentier Psychopraticienne & Coach certifiée",
+          "description": "Célia Charpentier Psychopraticienne & Coach certifiée is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865314,2.357727&q=C%C3%A9lia%20Charpentier%20Psychopraticienne%20%26%20Coach%20certifi%C3%A9e",
+          "apple_category": "Place",
+          "website": "https://www.apprendre-a-dire.com/",
+          "contact:phone": "+33 6 03 22 89 91",
+          "addr:full": "34 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I4D87770C181FC9D8",
+        "name": "Clinique Vétérinaire du Temple",
+        "lat": 48.8652007,
+        "lng": 2.3581437,
+        "tags": {
+          "name": "Clinique Vétérinaire du Temple",
+          "description": "Clinique Vétérinaire du Temple is listed in Apple Maps as animal service.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652007,2.3581437&q=Clinique%20V%C3%A9t%C3%A9rinaire%20du%20Temple",
+          "apple_category": "AnimalService",
+          "website": "http://www.cliniqueveterinairedutemple.com/",
+          "contact:phone": "+33 1 42 72 28 86",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Animal service",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IFD39F59937E70D31",
+        "name": "CONCORDE DUTY-FREE",
+        "lat": 48.8650097,
+        "lng": 2.3577409,
+        "tags": {
+          "name": "CONCORDE DUTY-FREE",
+          "description": "CONCORDE DUTY-FREE is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8650097,2.3577409&q=CONCORDE%20DUTY-FREE",
+          "apple_category": "Place",
+          "website": "https://www.swarovski.com/fr-FR/store/0000213511/concorde-duty-free-paris/",
+          "contact:phone": "+33 6 25 30 28 15",
+          "addr:full": "17 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IBAE593A754B915FC",
+        "name": "Cristian Todié",
+        "lat": 48.865183,
+        "lng": 2.358252,
+        "tags": {
+          "name": "Cristian Todié",
+          "description": "Cristian Todié is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865183,2.358252&q=Cristian%20Todi%C3%A9",
+          "apple_category": "Place",
+          "website": "https://www.cristiantodie.com/",
+          "contact:phone": "+33 6 77 61 70 00",
+          "addr:full": "24 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IE235F1687A8803D6",
+        "name": "Dr Jacquet Julien",
+        "lat": 48.8652227,
+        "lng": 2.3580573,
+        "tags": {
+          "name": "Dr Jacquet Julien",
+          "description": "Dr Jacquet Julien is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652227,2.3580573&q=Dr%20Jacquet%20Julien",
+          "apple_category": "Place",
+          "website": "http://www.cliniqueveterinairedutemple.com",
+          "contact:phone": "+33 1 42 72 28 86",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I832B275437975F7B",
+        "name": "Gaulac Studios",
+        "lat": 48.8653858,
+        "lng": 2.357449,
+        "tags": {
+          "name": "Gaulac Studios",
+          "description": "Gaulac Studios is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653858,2.357449&q=Gaulac%20Studios",
+          "apple_category": "Place",
+          "website": "https://gaulacstudios.com/",
+          "addr:full": "38 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I8458854CAB88688A",
+        "name": "Les Nuits des Vertus",
+        "lat": 48.8649271,
+        "lng": 2.3580762,
+        "tags": {
+          "name": "Les Nuits des Vertus",
+          "description": "Les Nuits des Vertus is listed in Apple Maps as hotel.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8649271,2.3580762&q=Les%20Nuits%20des%20Vertus",
+          "apple_category": "Hotel",
+          "website": "http://airbnb.com/h/les-nuits-des-vertus-chambre",
+          "addr:full": "15 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Hotel",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IC1443BA23E0A0340",
+        "name": "MIRIAD",
+        "lat": 48.8653858,
+        "lng": 2.357449,
+        "tags": {
+          "name": "MIRIAD",
+          "description": "MIRIAD is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653858,2.357449&q=MIRIAD",
+          "apple_category": "Place",
+          "website": "https://miriad.studio",
+          "addr:full": "38 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I57E5734E94E84EC7",
+        "name": "Osilia SARL",
+        "lat": 48.865234,
+        "lng": 2.3580507,
+        "tags": {
+          "name": "Osilia SARL",
+          "description": "Osilia SARL is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865234,2.3580507&q=Osilia%20SARL",
+          "apple_category": "Place",
+          "website": "http://cashpad.io",
+          "contact:phone": "+33 1 77 62 44 22",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IBF7DD8389550F553",
+        "name": "Réflectiv",
+        "lat": 48.8653294,
+        "lng": 2.3576245,
+        "tags": {
+          "name": "Réflectiv",
+          "description": "Réflectiv is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8653294,2.3576245&q=R%C3%A9flectiv",
+          "apple_category": "Place",
+          "website": "https://www.reflectiv.com/",
+          "contact:phone": "+33 1 73 74 87 49",
+          "addr:full": "36 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I7877D35183F65ED9",
+        "name": "So Digital",
+        "lat": 48.864928,
+        "lng": 2.3580721,
+        "tags": {
+          "name": "So Digital",
+          "description": "So Digital is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.864928,2.3580721&q=So%20Digital",
+          "apple_category": "Place",
+          "website": "https://www.so-digital.fr/",
+          "contact:phone": "+33 6 64 67 33 89",
+          "addr:full": "15 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IC879662761636BC1",
+        "name": "Ublo",
+        "lat": 48.865234,
+        "lng": 2.3580507,
+        "tags": {
+          "name": "Ublo",
+          "description": "Ublo is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865234,2.3580507&q=Ublo",
+          "apple_category": "Place",
+          "website": "https://www.ublo.immo/",
+          "contact:phone": "+33 6 95 04 24 69",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I89120C0BC60651AA",
+        "name": "vibrograf",
+        "lat": 48.8652519,
+        "lng": 2.3579386,
+        "tags": {
+          "name": "vibrograf",
+          "description": "vibrograf is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652519,2.3579386&q=vibrograf",
+          "apple_category": "Place",
+          "website": "https://www.vibrograf.com/",
+          "contact:phone": "+33 1 48 87 59 04",
+          "addr:full": "30 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IE9C4E2289F0A5AAB",
+        "name": "Wenzhou Travel France",
+        "lat": 48.8651922,
+        "lng": 2.3582128,
+        "tags": {
+          "name": "Wenzhou Travel France",
+          "description": "Wenzhou Travel France is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8651922,2.3582128&q=Wenzhou%20Travel%20France",
+          "apple_category": "Place",
+          "website": "http://www.wenzhoutravelfrance.com",
+          "contact:phone": "+33 1 42 77 45 82",
+          "addr:full": "26 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:I575F99A1EABC8209",
+        "name": "Wolfox | Agence de Design UX-UI à Paris | Création de sites Webflow | Accessibilité et Eco-conception",
+        "lat": 48.8652256,
+        "lng": 2.3580458,
+        "tags": {
+          "name": "Wolfox | Agence de Design UX-UI à Paris | Création de sites Webflow | Accessibilité et Eco-conception",
+          "description": "Wolfox | Agence de Design UX-UI à Paris | Création de sites Webflow | Accessibilité et Eco-conception is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8652256,2.3580458&q=Wolfox%20%7C%20Agence%20de%20Design%20UX-UI%20%C3%A0%20Paris%20%7C%20Cr%C3%A9ation%20de%20sites%20Webflow%20%7C%20Accessibilit%C3%A9%20et%20Eco-conception",
+          "apple_category": "Place",
+          "website": "https://www.wolfox.studio/",
+          "contact:phone": "+33 6 86 76 84 63",
+          "addr:full": "28 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 2
+      },
+      {
+        "id": "apple:IF019D955663142DD",
+        "name": "Thibaud Appartement",
+        "lat": 48.8651922,
+        "lng": 2.3582128,
+        "tags": {
+          "name": "Thibaud Appartement",
+          "description": "Thibaud Appartement is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8651922,2.3582128&q=Thibaud%20Appartement",
+          "apple_category": "Place",
+          "addr:full": "26 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": 0
+      },
+      {
+        "id": "apple:I2CD6BDA7A7CDE420",
+        "name": "VOI",
+        "lat": 48.865345,
+        "lng": 2.35717,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865345,2.35717&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "13 Rue Volta, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": -8
+      },
+      {
+        "id": "apple:I7CC1EFC4E959DBBF",
+        "name": "VOI",
+        "lat": 48.865105,
+        "lng": 2.358169,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.865105,2.358169&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "24–40 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": -8
+      },
+      {
+        "id": "apple:I7FCB39E6B46A3CCF",
+        "name": "VOI",
+        "lat": 48.864975,
+        "lng": 2.358121,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.864975,2.358121&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "27 Rue des Vertus, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": -8
+      },
+      {
+        "id": "apple:IBC9A09D7DDC7D591",
+        "name": "VOI",
+        "lat": 48.86492,
+        "lng": 2.358361,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.86492,2.358361&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "13 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": -8
+      },
+      {
+        "id": "apple:IE64BF8443AE035CC",
+        "name": "VOI",
+        "lat": 48.8651,
+        "lng": 2.3582,
+        "tags": {
+          "name": "VOI",
+          "description": "VOI is listed in Apple Maps as place.",
+          "apple_maps_url": "https://maps.apple.com/?ll=48.8651,2.3582&q=VOI",
+          "apple_category": "Place",
+          "website": "https://www.voi.com/city/paris",
+          "addr:full": "24–40 Rue Réaumur, 75003 Paris, France"
+        },
+        "kind": "place=Place",
+        "icon": "pin",
+        "score": -8
+      }
+    ],
+    "enrichment": [
+      [
+        "apple:IF949CC387DAD1CB5",
+        {}
+      ],
+      [
+        "apple:I13E9C91BA7DB7A74",
+        {}
+      ],
+      [
+        "apple:I371E2B7C05C66199",
+        {}
+      ],
+      [
+        "apple:IF11D7BFE225815AA",
+        {}
+      ],
+      [
+        "apple:IAD455C2F33BC7D",
+        {}
+      ],
+      [
+        "apple:IE23CEF37865E7937",
+        {}
+      ],
+      [
+        "apple:IA8BBF4788D702DEB",
+        {}
+      ],
+      [
+        "apple:IB61407B41A20E848",
+        {}
+      ],
+      [
+        "apple:IB2F00AC42229F30E",
+        {}
+      ],
+      [
+        "apple:IA7E413D6145324B1",
+        {}
+      ],
+      [
+        "apple:I813933368137472",
+        {}
+      ],
+      [
+        "apple:I61C2981FA8A438B",
+        {}
+      ],
+      [
+        "apple:IC5E89B00E1925354",
+        {}
+      ],
+      [
+        "apple:I2A25D9E8D621064B",
+        {}
+      ],
+      [
+        "apple:I31C8E659A47D17B9",
+        {}
+      ],
+      [
+        "apple:I38044EA760C8FBA3",
+        {}
+      ],
+      [
+        "apple:IA91FDDEF412E06AD",
+        {}
+      ],
+      [
+        "apple:I4D87770C181FC9D8",
+        {}
+      ],
+      [
+        "apple:IFD39F59937E70D31",
+        {}
+      ],
+      [
+        "apple:IBAE593A754B915FC",
+        {}
+      ],
+      [
+        "apple:IE235F1687A8803D6",
+        {}
+      ],
+      [
+        "apple:I832B275437975F7B",
+        {}
+      ],
+      [
+        "apple:I8458854CAB88688A",
+        {}
+      ],
+      [
+        "apple:IC1443BA23E0A0340",
+        {}
+      ],
+      [
+        "apple:I57E5734E94E84EC7",
+        {}
+      ],
+      [
+        "apple:IBF7DD8389550F553",
+        {}
+      ],
+      [
+        "apple:I7877D35183F65ED9",
+        {}
+      ],
+      [
+        "apple:IC879662761636BC1",
+        {}
+      ],
+      [
+        "apple:I89120C0BC60651AA",
+        {}
+      ],
+      [
+        "apple:IE9C4E2289F0A5AAB",
+        {}
+      ],
+      [
+        "apple:I575F99A1EABC8209",
+        {}
+      ],
+      [
+        "apple:IF019D955663142DD",
+        {}
+      ],
+      [
+        "apple:I2CD6BDA7A7CDE420",
+        {}
+      ],
+      [
+        "apple:I7CC1EFC4E959DBBF",
+        {}
+      ],
+      [
+        "apple:I7FCB39E6B46A3CCF",
+        {}
+      ],
+      [
+        "apple:IBC9A09D7DDC7D591",
+        {}
+      ],
+      [
+        "apple:IE64BF8443AE035CC",
+        {}
+      ]
+    ]
+  }
+]

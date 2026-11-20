@@ -2,8 +2,6 @@ import { strict as assert } from "node:assert";
 import { writeFileSync } from "node:fs";
 import { inBounds, tileBounds } from "../app/shared/geo";
 
-const token = process.env.TOURS_TOKEN;
-assert(token, "Run with --env-file=server/.env");
 const tile = process.argv[2] ?? "3946:30994";
 const bounds = tileBounds(tile);
 const started = Date.now();
@@ -13,7 +11,7 @@ const result = await new Promise<{ count: number; fullMs: number; quickMs: numbe
   let firstIds: Set<string> | undefined;
   const timeout = setTimeout(() => fail(new Error("Apple full guide timed out")), 10 * 60_000);
   function fail(error: unknown) { clearTimeout(timeout); ws.close(); reject(error); }
-  ws.onopen = () => ws.send(JSON.stringify({ t: "hello", device_id: "apple-live-smoke", token, map_source: "apple", tile_id: tile }));
+  ws.onopen = () => ws.send(JSON.stringify({ t: "hello", device_id: "apple-live-smoke", map_source: "apple", tile_id: tile }));
   ws.onmessage = ({ data }) => {
     try {
       const m = JSON.parse(String(data));

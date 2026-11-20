@@ -1,3 +1,4 @@
+import { recordDiagnostic } from "./diagnostics";
 import * as Speech from "expo-speech";
 import { setAudioModeAsync } from "expo-audio";
 import { useSyncExternalStore } from "react";
@@ -77,6 +78,7 @@ const recentlySpoken = (key: string) => Date.now() - (spoken.get(key) ?? 0) < NA
 let playbackGeneration = 0;
 let speechWork: Promise<unknown> = Promise.resolve();
 function stopSpeech() {
+  recordDiagnostic("playback.stop", { key: s.now?.key, line: s.line, fix: lastFix });
   ++playbackGeneration;
   stopKokoro();
   speechWork = speechWork.then(() => Speech.stop()).catch(() => {});
@@ -265,6 +267,7 @@ function play(item: Item) {
   };
   spoken.set(item.key, Date.now());
   if (item.place) spokenNames.set(item.place.name.toLowerCase(), Date.now());
+  recordDiagnostic("playback.start", { item, fix: lastFix, level, rate: s.rate, silent, queue: s.queue.map(i => i.key) });
   set({ now: item, last: item, paused: false });
   if (__DEV__) console.log(`[narrate] ${silent ? "(silent) " : ""}${item.queuedDist != null ? Math.round(item.queuedDist) + "m→" + Math.round(item.startDist ?? 0) + "m " : ""}${item.subtitle}${mentions.length ? ` · names ${mentions.map((m) => m.name).join(", ")}` : ""}`);
   const generation = ++playbackGeneration;
@@ -313,6 +316,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
   };
   const finish = () => {
     if (over || pending || prepared < total || queuedTo < all().trimEnd().length) return;
+    recordDiagnostic("playback.complete", { key: s.now?.key, text: all(), fix: lastFix });
     over = true;
     finished();
   };
@@ -329,6 +333,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
   const say = (spaced: string, start: number, k: number) => {
     const lead = spaced.length - spaced.trimStart().length;
     const text = spaced.trim(), offset = start + lead;
+    recordDiagnostic("playback.sentence", { key: s.now?.key, text, offset, rate: s.rate, fix: lastFix, voice: s.voiceQuality, silent });
     const e = era;
     pending++;
     if (pending === 1) cur = { k, text, offset };
@@ -417,6 +422,7 @@ function next() {
 }
 
 function enqueue(item: Item, where: "front" | "back" = "back") {
+  recordDiagnostic("playback.enqueue_attempt", { item, where, fix: lastFix });
   if (recentlySpoken(item.key) || s.now?.key === item.key) return;
   if (item.place && !item.story) {
     const name = item.place.name.toLowerCase();
@@ -451,7 +457,7 @@ function storyItems(guide: TileGuide): Item[] {
     const p = part.place_id ? byId.get(part.place_id) : undefined;
     return {
       key: `story:${guide.tile_id}:${i}`, tileId: guide.tile_id, story: true, body: part.text,
-      title: p?.name ?? "This block",
+      title: p?.name ?? guide.area?.name ?? "This block",
       subtitle: `Block story · part ${i + 1}`,
       place: p ? { lat: p.lat, lng: p.lng, name: p.name, height_m: p.height_m } : undefined,
     };
@@ -566,6 +572,7 @@ export function playPlace(p: GuidePlace) {
 }
 
 export async function togglePause() {
+  recordDiagnostic("playback.pause_toggle", { key: s.now?.key, wasPaused: s.paused, fix: lastFix });
   if (!s.now) return replay(); // finished: play it again
   if (voiceStatus().state === "ready") {
     if (s.paused) { await resumeKokoro(); set({ paused: false }); }
@@ -586,6 +593,7 @@ export const RATES = [1, 1.25, 1.5] as const;
 /** Next speaking speed, from the word being said. */
 export function cycleRate() {
   set({ rate: RATES[(RATES.indexOf(s.rate as (typeof RATES)[number]) + 1) % RATES.length] });
+  recordDiagnostic("playback.rate", { rate: s.rate });
   respeak?.();
 }
 

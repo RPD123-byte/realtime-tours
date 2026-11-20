@@ -1,6 +1,6 @@
 # Realtime Tours
 
-Walk around; the phone shows and narrates a guide to the 200 m block you're in. A Mac runs the AI with your
+Walk around; the phone shows and narrates a guide to the street-bounded area you're in (a 200 m grid is used where street geometry is unavailable). A Mac runs the AI with your
 local Claude Code login and reaches phones through ngrok. Design: [SPEC.md](SPEC.md), references: [research/patterns.md](research/patterns.md).
 
 ```
@@ -26,7 +26,7 @@ For a manual development session instead, remove the services first to free thei
 
 
 ```bash
-cd server && bun --env-file=.env run src/server.ts        # :8787, token in server/.env
+cd server && bun --env-file=.env run src/server.ts        # :8787
 ngrok http 8787                                             # your account's fixed dev domain (see app/eas.json)
 cd app && START_SIM=1 bunx expo start --go --ios                      # simulator, starts on the simulated walk
 ```
@@ -36,10 +36,16 @@ cd app && START_SIM=1 bunx expo start --go --ios                      # simulato
 - `bun --env-file=.env run src/prewarm.ts [lat lng]` — cache OpenStreetMap for the ~1 km areas around a point
   (public Overpass servers are often overloaded; a cold area can take 20–100 s, a cached one 0 ms).
 - `bun --env-file=.env run src/tile-cli.ts 55.6858 12.5773` — run one block end to end and print Claude's guide.
-- `curl "localhost:8787/api/status?token=$TOURS_TOKEN"` — queue, recent tiles with timings, connected devices.
+- `curl localhost:8787/api/status` — queue, recent tiles with timings, connected devices. Only answers on this Mac, never through the ngrok tunnel.
 
 In the app: the left dot opens the walk/debug sheet (speed 1×/3×/10×, block states, event log); the walker/GPS
-button switches between the simulated route and real GPS; the speaker mutes narration.
+button switches between the simulated route and real GPS.
+
+**No sign-in.** Anyone with the app can connect, so instead of a secret the server limits what one connection can
+cost ([limits.ts](server/src/limits.ts)). Blocks already written are always served. Writing a new one (the Claude
+call) is capped per client IP per hour (`NEW_TILES_PER_IP_HOUR`, 80) and for the whole server per day
+(`NEW_TILES_PER_DAY`, 500); past that the phone hears "busy" and asks again 30 s later. Walking directions and Look
+Around photos are capped per IP per minute (`ROUTES_PER_IP_MINUTE`, `IMAGES_PER_IP_MINUTE`).
 
 ## How a block gets built
 
@@ -160,8 +166,7 @@ A controlled Transporter attempt for build 12 stopped after uploading its analys
 Apple Developer Support case **30000013826787** was submitted through the TestFlight email support form with the owner's approval. The report includes upload IDs, file states, timestamps and HTTP 500/409 symptoms, excluding credentials and location data. Local evidence: `server/data/apple-processing-support.txt`, `server/data/testflight-upload-diagnostics.json`, and `server/data/apple-support-confirmation.png`. `bun scripts/apple-upload-report.ts` refreshes the local diagnostic report without sending anything.
 
 
-The EAS project is linked as `@rpd123byte/realtime-tours`. The server token is configured in EAS's preview and
-production environments. The App Store Connect record is `6834039824`, with the “Personal testing” internal group.
+The EAS project is linked as `@rpd123byte/realtime-tours`. The App Store Connect record is `6834039824`, with the “Personal testing” internal group.
 The Apple API private key is outside this repository in `~/.config/realtime-tours/`, readable only by its owner.
 The submission profile references that local path; another build machine needs its own secure copy/configuration.
 
@@ -213,3 +218,75 @@ bundle is checked with `bunx expo export --platform ios`.
 Before relying on it during a walk, check GPS and relative directions on the phone, lock the screen during narration,
 walk away from a queued place, and briefly disable data to confirm a saved guide remains available. Those physical
 GPS, compass, audio, and battery checks cannot be completed in a simulator.
+
+### Review history for pacing and coverage
+
+After restarting the updated server and loading the updated app, append-only UTC daily JSONL archives live in `server/data/logs/YYYY-MM-DD.jsonl`. These are separate from the expiring/overwritten guide cache and have no automatic deletion. Back up this directory with `server/data/tours.sqlite`; it contains precise locations and full generated text.
+
+Archives include server console log/info/warn/error/debug calls, generation start/progress/failure, every saved draft and final guide (full text, model, timings, word/character counts, and 200 m tile bounds), and outgoing socket messages with device, connection and last location context. Phone diagnostics retain incoming messages, requests, tile entry logs, playback starts/stops/completion, sentence text with live directions, GPS context, rate changes and pause requests. Sentence events record submission to the voice engine, not measured audible onset; simulator events are marked silent. Generation completion time is the archive timestamp; earlier streamed parts have their own timestamps.
+
+Phone history is kept in the `diagnostics` table of `tours-cache.sqlite`, separately from guide eviction. Pending events upload through `/api/telemetry`, retry after connectivity failures, and are marked uploaded only after successful server persistence; uploaded records remain on the phone. Retries may create duplicate server events: deduplicate by device + session + event id. Device timestamps and server receive timestamps are both retained to identify clock differences. Deleting the app removes its local history; upload requires the app to run with connectivity.
+
+Export a chronological file-day archive for review:
+
+```sh
+bun scripts/export-logs.ts 2026-11-16 > review.jsonl
+```
+
+Omit the date to export all days. Client batches are expanded into individual events; sort by `ts` for a combined device/server timeline. History starts with this implementation; earlier overwritten guides and unrecorded phone playback cannot be reconstructed. Native OS logs and audio recordings are not captured.
+
+
+### Street areas and deeper narration (18 November 2026)
+
+Street blocks are extracted from OpenStreetMap street geometry and sent to the phone as polygons.
+Apple Maps still supplies places. Areas are cached on the server and saved with guides on the phone;
+GPS must cross a boundary by 12 m before switching. Outside coverage, the original grid remains available.
+The app prepares nearby areas and looks up to 400 m ahead while walking.
+
+A short opening from supplied facts now streams while web research runs. The researched continuation
+receives that opening so it can continue the story. Sparse map metadata no longer forces a 150-word
+narrative: research can establish depth, with 600–900 words for rich areas and 250–450 where fewer facts
+are available, without padding. Version 9 refreshes older short guides. Long player titles shrink and
+can use two lines inside the sun's curved bounds.
+
+Measured experiments and limitations: [experimentation/README.md](experimentation/README.md).
+These changes require the updated phone JavaScript bundle for street areas and the title layout.
+
+
+### Prefetch by travel time
+
+The app recalculates its research horizon from GPS movement speed and course on each accepted fix:
+`distance = speed_m_per_s × (RESEARCH_TIME_S + 30 seconds)`, with a 200 m minimum when moving
+and a 5 km maximum. It requests intervening blocks in travel order, before nearby side streets,
+and loads street geometry along the same projected corridor. Stopped/unknown speeds and invalid
+courses do not trigger forward fan-out; local/current blocks are still prepared.
+
+`RESEARCH_TIME_S` defaults to **120 seconds**, the budget for discovery, research and writing.
+The shared fallback constant is in `app/shared/geo.ts`. Set `RESEARCH_TIME_S=180` in `server/.env`
+and restart the server when a slower model needs more lead. The server advertises the value on
+connection; updated phones apply it on reconnect without another build. Accepted overrides are
+positive seconds up to 900; invalid settings fall back to 120. The 30-second margin and distance
+limits are in the shared `PREFETCH` settings.
+
+With the default 150-second lead: walking at 1.4 m/s prepares about 210 m ahead, cycling at
+7 m/s about 1.05 km, and driving at 20 m/s about 3 km. This predicts continued travel on the GPS
+course; it does not know future turns. A cold start, changed direction, provider throttling,
+server capacity or generation exceeding the budget can still leave a block unfinished. No timing
+estimate can guarantee readiness if blocks are entered faster than the server can generate them.
+
+### Replaceable research queue
+
+Updated phones send a complete `tile_plan`: the current block plus at most two upcoming uncached
+blocks. Each changed prediction replaces the previous plan. Queued work no longer wanted by any
+phone is dropped before place discovery starts. Already-running work finishes and is cached;
+another phone's demand keeps shared queued work alive. Disconnecting removes that phone's queued
+demand. Finishing a guide refills the plan, and failures retry after 30 seconds.
+
+The scheduler limits the entire discovery-to-narration pipeline to two concurrent jobs, with one
+additional slot available for a current block. Running stale jobs can therefore temporarily coexist
+with the new three-block plan, but unstarted jobs cannot accumulate from past turns. Old clients
+remain compatible with individual tile requests; the replaceable plan requires the updated app.
+
+For isolated cold-cache performance tests, `TOURS_DB_PATH` selects a separate SQLite file. The live
+route runner accepts `--db <path>` to inspect the same snapshot's initial cache state. Do not infer
+cold readiness from a rerun against guides generated in an earlier test.

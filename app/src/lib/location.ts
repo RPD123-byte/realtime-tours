@@ -109,7 +109,7 @@ export function startSim(speed: number, onDone?: () => void) {
   const tickMs = 1000;
   const step = () => {
     const { pos, heading, done } = pointAlong(COPENHAGEN_ROUTE, simWalked);
-    emit({ ...pos, acc: 6, heading, speed: WALK_MPS, ts: Date.now() });
+    emit({ ...pos, acc: 6, heading, speed: WALK_MPS * speed, ts: Date.now() });
     simWalked += WALK_MPS * speed * (tickMs / 1000);
     if (done) { stopSim(); onDone?.(); }
   };

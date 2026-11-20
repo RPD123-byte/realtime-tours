@@ -30,6 +30,8 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   const D = 600 * k; // the sun's diameter
   const V = 324 + Math.max(-20, insets.bottom - 34); // how much of it shows when it's up
   const barH = 88 + insets.bottom;
+  // The title sits near the curved top: constrain it to that chord, not just the screen width.
+  const titleWidth = Math.min(W - 72, 2 * Math.sqrt(Math.max(0, (D / 2) ** 2 - (D / 2 - 36) ** 2)) - 28);
 
   const story = n.now ?? n.last; // a finished story stays up so it can be replayed
   const mode: Mode = !story ? "hidden" : expanded ? "sun" : "bar";
@@ -127,7 +129,7 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
           <View style={{ position: "absolute", left: -54 * k, top: -4 * k, width: D, height: D, borderRadius: D / 2, backgroundColor: SUN }} />
         </Animated.View>
         <Animated.View pointerEvents="box-none" style={[st.now, { opacity: textO }]}>
-          <Text style={st.place} numberOfLines={1}>{item.title}</Text>
+          <Text style={[st.place, { width: titleWidth }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.45}>{item.title}</Text>
           <Text style={st.transcript} numberOfLines={3}
             onTextLayout={(e) => { const b = lineEndSpaces(shown, e.nativeEvent.lines.map((l) => l.text)); if (!sameBreaks(b, breaks)) setBreaks(b); }}>
             {runs.map((r, i) => {
@@ -181,7 +183,7 @@ const st = StyleSheet.create({
   ray: { position: "absolute", width: 2, borderRadius: 1, backgroundColor: C.ink },
   disc: { position: "absolute", top: 0, overflow: "hidden", borderWidth: 1.5, borderColor: C.ink, backgroundColor: SUN, transformOrigin: "50% 15%" },
   now: { position: "absolute", top: 36, left: 36, right: 36, alignItems: "center", gap: 8 },
-  place: { fontFamily: F.semibold, fontSize: 22, lineHeight: 28, color: C.ink, textAlign: "center" },
+  place: { width: "100%", flexShrink: 1, overflow: "hidden", fontFamily: F.semibold, fontSize: 22, lineHeight: 28, color: C.ink, textAlign: "center" },
   transcript: { fontFamily: F.regular, fontSize: 18, lineHeight: 26, color: C.ink, textAlign: "center" },
   controlsAt: { position: "absolute", left: 0, right: 0, alignItems: "center" },
   bar: { position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 20, overflow: "hidden", backgroundColor: SUN },
