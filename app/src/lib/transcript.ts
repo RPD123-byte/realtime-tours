@@ -3,12 +3,13 @@ export type Run = { t: string; spoken: boolean; name: boolean };
 /**
  * The transcript under the sun: from the start of the sentence being spoken to the end of the piece, split into runs.
  * Words already spoken are `spoken`; place names (longest first, whole words) are `name` so they get the highlight.
+ * `whole`: start from the beginning of the text instead of the sentence being spoken.
  */
-export function transcriptRuns(text: string, at: number, names: string[]): Run[] {
+export function transcriptRuns(text: string, at: number, names: string[], whole = false): Run[] {
   const clean = text.replace(/\s+/g, " ");
   const pos = Math.max(0, Math.min(at, clean.length));
   let start = 0;
-  for (const m of clean.slice(0, pos).matchAll(/[.!?]["”’)]?\s+/g)) start = (m.index ?? 0) + m[0].length;
+  if (!whole) for (const m of clean.slice(0, pos).matchAll(/[.!?]["”’)]?\s+/g)) start = (m.index ?? 0) + m[0].length;
   const shown = clean.slice(start).trim();
   const lead = clean.slice(start).length - clean.slice(start).trimStart().length;
   const said = pos - start - lead; // characters of `shown` already spoken

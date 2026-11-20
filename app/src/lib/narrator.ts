@@ -63,12 +63,14 @@ type Item = {
 /** `line` is the piece being spoken and how far into it the voice is (character index), for the on-screen transcript. */
 type NState = {
   now: Item | null; queue: Item[]; paused: boolean; voiceName: string; voiceQuality: string;
-  line: { text: string; at: number } | null; rate: number;
+  /** `rest`: the part's remaining text, not yet built into `text` (shown greyed so the whole part can be read) */
+  line: { text: string; at: number; rest?: string } | null; rate: number;
+  plays: number; // goes up each time a story starts or is replayed
   /** the last story told; it stays in the player after it ends so you can replay it */
   last: Item | null;
 };
 
-let s: NState = { now: null, queue: [], paused: false, voiceName: "default", voiceQuality: "Default", line: null, rate: 1, last: null };
+let s: NState = { now: null, queue: [], paused: false, voiceName: "default", voiceQuality: "Default", line: null, rate: 1, last: null, plays: 0 };
 const subs = new Set<() => void>();
 const set = (p: Partial<NState>) => { s = { ...s, ...p }; subs.forEach((f) => f()); };
 export const useNarrator = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => s);
@@ -268,12 +270,12 @@ function play(item: Item) {
   spoken.set(item.key, Date.now());
   if (item.place) spokenNames.set(item.place.name.toLowerCase(), Date.now());
   recordDiagnostic("playback.start", { item, fix: lastFix, level, rate: s.rate, silent, queue: s.queue.map(i => i.key) });
-  set({ now: item, last: item, paused: false });
+  set({ now: item, last: item, paused: false, plays: s.plays + 1 });
   if (__DEV__) console.log(`[narrate] ${silent ? "(silent) " : ""}${item.queuedDist != null ? Math.round(item.queuedDist) + "m→" + Math.round(item.startDist ?? 0) + "m " : ""}${item.subtitle}${mentions.length ? ` · names ${mentions.map((m) => m.name).join(", ")}` : ""}`);
   const generation = ++playbackGeneration;
   speechWork = speechWork.then(() => {
     if (generation !== playbackGeneration || s.paused) return;
-    speakPieces(generation, pieces[0], build, total, () => { if (generation === playbackGeneration) next(); });
+    speakPieces(generation, pieces[0], build, total, (k) => pieces.slice(k + 1).join(""), () => { if (generation === playbackGeneration) next(); });
   }).catch(() => { if (generation === playbackGeneration) next(); });
 }
 
@@ -284,7 +286,7 @@ function play(item: Item) {
  * as it's reached), or straight away when there's nothing whole to say yet, and queued behind it without a gap.
  * Engines that don't report words build it when the speech ends. `finished` fires once everything has been said.
  */
-function speakPieces(gen: number, first: string, build: (k: number) => string, total: number, finished: () => void) {
+function speakPieces(gen: number, first: string, build: (k: number) => string, total: number, restAfter: (k: number) => string, finished: () => void) {
   let prepared = 0; // pieces up to this index have been built into the transcript
   const pieceEnd: number[] = []; // where each piece ends in the transcript
   let queuedTo = 0; // the transcript up to here has been given to the voice
@@ -296,11 +298,11 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
   const all = () => s.line?.text ?? "";
   const append = (text: string, k: number) => {
     // the transcript holds the story so far, so a piece that starts mid-sentence still shows its whole sentence
-    if (k === 0) set({ line: { text, at: 0 } });
+    if (k === 0) set({ line: { text, at: 0, rest: restAfter(0) } });
     else {
       const prev = all();
       const gap = /\S$/.test(prev) && /^[^\s,.;:!?…)\]"'’”]/.test(text) ? " " : ""; // a piece that starts a new sentence
-      set({ line: { text: prev + gap + text, at: s.line?.at ?? 0 } });
+      set({ line: { text: prev + gap + text, at: s.line?.at ?? 0, rest: restAfter(k) } });
     }
     pieceEnd[k] = all().length;
   };
@@ -342,7 +344,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
     const reached = (at: number) => {
       if (!live(e) || !s.line) return;
       cur = { k, text, offset };
-      set({ line: { text: s.line.text, at: offset + at } });
+      set({ line: { ...s.line, at: offset + at } });
     };
     const done = () => {
       if (!live(e)) return;
@@ -384,7 +386,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
     pending = 0;
     prepared = k; // the pieces after it are built again, from where you are by then
     queuedTo = offset + from;
-    if (s.line) set({ line: { text: s.line.text.slice(0, pieceEnd[k]), at: queuedTo } });
+    if (s.line) set({ line: { text: s.line.text.slice(0, pieceEnd[k]), at: queuedTo, rest: restAfter(k) } });
     stopKokoro();
     speechWork = speechWork.then(() => Speech.stop()).catch(() => {}).then(() => {
       if (gen === playbackGeneration && !s.paused) flush(k);

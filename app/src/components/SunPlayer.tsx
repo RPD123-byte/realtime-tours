@@ -1,25 +1,27 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Easing, Image, PanResponder, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
+import { Animated, Easing, Image, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cycleRate, replay, togglePause, useNarrator } from "../lib/narrator";
 import { lineEndSpaces, sameBreaks, unmarkBreaks } from "../lib/linebreaks";
 import { transcriptRuns } from "../lib/transcript";
+import { stripMarkers } from "../../shared/icons";
 import { C, F } from "../theme";
 
 const DOTS = require("../../assets/dots.png");
 const SUN = C.highlight; // the sun is the highlight colour
 const PILL = "#FFE867";
-const FADED = "rgba(28,27,25,0.4)";
-// rays every 12°, long and short alternating (long at ±12°, ±36°, ±60°)
-const RAYS = [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60].map((a, i) => ({ a, len: i % 2 === 0 ? 26 : 14 }));
+const FADED = "rgba(28,27,25,0.62)"; // not yet spoken: still easy to read
+// short, thin rays standing on the box's flat top, long and short alternating
+const RAY_GAP = 30;
 
 type Mode = "hidden" | "sun" | "bar";
 
 /**
- * The player. While a story plays, a sun rises from the bottom edge with the place and what's being said;
+ * The player. While a story plays, a sun (a box with a flat, rayed top) rises from the bottom edge with the place and
+ * the whole part, which scrolls; the spoken words darken as it plays and the view follows them until you scroll it.
  * collapsed, it's a bar with just the controls. The sun rises with a crouch, a leap past its mark, and a settle.
  */
 export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; expanded: boolean; setExpanded: (v: boolean) => void }) {
@@ -27,11 +29,9 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   const insets = useSafeAreaInsets();
   const { width: W } = useWindowDimensions();
   const k = W / 390;
-  const D = 600 * k; // the sun's diameter
   const V = 324 + Math.max(-20, insets.bottom - 34); // how much of it shows when it's up
   const barH = 88 + insets.bottom;
   // The title sits near the curved top: constrain it to that chord, not just the screen width.
-  const titleWidth = Math.min(W - 72, 2 * Math.sqrt(Math.max(0, (D / 2) ** 2 - (D / 2 - 36) ** 2)) - 28);
 
   const story = n.now ?? n.last; // a finished story stays up so it can be replayed
   const mode: Mode = !story ? "hidden" : expanded ? "sun" : "bar";
@@ -96,6 +96,15 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
+  // the transcript follows the voice until you scroll it yourself; play, pause and replay follow again
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const follow = useRef(true);
+  const lines = useRef<{ end: number; y: number }[]>([]);
+  const lastY = useRef(-1);
+  const [viewH, setViewH] = useState(0);
+  useEffect(() => { follow.current = true; lastY.current = -1; }, [n.plays, n.paused]);
+  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [n.plays, item?.key]);
+
   // drag the sun down to tuck it into the bar
   const pan = useMemo(() => PanResponder.create({
     onMoveShouldSetPanResponder: (_, g) => g.dy > 8 && Math.abs(g.dy) > Math.abs(g.dx),
@@ -103,35 +112,62 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   }), [setExpanded]);
 
   if ((mode === "hidden" && gone) || !item) return null;
-  const line = n.line ?? { text: item.body, at: 0 };
-  const runs = transcriptRuns(line.text, line.at, names);
+  // the whole part: what's been built for the voice, then the rest as written; when nothing plays, all of it, read
+  const whole = stripMarkers(item.body);
+  const line = n.line && n.now
+    ? { text: n.line.rest ? n.line.text + (/\S$/.test(n.line.text) && /^\S/.test(n.line.rest) && !/^[,.;:!?]/.test(n.line.rest) ? " " : "") + n.line.rest : n.line.text, at: n.line.at }
+    : { text: whole, at: whole.length };
+  const runs = transcriptRuns(line.text, line.at, names, true);
   const shown = runs.map((r) => r.t).join("");
   const starts = runs.map((_, i) => runs.slice(0, i).reduce((n, r) => n + r.t.length, 0));
 
+  // scroll so the line being spoken sits a third of the way down
+  const at = line.at;
+  const idx = lines.current.findIndex((l) => at < l.end);
+  const y = idx < 0 ? null : lines.current[idx].y;
+  if (follow.current && n.now && y != null && y !== lastY.current && viewH) {
+    lastY.current = y;
+    const to = Math.max(0, y - viewH / 3);
+    setTimeout(() => scroll.current?.scrollTo({ y: to, animated: true }), 0);
+  }
+
   return (
     <>
-      <Animated.View {...pan.panHandlers} style={[st.sunGroup, { height: V, transform: [{ translateY: sunY }] }]}>
+      <Animated.View style={[st.sunGroup, { height: V, transform: [{ translateY: sunY }] }]}>
         {/* the page fades into the sky around the sun, so the rays never cross text */}
         <LinearGradient pointerEvents="none" colors={[C.bg + "00", C.bg, C.bg]} locations={[0, 0.6, 1]} style={{ position: "absolute", left: 0, right: 0, top: -130, height: 220 }} />
-        <Animated.View pointerEvents="none" style={{ position: "absolute", left: (W - D) / 2, top: 0, width: D, height: D, transform: [{ scale: rays }] }}>
-          {RAYS.map(({ a, len }) => (
-            <View key={a} style={[st.ray, { left: D / 2 - 1, top: D / 2 - len / 2, height: len, transform: [{ rotate: `${a}deg` }, { translateY: -(D / 2 + 14 + len / 2) }] }]} />
-          ))}
+        <Animated.View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: -24, height: 18, transform: [{ scaleY: rays }], transformOrigin: "50% 100%" }}>
+          {Array.from({ length: Math.floor((W - 24) / RAY_GAP) + 1 }, (_, i) => {
+            const len = i % 2 === 0 ? 14 : 8;
+            const x = (W - Math.floor((W - 24) / RAY_GAP) * RAY_GAP) / 2 + i * RAY_GAP;
+            return <View key={i} style={[st.ray, { left: x - 0.5, bottom: 0, height: len }]} />;
+          })}
         </Animated.View>
-        <Animated.View style={[st.disc, {
-          left: (W - D) / 2, width: D, height: D, borderRadius: D / 2,
+        <Animated.View style={[st.box, {
+          height: V + 40,
           transform: [
             { scaleX: squash.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) },
             { scaleY: squash.interpolate({ inputRange: [0, 1], outputRange: [1, 0.95] }) },
           ],
         }]}>
-          <Image source={DOTS} resizeMode="repeat" style={{ position: "absolute", left: 0, top: 0, width: D, height: D }} />
-          <View style={{ position: "absolute", left: -54 * k, top: -4 * k, width: D, height: D, borderRadius: D / 2, backgroundColor: SUN }} />
+          <Image source={DOTS} resizeMode="repeat" style={{ position: "absolute", left: 0, top: 0, width: W, height: V + 40 }} />
+          <View style={{ position: "absolute", left: -704 * k, top: -14 * k, width: 1608 * k, height: 1608 * k, borderRadius: 804 * k, backgroundColor: SUN }} />
+          <View pointerEvents="none" style={st.barEdge} />
         </Animated.View>
-        <Animated.View pointerEvents="box-none" style={[st.now, { opacity: textO }]}>
-          <Text style={[st.place, { width: titleWidth }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.45}>{item.title}</Text>
-          <Text style={st.transcript} numberOfLines={3}
-            onTextLayout={(e) => { const b = lineEndSpaces(shown, e.nativeEvent.lines.map((l) => l.text)); if (!sameBreaks(b, breaks)) setBreaks(b); }}>
+        <Animated.View pointerEvents="box-none" style={[st.now, { bottom: insets.bottom + 38 + 56 + 14, opacity: textO }]}>
+          <View {...pan.panHandlers} style={st.handle}>
+            <Text style={st.place} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.45}>{item.title}</Text>
+          </View>
+          <View style={st.scroll}>
+          <ScrollView ref={scroll} style={st.scroll} contentContainerStyle={st.scrollIn} showsVerticalScrollIndicator={false}
+            onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
+            onScrollBeginDrag={() => { follow.current = false; }}>
+          <Text style={st.transcript}
+            onTextLayout={(e) => {
+              const ls = e.nativeEvent.lines;
+              const b = lineEndSpaces(shown, ls.map((l) => l.text)); if (!sameBreaks(b, breaks)) setBreaks(b);
+              let end = 0; lines.current = ls.map((l) => ({ end: (end += l.text.length), y: l.y }));
+            }}>
             {runs.map((r, i) => {
               const from = starts[i];
               const faded = !r.spoken && { color: FADED };
@@ -140,6 +176,11 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
                 <Text key={`${i}.${j}`} style={[faded, p.hl && { backgroundColor: PILL }]}>{p.t}</Text>);
             })}
           </Text>
+          </ScrollView>
+          {/* lines scrolled past fade into the sun instead of being cut off */}
+          <LinearGradient pointerEvents="none" colors={[SUN, SUN + "00"]} style={[st.fade, { top: 0 }]} />
+          <LinearGradient pointerEvents="none" colors={[SUN + "00", SUN]} style={[st.fade, { bottom: 0 }]} />
+          </View>
         </Animated.View>
         <Animated.View style={[st.controlsAt, { bottom: insets.bottom + 38, opacity: textO }]}>
           <Controls paused={n.paused || !n.now} rate={n.rate} />
@@ -180,10 +221,14 @@ function Controls({ paused, rate }: { paused: boolean; rate: number }) {
 
 const st = StyleSheet.create({
   sunGroup: { position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 20 },
-  ray: { position: "absolute", width: 2, borderRadius: 1, backgroundColor: C.ink },
-  disc: { position: "absolute", top: 0, overflow: "hidden", borderWidth: 1.5, borderColor: C.ink, backgroundColor: SUN, transformOrigin: "50% 15%" },
-  now: { position: "absolute", top: 36, left: 36, right: 36, alignItems: "center", gap: 8 },
+  ray: { position: "absolute", width: 1, backgroundColor: C.ink },
+  box: { position: "absolute", left: 0, right: 0, top: 0, overflow: "hidden", backgroundColor: SUN, transformOrigin: "50% 0%" },
+  fade: { position: "absolute", left: 0, right: 0, height: 18 },
+  now: { position: "absolute", top: 0, left: 0, right: 0, alignItems: "center" },
+  handle: { alignSelf: "stretch", paddingTop: 26, paddingBottom: 0, paddingHorizontal: 32 }, // drag the title down to tuck the sun away
   place: { width: "100%", flexShrink: 1, overflow: "hidden", fontFamily: F.semibold, fontSize: 22, lineHeight: 28, color: C.ink, textAlign: "center" },
+  scroll: { alignSelf: "stretch", flex: 1 },
+  scrollIn: { paddingHorizontal: 32, paddingTop: 14, paddingBottom: 24 },
   transcript: { fontFamily: F.regular, fontSize: 18, lineHeight: 26, color: C.ink, textAlign: "center" },
   controlsAt: { position: "absolute", left: 0, right: 0, alignItems: "center" },
   bar: { position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 20, overflow: "hidden", backgroundColor: SUN },
