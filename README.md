@@ -1,7 +1,7 @@
 # Realtime Tours
 
 Walk around; the phone shows and narrates a guide to the street-bounded area you're in (a 200 m grid is used where street geometry is unavailable). A Mac runs the AI with your
-local Claude Code login and reaches phones through ngrok. Design: [SPEC.md](SPEC.md), references: [research/patterns.md](research/patterns.md).
+local Claude Code login and reaches phones through a free Cloudflare named tunnel (ngrok until 20 Nov 2026). Design: [SPEC.md](SPEC.md), references: [research/patterns.md](research/patterns.md).
 
 ```
 app/      Expo app (iOS): GPS or simulated walk → WebSocket → blocks UI + spoken narration
@@ -12,7 +12,7 @@ shared/     symlink to app/shared for the server
 
 ## Run it
 
-The Mac now runs the server and its fixed ngrok domain as user LaunchAgents. They restart after crashes
+The Mac runs the server and its tunnel as user LaunchAgents. They restart after crashes
 and start when you log into macOS. The server prevents idle system sleep while it runs. Keep the Mac powered,
 connected to the internet, and its lid open; a shutdown, logout, or closed laptop can still interrupt tours.
 
@@ -22,21 +22,47 @@ python3 scripts/mac-services.py --remove        # stop and remove both
 ```
 
 Logs live in `~/.config/realtime-tours/com.realtimetours.{server,tunnel}.log` (owner-only).
+
+### The tunnel (Cloudflare, free)
+
+ngrok's free plan ran out of monthly bandwidth on 20 Nov 2026 (ERR_NGROK_725): a server bug resent the ~250 KB
+street-area catalog on almost every GPS fix (fixed: each area is now sent once per connection). Phones now reach the
+Mac through a free Cloudflare named tunnel on a hostname of a domain in your Cloudflare account. The hostname is fixed,
+so app builds keep working across restarts; it's set as `TOURS_URL` in `app/eas.json` (`wss://<host>/ws`).
+
+One-time setup (or after moving to a new Mac):
+
+```bash
+cloudflared tunnel login                        # browser: pick the domain; writes ~/.cloudflared/cert.pem
+scripts/cloudflare-tunnel.sh tours.<your-domain>  # tunnel "realtime-tours", one CNAME, own config, LaunchAgent
+bun scripts/verify-tunnel.ts wss://tours.<your-domain>/ws   # HTTPS /health + WebSocket welcome, from outside
+```
+
+It writes `~/.config/realtime-tours/cloudflared.yml` (only `localhost:8787` is exposed) and leaves
+`~/.cloudflared/config.yml`, which belongs to another project, alone. While that file exists,
+`scripts/mac-services.py` runs cloudflared instead of ngrok.
+
+Recovery, when phones show "Reconnecting to your Mac":
+1. `curl localhost:8787/health` — no answer: the server is down; `python3 scripts/mac-services.py` restarts both.
+2. `bun scripts/verify-tunnel.ts wss://tours.<your-domain>/ws` — fails while step 1 works: check
+   `~/.config/realtime-tours/com.realtimetours.tunnel.log`, then `python3 scripts/mac-services.py`.
+3. `cloudflared tunnel info realtime-tours` shows its connections; credentials are in `~/.cloudflared/<tunnel-id>.json`.
+   If they're lost: `cloudflared tunnel delete realtime-tours`, then run `scripts/cloudflare-tunnel.sh` again (same hostname, so no app update).
 For a manual development session instead, remove the services first to free their ports:
 
 
 ```bash
 cd server && bun --env-file=.env run src/server.ts        # :8787
-ngrok http 8787                                             # your account's fixed dev domain (see app/eas.json)
+cloudflared tunnel --config ~/.config/realtime-tours/cloudflared.yml run realtime-tours   # the public hostname
 cd app && START_SIM=1 bunx expo start --go --ios                      # simulator, starts on the simulated walk
 ```
 
 - `bun --env-file=.env run src/sim.ts --speed 3` — fake phone walking Nørreport → Nyhavn; prints whether each block
-  was ready before you arrived. Add `--url wss://<ngrok-domain>/ws` to go through the tunnel.
+  was ready before you arrived. Add `--url wss://<tunnel-host>/ws` to go through the tunnel.
 - `bun --env-file=.env run src/prewarm.ts [lat lng]` — cache OpenStreetMap for the ~1 km areas around a point
   (public Overpass servers are often overloaded; a cold area can take 20–100 s, a cached one 0 ms).
 - `bun --env-file=.env run src/tile-cli.ts 55.6858 12.5773` — run one block end to end and print Claude's guide.
-- `curl localhost:8787/api/status` — queue, recent tiles with timings, connected devices. Only answers on this Mac, never through the ngrok tunnel.
+- `curl localhost:8787/api/status` — queue, recent tiles with timings, connected devices. Only answers on this Mac, never through the tunnel.
 
 In the app: the left dot opens the walk/debug sheet (speed 1×/3×/10×, block states, event log); the walker/GPS
 button switches between the simulated route and real GPS.

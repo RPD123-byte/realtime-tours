@@ -44,11 +44,11 @@ export const allowImage = (ip: string) => images.take(ip);
 
 /** The caller's address: the tunnel's X-Forwarded-For when it came through ngrok, else the socket's. */
 export function clientIp(req: Request, socketIp: string | undefined): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || socketIp || "unknown";
+  return req.headers.get("cf-connecting-ip")?.trim() || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || socketIp || "unknown";
 }
 
-/** Only requests made on this Mac itself: loopback, and not forwarded by the tunnel. */
+/** Only requests made on this Mac itself: loopback, and not forwarded by the tunnel (ngrok or Cloudflare). */
 export function isLocal(req: Request, socketIp: string | undefined): boolean {
   const loopback = socketIp === "127.0.0.1" || socketIp === "::1" || socketIp === "::ffff:127.0.0.1";
-  return loopback && !req.headers.has("x-forwarded-for") && ![...req.headers.keys()].some((h) => h.startsWith("ngrok-"));
+  return loopback && !req.headers.has("x-forwarded-for") && ![...req.headers.keys()].some((h) => h.startsWith("ngrok-") || h.startsWith("cf-"));
 }

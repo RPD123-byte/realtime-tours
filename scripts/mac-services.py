@@ -19,8 +19,11 @@ if args.remove:
     raise SystemExit
 state.mkdir(parents=True, exist_ok=True, mode=0o700)
 launch.mkdir(parents=True, exist_ok=True)
-bun, ngrok = shutil.which('bun'), shutil.which('ngrok')
-assert bun and ngrok, 'bun and ngrok must be installed'
+# The tunnel: Cloudflare (free, named tunnel) once scripts/cloudflare-tunnel.sh has written its config, else ngrok.
+cloudflare = state / 'cloudflared.yml'
+bun = shutil.which('bun')
+tunnel = shutil.which('cloudflared') if cloudflare.exists() else shutil.which('ngrok')
+assert bun and tunnel, 'bun and ' + ('cloudflared' if cloudflare.exists() else 'ngrok') + ' must be installed'
 # Replace only the old processes serving this project, after verifying their working directories.
 for line in subprocess.check_output(['ps', '-axo', 'pid=,command='], text=True).splitlines():
     parts = line.strip().split(maxsplit=1)
@@ -36,7 +39,8 @@ for _ in range(50):
     time.sleep(.1)
 commands = [
     ['/usr/bin/caffeinate', '-i', bun, '--env-file=' + str(root / 'server/.env'), 'run', str(root / 'server/src/server.ts')],
-    [ngrok, 'http', '8787', '--url=https://unfraternal-nonpaternally-amina.ngrok-free.dev', '--log=stdout', '--log-format=logfmt'],
+    [tunnel, 'tunnel', '--no-autoupdate', '--config', str(cloudflare), 'run', 'realtime-tours'] if cloudflare.exists()
+    else [tunnel, 'http', '8787', '--url=https://unfraternal-nonpaternally-amina.ngrok-free.dev', '--log=stdout', '--log-format=logfmt'],
 ]
 for label, command in zip(labels, commands):
     log = state / (label + '.log')
