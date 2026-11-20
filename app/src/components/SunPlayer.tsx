@@ -4,7 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Image, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cycleRate, replay, togglePause, useNarrator } from "../lib/narrator";
+import { cycleRate, replay, storyParts, togglePause, useNarrator } from "../lib/narrator";
 import { lineEndSpaces, sameBreaks, unmarkBreaks } from "../lib/linebreaks";
 import { transcriptRuns } from "../lib/transcript";
 import { stripMarkers } from "../../shared/icons";
@@ -101,9 +101,9 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   const follow = useRef(true);
   const lines = useRef<{ end: number; y: number }[]>([]);
   const lastY = useRef(-1);
+  const partTop = useRef(0); // where the part being spoken starts in the scrolled text
   const [viewH, setViewH] = useState(0);
   useEffect(() => { follow.current = true; lastY.current = -1; }, [n.plays, n.paused]);
-  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [n.plays, item?.key]);
 
   // drag the sun down to tuck it into the bar
   const pan = useMemo(() => PanResponder.create({
@@ -112,6 +112,11 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   }), [setExpanded]);
 
   if ((mode === "hidden" && gone) || !item) return null;
+  // a block story shows every part written so far: those told above, those to come below
+  const parts = item.story ? storyParts(item.tileId) : [];
+  const partIdx = item.story ? Number(item.key.split(":").pop()) : -1;
+  const before = partIdx > 0 ? parts.slice(0, partIdx) : [];
+  const after = partIdx >= 0 ? parts.slice(partIdx + 1) : [];
   // the whole part: what's been built for the voice, then the rest as written; when nothing plays, all of it, read
   const whole = stripMarkers(item.body);
   const line = n.line && n.now
@@ -124,7 +129,7 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   // scroll so the line being spoken sits a third of the way down
   const at = line.at;
   const idx = lines.current.findIndex((l) => at < l.end);
-  const y = idx < 0 ? null : lines.current[idx].y;
+  const y = idx < 0 ? null : partTop.current + lines.current[idx].y;
   if (follow.current && n.now && y != null && y !== lastY.current && viewH) {
     lastY.current = y;
     const to = Math.max(0, y - viewH / 3);
@@ -162,7 +167,9 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
           <ScrollView ref={scroll} style={st.scroll} contentContainerStyle={st.scrollIn} showsVerticalScrollIndicator={false}
             onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
             onScrollBeginDrag={() => { follow.current = false; }}>
-          <Text style={st.transcript}
+          {before.map((p, i) => <Text key={`b${i}`} style={[st.transcript, st.para]}>{p}</Text>)}
+          <Text style={[st.transcript, st.para]}
+            onLayout={(e) => { partTop.current = e.nativeEvent.layout.y; }}
             onTextLayout={(e) => {
               const ls = e.nativeEvent.lines;
               const b = lineEndSpaces(shown, ls.map((l) => l.text)); if (!sameBreaks(b, breaks)) setBreaks(b);
@@ -176,6 +183,7 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
                 <Text key={`${i}.${j}`} style={[faded, p.hl && { backgroundColor: PILL }]}>{p.t}</Text>);
             })}
           </Text>
+          {after.map((p, i) => <Text key={`a${i}`} style={[st.transcript, st.para, { color: FADED }]}>{p}</Text>)}
           </ScrollView>
           {/* lines scrolled past fade into the sun instead of being cut off */}
           <LinearGradient pointerEvents="none" colors={[SUN, SUN + "00"]} style={[st.fade, { top: 0 }]} />
@@ -229,6 +237,7 @@ const st = StyleSheet.create({
   place: { width: "100%", flexShrink: 1, overflow: "hidden", fontFamily: F.semibold, fontSize: 22, lineHeight: 28, color: C.ink, textAlign: "center" },
   scroll: { alignSelf: "stretch", flex: 1 },
   scrollIn: { paddingHorizontal: 32, paddingTop: 14, paddingBottom: 24 },
+  para: { marginTop: 0, marginBottom: 14 },
   transcript: { fontFamily: F.regular, fontSize: 18, lineHeight: 26, color: C.ink, textAlign: "center" },
   controlsAt: { position: "absolute", left: 0, right: 0, alignItems: "center" },
   bar: { position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 20, overflow: "hidden", backgroundColor: SUN },

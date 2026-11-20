@@ -61,6 +61,17 @@ export async function loadVoice(silent: boolean) {
   }
 }
 
+/** Resolves true once Kokoro is ready, or false if it failed or isn't ready within `ms` (e.g. first-launch download). */
+export function waitForVoice(ms: number): Promise<boolean> {
+  if (status.state === "ready") return Promise.resolve(true);
+  if (status.state === "failed") return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const done = (ok: boolean) => { clearTimeout(timer); off(); resolve(ok); };
+    const timer = setTimeout(() => done(false), ms);
+    const off = onVoiceStatus((s) => { if (s.state === "ready") done(true); else if (s.state === "failed") done(false); });
+  });
+}
+
 // ---------------------------------------------------------------- the timeline
 
 // Silent mode keeps its own clock (sped up), so the simulator runs the real synthesis and timing with no sound.

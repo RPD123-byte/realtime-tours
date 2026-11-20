@@ -10,7 +10,7 @@ import { findMentions, HANDOFF_PHRASES, inlineDirection, lastSentenceEnd, lastWo
 import type { LevelState } from "./level";
 import { stripMarkers } from "../../shared/icons";
 import { getCompassHeading } from "./location";
-import { loadVoice, onVoiceStatus, pauseKokoro, resumeKokoro, speakKokoro, stopKokoro, voiceStatus, VOICE_LABEL } from "./voice";
+import { loadVoice, onVoiceStatus, pauseKokoro, resumeKokoro, speakKokoro, stopKokoro, voiceStatus, VOICE_LABEL, waitForVoice } from "./voice";
 
 // Everything here runs on the phone, no AI and no network:
 //  - each block has one narrative, told in parts (TileGuide.story), written before you arrive: entering the block queues all of it
@@ -69,6 +69,13 @@ type NState = {
   /** the last story told; it stays in the player after it ends so you can replay it */
   last: Item | null;
 };
+
+const VOICE_WAIT_MS = 15_000;
+/** A block story's parts as written (markers removed), for the player to show the whole story. */
+export function storyParts(tileId?: string): string[] {
+  const g = tileId ? guides.get(tileId) : undefined;
+  return (g?.story ?? []).map((p) => stripMarkers(p.text));
+}
 
 let s: NState = { now: null, queue: [], paused: false, voiceName: "default", voiceQuality: "Default", line: null, rate: 1, last: null, plays: 0 };
 const subs = new Set<() => void>();
@@ -273,9 +280,11 @@ function play(item: Item) {
   set({ now: item, last: item, paused: false, plays: s.plays + 1 });
   if (__DEV__) console.log(`[narrate] ${silent ? "(silent) " : ""}${item.queuedDist != null ? Math.round(item.queuedDist) + "m→" + Math.round(item.startDist ?? 0) + "m " : ""}${item.subtitle}${mentions.length ? ` · names ${mentions.map((m) => m.name).join(", ")}` : ""}`);
   const generation = ++playbackGeneration;
-  speechWork = speechWork.then(() => {
+  // one voice per part: while Kokoro is still loading (just after launch) wait for it rather than open with the
+  // system voice and switch mid-part; a first-launch download that takes longer gets the system voice for the part
+  speechWork = speechWork.then(() => waitForVoice(VOICE_WAIT_MS)).then((kokoro) => {
     if (generation !== playbackGeneration || s.paused) return;
-    speakPieces(generation, pieces[0], build, total, (k) => pieces.slice(k + 1).join(""), () => { if (generation === playbackGeneration) next(); });
+    speakPieces(kokoro, generation, pieces[0], build, total, (k) => pieces.slice(k + 1).join(""), () => { if (generation === playbackGeneration) next(); });
   }).catch(() => { if (generation === playbackGeneration) next(); });
 }
 
@@ -286,7 +295,7 @@ function play(item: Item) {
  * as it's reached), or straight away when there's nothing whole to say yet, and queued behind it without a gap.
  * Engines that don't report words build it when the speech ends. `finished` fires once everything has been said.
  */
-function speakPieces(gen: number, first: string, build: (k: number) => string, total: number, restAfter: (k: number) => string, finished: () => void) {
+function speakPieces(kokoroVoice: boolean, gen: number, first: string, build: (k: number) => string, total: number, restAfter: (k: number) => string, finished: () => void) {
   let prepared = 0; // pieces up to this index have been built into the transcript
   const pieceEnd: number[] = []; // where each piece ends in the transcript
   let queuedTo = 0; // the transcript up to here has been given to the voice
@@ -335,7 +344,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
   const say = (spaced: string, start: number, k: number) => {
     const lead = spaced.length - spaced.trimStart().length;
     const text = spaced.trim(), offset = start + lead;
-    recordDiagnostic("playback.sentence", { key: s.now?.key, text, offset, rate: s.rate, fix: lastFix, voice: s.voiceQuality, silent });
+    recordDiagnostic("playback.sentence", { key: s.now?.key, text, offset, rate: s.rate, fix: lastFix, voice: kokoroVoice ? "Kokoro" : "System", silent });
     const e = era;
     pending++;
     if (pending === 1) cur = { k, text, offset };
@@ -352,7 +361,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
       prepareAfter(k); // no word reports: build the next piece now
       finish();
     };
-    const kokoro = speakKokoro(text, {
+    const kokoro = kokoroVoice && speakKokoro(text, {
       speed: s.rate,
       onWord: (at) => { reached(at); if (at >= nearAt) prepareAfter(k); },
       onDone: done,
