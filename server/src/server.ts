@@ -16,7 +16,7 @@ import { walkingRoute } from "./directions";
 const PORT = Number(process.env.PORT || 8787);
 const researchTimeS = researchTimeSeconds(Number(process.env.RESEARCH_TIME_S));
 
-type Session = { ip: string; deviceId?: string; provider: ProviderId; authed: boolean; planMode?: boolean; listener: Listener; lastFix?: any; connectedAt: number; requests: number; areaSignature?: string };
+type Session = { ip: string; deviceId?: string; provider: ProviderId; authed: boolean; planMode?: boolean; listener: Listener; lastFix?: any; connectedAt: number; requests: number; sentAreas?: Set<string> };
 type WS = import("bun").ServerWebSocket<Session>;
 const sessions = new Set<WS>();
 
@@ -120,11 +120,13 @@ const server = Bun.serve<Session, {}>({
           const publish = (areas: import("../../shared/areas").TourArea[]) => {
             // An older, slower fetch must not replace the catalog for a newer location/heading.
             if (!sessions.has(ws) || ws.data.lastFix !== msg) return;
-            const signature = areas.map(a => a.id).sort().join(",");
-            if (signature !== ws.data.areaSignature) {
-              ws.data.areaSignature = signature;
-              send(ws, { t: "areas", areas });
-            }
+            // The phone merges areas into its catalog, so send each area once per connection. (Two lookups, nearby
+            // and the corridor ahead, return different sets: comparing whole sets resent ~250 KB on almost every fix.)
+            const sent = ws.data.sentAreas ??= new Set();
+            const fresh = areas.filter(a => !sent.has(a.id));
+            if (!fresh.length && sent.size) return;
+            for (const a of fresh) sent.add(a.id);
+            send(ws, { t: "areas", areas: fresh });
           };
           void ensureStreetAreas(msg).then(publish).catch(error => console.warn("Street areas", String(error)));
           void ensureStreetCorridor(msg, researchTimeS).then(publish).catch(error => console.warn("Street corridor", String(error)));
