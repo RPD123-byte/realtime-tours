@@ -2,7 +2,7 @@
   "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
   "build": {
     "base": {
-      "env": { "TOURS_URL": "wss://unfraternal-nonpaternally-amina.ngrok-free.dev/ws" }
+      "env": { "TOURS_URL": "wss://tours.vibecheck.feedback/ws" }
     },
     "preview": {
       "extends": "base",

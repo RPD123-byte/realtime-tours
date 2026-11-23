@@ -18,10 +18,10 @@ CF=/opt/homebrew/bin/cloudflared
 [ -f "$HOME/.cloudflared/cert.pem" ] || { echo "Not logged in: run 'cloudflared tunnel login' first." >&2; exit 1; }
 mkdir -p "$DIR"
 
-ID=$($CF tunnel list --output json | /usr/bin/python3 -c "import sys,json; print(next((t['id'] for t in json.load(sys.stdin) if t['name']=='$NAME'), ''))")
+ID=$($CF tunnel list --output json | /usr/bin/python3 -c "import sys,json; print(next((t['id'] for t in (json.load(sys.stdin) or []) if t['name']=='$NAME'), ''))")
 if [ -z "$ID" ]; then
   $CF tunnel create "$NAME"
-  ID=$($CF tunnel list --output json | /usr/bin/python3 -c "import sys,json; print(next(t['id'] for t in json.load(sys.stdin) if t['name']=='$NAME'))")
+  ID=$($CF tunnel list --output json | /usr/bin/python3 -c "import sys,json; print(next(t['id'] for t in (json.load(sys.stdin) or []) if t['name']=='$NAME'))")
 fi
 CREDS="$HOME/.cloudflared/$ID.json"
 [ -f "$CREDS" ] || { echo "Missing $CREDS (tunnel created on another machine?). Delete the tunnel or copy its credentials." >&2; exit 1; }

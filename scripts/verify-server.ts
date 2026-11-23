@@ -5,7 +5,7 @@ const row = db.query("SELECT tile_id FROM tiles WHERE status = 'ready' AND guide
 assert(row, "Need a cached guide for the smoke test");
 const tileId = row.tile_id.replace(/^apple\//, "");
 const mapSource = row.tile_id.startsWith("apple/") ? "apple" : "osm";
-const bases = ["ws://127.0.0.1:8787/ws", "wss://unfraternal-nonpaternally-amina.ngrok-free.dev/ws"];
+const bases = ["ws://127.0.0.1:8787/ws", "wss://tours.vibecheck.feedback/ws"];
 async function phone(url: string, id: string) {
   const started = Date.now();
   return await new Promise<number>((resolve, reject) => {
