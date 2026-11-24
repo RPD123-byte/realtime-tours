@@ -1,13 +1,17 @@
 // Direct upload with Apple's installed CLI, avoiding Expo's submission queue.
-// Usage: bun scripts/upload-ios.ts <EAS-build-id>
+// Usage: bun scripts/upload-ios.ts <EAS-build-id> OR <local.ipa> --build-number=<number>
 import { mkdtempSync, mkdirSync, symlinkSync, existsSync, unlinkSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { appleRequest, appId } from "./apple-api";
 import { completeIosDelivery, type DeliveryStatus } from "./ios-delivery";
 
-const buildId = process.argv[2];
-if (!buildId || !/^[a-f0-9-]{36}$/.test(buildId)) throw new Error("Provide an EAS build ID");
+const input = process.argv[2];
+const localIpa = input?.endsWith(".ipa") ? resolve(input) : undefined;
+const expectedLocalBuild = process.argv.find((arg) => arg.startsWith("--build-number="))?.split("=")[1];
+if (!input || (!localIpa && !/^[a-f0-9-]{36}$/.test(input))) throw new Error("Provide an EAS build ID or a local IPA");
+if (localIpa && (!existsSync(localIpa) || !/^\d+$/.test(expectedLocalBuild ?? "")))
+  throw new Error("A local IPA requires an existing file and --build-number=<number>");
 const app = new URL("../app/", import.meta.url).pathname;
 const config = await Bun.file(join(app, "eas.json")).json();
 const ios = config.submit.production.ios;
@@ -21,20 +25,28 @@ async function run(command: string[], capture = false, cwd = app) {
   if (await proc.exited !== 0) throw new Error(`Command failed: ${command[0]}${capture ? `: ${output.slice(-2500)}` : " (see output above)"}`);
   return output;
 }
-const output = await run(["bunx", "eas-cli", "build:view", buildId, "--json"], true);
-const build = JSON.parse(output.slice(output.indexOf("{")));
-if (build.status !== "FINISHED" || build.platform !== "IOS" || !build.artifacts?.buildUrl)
-  throw new Error("Expected a finished iOS build with an original IPA artifact");
 const dir = mkdtempSync(join(tmpdir(), "realtime-tours-upload-"));
-const ipa = join(dir, "RealtimeTours.ipa");
-await run(["curl", "--fail", "--location", "--max-time", "120", "--silent", "--show-error", "--output", ipa, build.artifacts.buildUrl]);
+let ipa: string;
+let expectedBuild: string;
+if (localIpa) {
+  ipa = localIpa;
+  expectedBuild = expectedLocalBuild!;
+} else {
+  const output = await run(["bunx", "eas-cli", "build:view", input, "--json"], true);
+  const build = JSON.parse(output.slice(output.indexOf("{")));
+  if (build.status !== "FINISHED" || build.platform !== "IOS" || !build.artifacts?.buildUrl)
+    throw new Error("Expected a finished iOS build with an original IPA artifact");
+  expectedBuild = String(build.appBuildVersion);
+  ipa = join(dir, "RealtimeTours.ipa");
+  await run(["curl", "--fail", "--location", "--max-time", "120", "--silent", "--show-error", "--output", ipa, build.artifacts.buildUrl]);
+}
 // Reject archive/signature/profile problems before contacting the upload endpoint.
 const metadata = JSON.parse(await run(["python3", new URL("./audit-ios.py", import.meta.url).pathname,
-  ipa, "--expected-version", String(build.appBuildVersion)], true));
+  ipa, "--expected-version", expectedBuild], true));
 const version = metadata.version;
-if (String(version) !== String(build.appBuildVersion) || metadata.bundle !== "com.realtimetours.app")
+if (String(version) !== expectedBuild || metadata.bundle !== "com.realtimetours.app")
   throw new Error("Original IPA identity does not match the requested Realtime Tours build");
-console.log(`Verified original Expo IPA for build ${version}.`);
+console.log(`Verified original signed IPA for build ${version}.`);
 if (process.argv.includes("--verify-only")) process.exit(0);
 const timeoutArg = process.argv.find((a) => a.startsWith("--processing-timeout-ms="));
 const timeoutMs = timeoutArg ? Number(timeoutArg.split("=")[1]) : 10 * 60_000;

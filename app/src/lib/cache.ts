@@ -35,6 +35,16 @@ export function cacheGuide(guide: TileGuide) {
   d.runSync("DELETE FROM guides WHERE tile_id NOT IN (SELECT tile_id FROM guides ORDER BY updated_at DESC LIMIT 300)");
 }
 
+/** A small saved value (null removes it). Kept across launches, unlike everything held in memory. */
+export function getSetting(key: string): string | null {
+  return database().getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value ?? null;
+}
+export function setSetting(key: string, value: string | null) {
+  const d = database();
+  if (value == null) d.runSync("DELETE FROM settings WHERE key = ?", key);
+  else d.runSync("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", key, value);
+}
+
 export function deviceId(): string {
   const d = database();
   const existing = d.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'device_id'");

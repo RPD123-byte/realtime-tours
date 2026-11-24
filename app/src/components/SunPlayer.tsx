@@ -5,6 +5,7 @@ import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Image, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cycleRate, replay, storyParts, togglePause, useNarrator } from "../lib/narrator";
+import { useVoiceStatus } from "../lib/voice";
 import { lineEndSpaces, sameBreaks, unmarkBreaks } from "../lib/linebreaks";
 import { transcriptRuns } from "../lib/transcript";
 import { stripMarkers } from "../../shared/icons";
@@ -26,6 +27,12 @@ type Mode = "hidden" | "sun" | "bar";
  */
 export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; expanded: boolean; setExpanded: (v: boolean) => void }) {
   const n = useNarrator();
+  const voice = useVoiceStatus();
+  const waiting = !!n.now && !n.line;
+  const voiceMessage = !waiting ? null : voice.state === "failed"
+    ? "Voice could not load. Tap Retry voice to try again."
+    : voice.state === "downloading" ? `Downloading voice… ${Math.round(voice.progress * 100)}%`
+    : "Preparing voice… Narration will start when ready.";
   const insets = useSafeAreaInsets();
   const { width: W } = useWindowDimensions();
   const k = W / 390;
@@ -111,6 +118,18 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
     onPanResponderRelease: (_, g) => { if (g.dy > 40) setExpanded(false); },
   }), [setExpanded]);
 
+  // Scroll after commit; refs track layout and do not belong in render.
+  useEffect(() => {
+    const at = n.line?.at;
+    if (at == null || !n.now || !follow.current || !viewH) return;
+    const idx = lines.current.findIndex((l) => at < l.end);
+    if (idx < 0) return;
+    const y = partTop.current + lines.current[idx].y;
+    if (y === lastY.current) return;
+    lastY.current = y;
+    scroll.current?.scrollTo({ y: Math.max(0, y - viewH / 3), animated: true });
+  });
+
   if ((mode === "hidden" && gone) || !item) return null;
   // a block story shows every part written so far: those told above, those to come below
   const parts = item.story ? storyParts(item.tileId) : [];
@@ -121,20 +140,11 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
   const whole = stripMarkers(item.body);
   const line = n.line && n.now
     ? { text: n.line.rest ? n.line.text + (/\S$/.test(n.line.text) && /^\S/.test(n.line.rest) && !/^[,.;:!?]/.test(n.line.rest) ? " " : "") + n.line.rest : n.line.text, at: n.line.at }
-    : { text: whole, at: whole.length };
+    : { text: whole, at: waiting ? 0 : whole.length };
   const runs = transcriptRuns(line.text, line.at, names, true);
   const shown = runs.map((r) => r.t).join("");
   const starts = runs.map((_, i) => runs.slice(0, i).reduce((n, r) => n + r.t.length, 0));
 
-  // scroll so the line being spoken sits a third of the way down
-  const at = line.at;
-  const idx = lines.current.findIndex((l) => at < l.end);
-  const y = idx < 0 ? null : partTop.current + lines.current[idx].y;
-  if (follow.current && n.now && y != null && y !== lastY.current && viewH) {
-    lastY.current = y;
-    const to = Math.max(0, y - viewH / 3);
-    setTimeout(() => scroll.current?.scrollTo({ y: to, animated: true }), 0);
-  }
 
   return (
     <>
@@ -167,6 +177,8 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
           <ScrollView ref={scroll} style={st.scroll} contentContainerStyle={st.scrollIn} showsVerticalScrollIndicator={false}
             onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
             onScrollBeginDrag={() => { follow.current = false; }}>
+          {voiceMessage && <Text accessibilityLiveRegion="polite" style={[st.transcript, st.para]}>{voiceMessage}</Text>}
+          {waiting && voice.state === "failed" && <Pressable accessibilityRole="button" onPress={replay}><Text style={[st.transcript, st.para, { textDecorationLine: "underline" }]}>Retry voice</Text></Pressable>}
           {before.map((p, i) => <Text key={`b${i}`} style={[st.transcript, st.para]}>{p}</Text>)}
           <Text style={[st.transcript, st.para]}
             onLayout={(e) => { partTop.current = e.nativeEvent.layout.y; }}
@@ -191,7 +203,7 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
           </View>
         </Animated.View>
         <Animated.View style={[st.controlsAt, { bottom: insets.bottom + 38, opacity: textO }]}>
-          <Controls paused={n.paused || !n.now} rate={n.rate} />
+          <Controls paused={n.paused || !n.now || waiting} rate={n.rate} waiting={waiting && voice.state !== "failed"} />
         </Animated.View>
       </Animated.View>
 
@@ -202,14 +214,14 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
         </Pressable>
         <View pointerEvents="none" style={st.barEdge} />
         <View pointerEvents="box-none" style={st.barRow}>
-          <Controls paused={n.paused || !n.now} rate={n.rate} />
+          <Controls paused={n.paused || !n.now || waiting} rate={n.rate} waiting={waiting && voice.state !== "failed"} />
         </View>
       </Animated.View>
     </>
   );
 }
 
-function Controls({ paused, rate }: { paused: boolean; rate: number }) {
+function Controls({ paused, rate, waiting }: { paused: boolean; rate: number; waiting: boolean }) {
   const tap = (fn: () => void) => () => { Haptics.selectionAsync(); fn(); };
   const press = ({ pressed }: { pressed: boolean }) => pressed && { transform: [{ scale: 0.94 }] };
   return (
@@ -217,7 +229,7 @@ function Controls({ paused, rate }: { paused: boolean; rate: number }) {
       <Pressable accessibilityLabel="Replay" onPress={tap(replay)} hitSlop={8} style={(s) => [st.side, press(s)]}>
         <MaterialCommunityIcons name="replay" size={27} color={C.ink} />
       </Pressable>
-      <Pressable accessibilityLabel={paused ? "Resume" : "Pause"} onPress={tap(() => void togglePause())} style={(s) => [st.pill, press(s)]}>
+      <Pressable disabled={waiting} accessibilityLabel={waiting ? "Preparing voice" : paused ? "Resume" : "Pause"} onPress={tap(() => void togglePause())} style={(s) => [st.pill, press(s)]}>
         <MaterialCommunityIcons name={paused ? "play" : "pause"} size={24} color={C.ink} />
       </Pressable>
       <Pressable accessibilityLabel={`Speed ${rate}×`} onPress={tap(cycleRate)} hitSlop={8} style={(s) => [st.side, press(s)]}>

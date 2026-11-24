@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, renameSync } from "node:fs";
 import { allAreas, registerAreas, type TourArea } from "../../shared/areas";
+import { mapBuildings, registerBuildings } from "./buildings";
 import { offset, prefetchPoints, RESEARCH_TIME_S, type Fix, type LatLng } from "../../shared/geo";
 
 export type StreetWay = { id: number; nodes: number[]; geometry: { lat: number; lon: number }[]; tags?: Record<string, string> };
@@ -90,14 +91,18 @@ const dir = new URL("../data/areas/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 const saved = new Map<string, number>();
 for (const file of readdirSync(dir).filter(f => f.endsWith(".json"))) {
-  try { const data = JSON.parse(readFileSync(new URL(file, dir), "utf8")); registerAreas(data.areas); saved.set(file.slice(0,-5), data.at); } catch { /* a broken cache is refetched */ }
+  try {
+    const data = JSON.parse(readFileSync(new URL(file, dir), "utf8"));
+    registerAreas(data.areas); saved.set(file.slice(0,-5), data.at);
+    if (data.buildings) registerBuildings(file.slice(0,-5), data.buildings);
+  } catch { /* a broken cache is refetched */ }
 }
 const pending = new Map<string, Promise<TourArea[]>>();
 const retry = new Map<string, number>();
 export async function ensureStreetAreas(p: LatLng): Promise<TourArea[]> {
   // Fixed spatial chunks make repeated GPS updates share a single request; padding closes edge blocks.
   const y = Math.floor(p.lat / 0.004), x = Math.floor(p.lng / 0.006);
-  const key = `v2_${x}_${y}`;
+  const key = `v3_${x}_${y}`; // v3 adds building outlines; v2 files still supply blocks until refetched
   const nearby = () => allAreas().filter(a => a.bounds.north >= p.lat - 0.008 && a.bounds.south <= p.lat + 0.008 && a.bounds.east >= p.lng - 0.012 && a.bounds.west <= p.lng + 0.012);
   if (Date.now() - (saved.get(key) ?? 0) < 30 * 86400_000 || Date.now() < (retry.get(key) ?? 0)) return nearby();
   if (!pending.has(key)) pending.set(key, (async () => {
@@ -111,11 +116,12 @@ export async function ensureStreetAreas(p: LatLng): Promise<TourArea[]> {
       if (!res.ok) throw new Error(`street geometry ${res.status}`);
       const json = await res.json() as { elements: any[] };
       const areas = streetAreas(mapStreetWays(json.elements));
+      const buildings = mapBuildings(json.elements);
       const at = Date.now();
       const file = new URL(`${key}.json`, dir), temp = new URL(`${key}.tmp`, dir);
-      writeFileSync(temp, JSON.stringify({ at, areas })); renameSync(temp, file);
-      registerAreas(areas); saved.set(key, at);
-      console.log(`areas ${key}: ${areas.length} street blocks`);
+      writeFileSync(temp, JSON.stringify({ at, areas, buildings })); renameSync(temp, file);
+      registerAreas(areas); registerBuildings(key, buildings); saved.set(key, at);
+      console.log(`areas ${key}: ${areas.length} street blocks, ${buildings.length} building outlines`);
       return nearby();
     } catch (error) { last = error; }
     retry.set(key, Date.now() + 60_000);

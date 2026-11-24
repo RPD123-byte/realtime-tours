@@ -169,19 +169,31 @@ needs confirmation on a physical phone.
   - Parts play in the order they were written: walking near a place doesn't reorder or cut the narrative. (Snapping to a nearby place only applies to the quick fallback.)
   - No narrative 25 s after entering a block (it isn't written yet, or failed): a short intro and the 3 most notable places with a Wikipedia-length summary, until it arrives.
   - **Models.** Haiku 5.5 was compared on an earlier version (`bun src/compare-models.ts <tile> haiku sonnet` now compares the narrative): it tagged no parts with places (so no directions) and put URLs and talk about its research into the spoken text.
-- **Where things are, inside the story** (`app/src/lib/inline.ts`). The narrative names places exactly as the guide does. Before a part is spoken, the phone finds the first mention of each place on the block (longest names first, whole words, not possessives, at most 3 per part) and splits the part right after each name. About 10 words before a name is reached, it reads your position and heading and adds where that place is: "…by morning Copenhagen Court House, ahead of you, stood…". The phrases are "right here", "ahead of you", "ahead to your right/left", "to your right/left", "behind you" and "around the block" (over 80 m, or behind you and over 40 m). The voice reports each word as it's spoken, and the next piece is queued straight behind the current one, so there's no gap. Up in a building, nothing is added.
+- **Where things are, inside the story** (`app/src/lib/inline.ts`). The narrative names places exactly as the guide does. Before a part is spoken, the phone finds the first mention of each place on the block (longest names first, whole words, not possessives, at most 3 per part) and splits the part right after each name. About 10 words before a name is reached, it reads your position and heading and adds where that place is: "…by morning Copenhagen Court House, ahead of you, stood…". The phrases are "right here", "right beside you" and eight 45° sectors (ahead, ahead to your right, to your right, behind you to the right, behind you, behind you to the left, to your left, ahead to your left), shared with the opening lines, with the distance ("about 40 metres to your right") for anything over 10 m, so "to your right" never stands for something down the street. When a known building outline (`walls`: the OpenStreetMap outlines around the block, sent with each guide) crosses the straight line to the place, the cue adds ", past the buildings in between"; with no outline in the way it claims nothing either way. Cues give a bearing, not a walking instruction: only the routed hand-off sentence says which way to walk. Each cue is worked out when the voice reaches the last ~10 words of the audio it already has (plus any words before the name in its sentence), from your position then and your walking direction averaged over 8 s (or the compass while the screen is on); audio already handed to Kokoro is not rewritten. A later mention of the same place (up to 2 per part) gets a fresh cue only if the place is now on a different side and 12 s have passed since its last cue. Distance and bearing go to the place's building outline when the server matched one (`server/src/buildings.ts`: an OpenStreetMap outline containing the Apple pin, or a same-named one within 20 m), else to the pin. Nothing is said when the fix is less precise than the distance, or a pin-only place is over 120 m away (an outline: 200 m). There is no "around the block": an outline or a route can't show what is in view.
+- **Pause** stops the voice at once, mid-sentence, and holds it until you resume: the button state flips on the tap (rapid taps can't race), and if the audio clock won't hold, the speech is stopped and picked up from the current word on resume. Skipping or choosing a place while paused releases the held audio.
+- **Speed** (1×, 1.25×, 1.5×) is a playback rate, not a synthesis setting: Kokoro always speaks at 1× and react-native-audio-api plays it faster with its pitch-preserving time stretch (`pitchCorrection`). A tap changes the sound playing now in place and reschedules what is queued; nothing is synthesized again, so there is no stall, and word reports (transcript, next-piece timing, live cues) follow the new speed. Kokoro's own speed input was dropped: asked for 1.25 it is only ~1.17× faster (`experimentation/playback-speed/`).
+- **Leaving the app and coming back.** Nothing unpauses on return. The voice watches itself: if audio is due but the audio clock stops for 4 s, a synthesis returns no audio for 25 s, an interruption (call, Siri) ends, or play is pressed on a context that won't resume, it builds a fresh audio context and the narrator says the current sentence again from the word it was on (`voice.repair` / `playback.voice_lost` diagnostics). On return, a story about something you've walked away from is dropped, and pressing play on a paused one you've since left starts what's relevant now. The socket reconnects only after a real trip to the background, not on every Control Center or notification flick. Following you between passages with the screen off needs location set to "Always"; with "While Using", iOS suspends the app once no audio plays (logged as `gps.permissions`).
+- **When a story part stops** (`app/shared/subject.ts`). Research areas (street blocks or 200 m grid cells) only batch content; playback follows what each part is about: its place and the places it names, or for a part naming nothing, the topic of the part before. Once you're beyond every subject's leave distance (60 m from an outline, 110 m from a pin, 20 m past a street block used as the subject, plus the fix's uncertainty) and farther than when the part started, on 2 consecutive fixes of 25 m accuracy or better, the voice stops at once and the story's later parts about those subjects are dropped. Nothing plays until something near is ready. Standing still, jitter and poor fixes never cut a part. `app/tests/relevance.test.js` replays the recorded Luzern walk and held-out outlines (Manhattan, Paris, Copenhagen) plus GPS cases. The voice reports each word as it's spoken, and the next piece is queued straight behind the current one, so there's no gap. Up in a building, nothing is added.
 - **Handing off to a nearby block** (`server/src/nearby.ts`). The writer also gets the 3 most notable places in each block up to 3 blocks away (48 blocks): from places already stored for that block, else from one Wikipedia geosearch for the whole area, leaving out cities, events and organisations. It gets names and what they are, never where they are. A plain block may end with exactly "There will be more action at <name>." The server keeps it only if the name is on that list (it stores the place as `TileGuide.handoff`) and drops the sentence otherwise. When that part starts, the phone asks the server for Apple Maps walking directions (`route_request`, `scripts/apple-directions.swift`, about 1 s), and adds "To get to <name>, turn to your right and walk about 2 blocks, then turn left…" from your heading at that moment.
 - The quick fallback (before a block has a narrative) still opens each place with a live direction: "To your left is …", "You're right at …".
 - Dropped: anything you've walked 30 m farther from since it was queued, anything >120 m away, anything behind you
   and >60 m away, and the previous block's queue when you enter a new one. Same-named places aren't repeated within 10 min.
 - **Voice: Kokoro on the phone** (`app/src/lib/voice.ts`, react-native-executorch), American English, voice `af_heart`.
-  The model downloads once on first launch and is cached; until then, in Expo Go, or if it fails to load, the best
-  installed system voice (Premium > Enhanced) narrates instead. It runs the CPU (XNNPACK) build so it keeps working with
+  The model downloads once on first launch and is cached. Narration waits for Kokoro to be ready, with download
+  progress in the player. A failed load stays silent and offers Retry voice; there is no system-voice fallback. It runs the CPU (XNNPACK) build so it keeps working with
   the phone locked: iOS doesn't let a backgrounded app use the GPU. Audio plays through react-native-audio-api, each
   chunk scheduled straight after the last; the word timings drive the transcript and the next piece's directions.
   Kokoro needs a development or TestFlight build (`bunx expo run:ios`), not Expo Go. The debug sheet shows the voice.
 
 ## Install on phones
+
+Verified 24 November 2026: **iPhone 0.1.0 (21)** is VALID, IN_BETA_TESTING and available to Personal testing.
+It removes the 15-second/system-voice fallback: narration waits for Kokoro readiness and the player shows
+first-launch download progress or Retry voice after failure. Voice state changes and loading errors are now
+recorded in diagnostics. The old logs confirm system playback but cannot distinguish a timeout from a loading
+failure. Startup, failure/retry, cancellation, pause/resume and streamed-playback tests pass. Expo's cloud allowance
+was exhausted, so this signed IPA was built locally with EAS, audited and uploaded through altool.
+Local artifacts and delivery evidence: `server/data/build-21.ipa`, `build-21.log` and `upload-21.log`.
 
 Verified 13 November 2026: **iPhone 0.1.0 (12)** is VALID, IN_BETA_TESTING and in the Personal testing TestFlight group. [Build 12](https://expo.dev/accounts/rpd123byte/projects/realtime-tours/builds/41b93139-5f92-4e21-b193-1fa0a405847b) includes Apple Maps place discovery, exhaustive results and the 10 m trigger. Builds 10 and 11 have also completed processing.
 
@@ -211,6 +223,18 @@ bun scripts/upload-ios.ts <EAS-build-id> --verify-only  # read-only archive audi
 bun scripts/upload-ios.ts <EAS-build-id>
 bun scripts/testflight-status.ts
 ```
+
+If the Expo cloud build allowance is exhausted, build on this Mac (Xcode, CocoaPods and fastlane required):
+
+```bash
+cd app
+bunx eas-cli build -p ios --profile production --local --non-interactive --output ../server/data/build.ipa
+cd ..
+bun scripts/upload-ios.ts server/data/build.ipa --build-number=<reserved-build-number>
+```
+
+For a local retry after EAS has already reserved a build number, use `--profile production-local` to reuse that
+number. Local uploads receive the same signature, identity and TestFlight-readiness checks as cloud artifacts.
 
 ## Verification
 

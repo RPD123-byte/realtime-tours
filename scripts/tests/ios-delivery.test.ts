@@ -40,3 +40,13 @@ test("an upload failure before Apple accepts the IPA fails immediately", async (
     sleep: async () => { throw new Error("must not wait on a failed transfer"); },
   })).rejects.toThrow("Failed to refresh upload container");
 });
+
+test("an awaiting-upload record still needs the IPA to be transferred", async () => {
+  let reads = 0, uploads = 0;
+  await completeIosDelivery({
+    readStatus: async () => reads++ ? ready : ({ uploadState: 'AWAITING_UPLOAD', groups: [], errors: [] }),
+    upload: async () => { uploads++; },
+    sleep: async () => { throw new Error('must upload before waiting'); },
+  });
+  expect(uploads).toBe(1);
+});

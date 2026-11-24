@@ -25,6 +25,8 @@ export type GuidePlace = {
   notability?: number; // 0–100 server score used to rank places within a block
   tier?: "notable" | "lazy" | "minor"; // by notability: the top 20, the next 50 (both go into the block narrative), the rest
   unresearched?: boolean; // the card holds the map/Wikipedia text (always, since cards are no longer researched)
+  /** OpenStreetMap building outline the server matched to this place (pin inside it, or a same-named one beside it). Walls, not visibility. */
+  footprint?: { lat: number; lng: number }[];
   height_m?: number; // building/structure height from Wikidata (P2048) or OpenStreetMap height / building:levels
 };
 
@@ -35,6 +37,9 @@ export type Block =
 
 export type TileGuide = {
   area?: import("./areas").TourArea;
+  /** Building outlines around the block (OpenStreetMap), each ring flattened [lat, lng, lat, lng, …]: only to tell
+   * whether walls stand between you and a place, never what you can see. Attached when sent to the phone. */
+  walls?: number[][];
   place_source?: ProviderId; // which places adapter discovered this block (missing = "osm", from before adapters)
   content_version?: number;
   discovery_complete?: boolean; // false when cached/landmark fallback could not refresh full map coverage
@@ -64,7 +69,7 @@ export type RouteStep = { lat: number; lng: number; distance_m: number; toward_l
 export type ClientMsg =
   | { t: "hello"; device_id: string; app_version?: string; tile_id?: string; map_source?: ProviderId; tile_plan?: boolean }
   | { t: "fix"; lat: number; lng: number; acc?: number | null; heading?: number | null; speed?: number | null; ts: number }
-  | { t: "tile_plan"; tile_ids: string[] }
+  | { t: "tile_plan"; tile_ids: string[]; /** guideHash of the guides the phone already holds, so they aren't sent again */ have?: Record<string, string> }
   | { t: "tile_request"; tile_id: string; priority: "high" | "normal" }
   | { t: "route_request"; id: string; from: { lat: number; lng: number }; to: { lat: number; lng: number } };
 

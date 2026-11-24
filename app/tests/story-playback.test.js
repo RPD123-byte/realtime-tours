@@ -11,7 +11,8 @@ const systemSpeech = mock(() => {
 });
 mock.module("expo-speech", () => ({ speak: systemSpeech, stop: async () => {}, pause: async () => {}, resume: async () => {}, getAvailableVoicesAsync: async () => [] }));
 mock.module("../src/lib/location", () => ({ getCompassHeading: () => null }));
-mock.module("../src/lib/cache", () => ({ cacheGuide() {}, cachedGuides: () => [], deviceId: () => "playback-test" }));
+const settings = new Map();
+mock.module("../src/lib/cache", () => ({ cacheGuide() {}, cachedGuides: () => [], deviceId: () => "playback-test", getSetting: (k) => settings.get(k) ?? null, setSetting: (k, v) => { if (v == null) settings.delete(k); else settings.set(k, v); } }));
 mock.module("react-native-executorch", () => ({
   models: { textToSpeech: { KOKORO: { EN_US: { XNNPACK_FP32: {} } } } },
   download: async () => ({}),

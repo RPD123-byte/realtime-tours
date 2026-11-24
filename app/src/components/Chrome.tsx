@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useVoiceStatus, VOICE_LABEL } from "../lib/voice";
-import { useNarrator } from "../lib/narrator";
 import { pinLevel, pinnedLevel } from "../lib/levelSensor";
 import { SERVER_URL, useStore } from "../lib/store";
 import { C, S } from "../theme";
@@ -100,12 +99,11 @@ function LevelRow() {
 }
 
 function VoiceRow() {
-  const n = useNarrator();
   const v = useVoiceStatus();
   const label = v.state === "ready" ? VOICE_LABEL
-    : v.state === "downloading" ? `Downloading Kokoro voice… ${Math.round(v.progress * 100)}% (system voice until then)`
-    : v.state === "loading" ? "Loading Kokoro voice… (system voice until then)"
-    : `${n.voiceName} (Kokoro ${v.state === "failed" ? "failed to load" : "off"})`;
+    : v.state === "downloading" ? `Downloading Kokoro voice… ${Math.round(v.progress * 100)}% — narration waiting`
+    : v.state === "loading" ? "Loading Kokoro voice… — narration waiting"
+    : `Kokoro ${v.state === "failed" ? "failed to load — tap retry in the player" : "starting…"}`;
   return <Text style={st.devRow}>Voice: {label}</Text>;
 }
 

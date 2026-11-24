@@ -1,5 +1,7 @@
 import { MAX_RESEARCH_PLAN } from "../../shared/researchPlan";
 import { ensureStreetAreas, ensureStreetCorridor } from "./areas";
+import { withFootprints } from "./buildings";
+import { isNew, noteHeld, type Held } from "./dedupe";
 import { getArea } from "../../shared/areas";
 import { audit, captureConsole } from "./audit";
 captureConsole();
@@ -16,11 +18,16 @@ import { walkingRoute } from "./directions";
 const PORT = Number(process.env.PORT || 8787);
 const researchTimeS = researchTimeSeconds(Number(process.env.RESEARCH_TIME_S));
 
-type Session = { ip: string; deviceId?: string; provider: ProviderId; authed: boolean; planMode?: boolean; listener: Listener; lastFix?: any; connectedAt: number; requests: number; sentAreas?: Set<string> };
+type Session = { ip: string; deviceId?: string; provider: ProviderId; authed: boolean; planMode?: boolean; listener: Listener; lastFix?: any; connectedAt: number; requests: number; sentAreas?: Set<string>;
+  } & Held;
 type WS = import("bun").ServerWebSocket<Session>;
 const sessions = new Set<WS>();
 
 function send(ws: WS, msg: ServerMsg) {
+  if (msg.t === "tile_ready" && msg.guide) {
+    msg = { ...msg, guide: withFootprints(msg.guide) }; // walls, for directions and relevance
+    if (!isNew(ws.data, msg)) return;
+  } else if (!isNew(ws.data, msg)) return;
   audit("socket.send", { session: ws.data.connectedAt, device: ws.data.deviceId, provider: ws.data.provider, fix: ws.data.lastFix, message: msg });
   ws.send(JSON.stringify(msg));
 }
@@ -141,6 +148,7 @@ const server = Bun.serve<Session, {}>({
       }
       if (msg.t === "tile_plan" && Array.isArray(msg.tile_ids) && msg.tile_ids.length <= MAX_RESEARCH_PLAN && msg.tile_ids.every(validTile)) {
         const ids = [...new Set(msg.tile_ids)];
+        noteHeld(ws.data, ids, msg.have); // what the phone already holds (e.g. from before a reconnect)
         const allowed: string[] = [];
         for (const id of ids) {
           const key = tileKey(ws.data.provider, id);
@@ -159,7 +167,7 @@ const server = Bun.serve<Session, {}>({
     close(ws) {
       unsubscribeAll(ws.data.listener);
       sessions.delete(ws);
-      if (ws.data.deviceId) console.log(`device ${ws.data.deviceId} disconnected`);
+      if (ws.data.deviceId) console.log(`device ${ws.data.deviceId} disconnected${ws.data.skipped ? ` (${ws.data.skipped.n} repeat messages, ${(ws.data.skipped.bytes / 1e6).toFixed(1)} MB, not sent)` : ""}`);
     },
   },
 });

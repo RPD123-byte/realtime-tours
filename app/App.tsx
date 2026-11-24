@@ -1,7 +1,7 @@
 import Constants from "expo-constants";
 import { Newsreader_400Regular, Newsreader_600SemiBold, useFonts } from "@expo-google-fonts/newsreader";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppState, Animated, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import type { GuidePlace } from "./shared/types";
@@ -10,13 +10,14 @@ import { DevSheet, TOP_BAR, TopBar } from "./src/components/Chrome";
 import { SunPlayer } from "./src/components/SunPlayer";
 import { PlaceSheet } from "./src/components/PlaceSheet";
 import { onFix, resetSim, startGps, startSim, stopGps, stopSim } from "./src/lib/location";
-import { initNarrator, narrateFor, setLevel, setRouteRequester, storyShown } from "./src/lib/narrator";
+import { appStateChanged, initNarrator, narrateFor, setLevel, setRouteRequester, storyShown } from "./src/lib/narrator";
 import { levelFix, startLevel, stopLevel } from "./src/lib/levelSensor";
+import { recordDiagnostic } from "./src/lib/diagnostics";
 
 import { connect, disconnect, getState, handleFix, requestRoute, useStore } from "./src/lib/store";
-setRouteRequester(requestRoute);
 import { PROVIDER_LABEL } from "./src/lib/mapSource";
 import { C, F, S } from "./src/theme";
+setRouteRequester(requestRoute);
 
 const START_SIM = !!(Constants.expoConfig?.extra as any)?.startSim;
 
@@ -54,8 +55,14 @@ function Main() {
       levelFix(f, st.tileId ?? "");
       narrateFor(f, st.tileId ? st.tiles[st.tileId]?.guide : undefined);
     });
+    // Back from the background: the socket may have been cut while suspended, so it is reopened, and the narrator checks
+    // its voice and story. Only after a real trip to the background: Control Center, notifications and Face ID flick
+    // the app through "inactive", and reconnecting on each of those dropped the socket every few seconds.
+    let wasBackground = false;
     const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "active") { disconnect(); connect(); }
+      appStateChanged(state);
+      if (state === "background") wasBackground = true;
+      if (state === "active" && wasBackground) { wasBackground = false; disconnect(); connect(); }
     });
     return () => { unsubscribe(); subscription.remove(); disconnect(); stopLevel(); void stopGps(); };
   }, []);
@@ -66,7 +73,6 @@ function Main() {
   useEffect(() => {
     if (simOn) {
       void stopGps();
-      setGpsError(null);
       startSim(speed, () => setSimOn(false));
     } else {
       stopSim();
@@ -75,19 +81,33 @@ function Main() {
     return () => { stopSim(); void stopGps(); };
   }, [simOn, speed]);
 
+  // No usable fix for a while: say so, and start the GPS again (it can go quiet while you stand still).
+  const roughAcc = useStore((s) => s.roughAcc);
+  const [slowFix, setSlowFix] = useState(0); // how many times the GPS was restarted for want of a fix
+  useEffect(() => {
+    if (fix || simOn) return;
+    const t = setTimeout(() => {
+      recordDiagnostic("gps.no_fix", { restarts: slowFix + 1, roughAcc: getState().roughAcc ?? null });
+      setSlowFix((n) => n + 1);
+      void stopGps().then(() => startGps()).then((e) => { if (e) setGpsError(e); });
+    }, 15_000);
+    return () => clearTimeout(t);
+  }, [fix, simOn, slowFix]);
+
   // fade the page in whenever the block or its guide version changes
-  const fade = useRef(new Animated.Value(1)).current;
+  const [fade] = useState(() => new Animated.Value(1)); // made once; a ref read during render broke the React rules
   const version = `${tileId}:${guide?.draft}`;
   useEffect(() => {
     fade.setValue(0);
     Animated.timing(fade, { toValue: 1, duration: 320, useNativeDriver: true }).start();
-  }, [version]);
+  }, [version, fade]);
 
   // the sun player: up while a story starts, tucked into a bar once you scroll
   const [playerUp, setPlayerUp] = useState(true);
   const placeNames = useMemo(() => guide?.places.map((p) => p.name) ?? [], [guide]);
 
   // no status line while things work; only say so when the phone has lost the server
+  const gpsProblem = simOn ? null : gpsError; // the simulator needs no location, so an old GPS error isn't shown
   const status = guide && conn !== "open" ? "Offline · saved guide" : null;
 
   return (
@@ -106,9 +126,11 @@ function Main() {
           </Animated.View>
         ) : (
           <View style={st.empty}>
-            <Text style={st.emptyTitle}>{gpsError ? "Location is off" : "Finding what's around you…"}</Text>
+            <Text style={st.emptyTitle}>{gpsProblem ? "Location is off" : "Finding what's around you…"}</Text>
             <Text style={st.emptyBody}>
-              {gpsError ?? (fix ? (conn === "open" ? "The guide for this block is on its way. Usually a few seconds." : "Reconnecting to your Mac. Saved guides remain available while offline.") : "Waiting for your location.")}
+              {gpsProblem ?? (fix ? (conn === "open" ? "The guide for this block is on its way. Usually a few seconds." : "Reconnecting to your Mac. Saved guides remain available while offline.")
+                : roughAcc ? `Your location is only accurate to about ${roughAcc} m so far. Waiting for a better fix; moving to open sky helps.`
+                : slowFix ? "Still no location from the phone. Trying again… If this lasts, check Location Services for Realtime Tours in Settings." : "Waiting for your location.")}
             </Text>
           </View>
         )}

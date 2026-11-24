@@ -1,4 +1,5 @@
 import { researchPlan } from "../../shared/researchPlan";
+import { guideHash } from "../../shared/guideHash";
 import { activeAreaId, areaIdAt, areaRequests, getArea, registerAreas } from "../../shared/areas";
 import { recordDiagnostic, startDiagnostics } from "./diagnostics";
 import { cacheGuide, cachedGuides, deviceId } from "./cache";
@@ -32,6 +33,8 @@ export type TileInfo = { guide?: TileGuide; state?: TileState; detail?: string; 
 type State = {
   conn: Conn;
   fix: Fix | null;
+  /** accuracy (m) of the latest fix too rough to use, while there is no usable one: shown instead of "waiting" */
+  roughAcc?: number | null;
   tileId: string | null;
   enteredAt: number | null;
   tiles: Record<string, TileInfo>;
@@ -145,7 +148,10 @@ export function requestRoute(from: { lat: number; lng: number }, to: { lat: numb
 }
 
 function onMessage(m: ServerMsg) {
-  recordDiagnostic("socket.receive", m);
+  // a guide is logged as a summary: whole guides (60–240 KB, often resent) filled SQLite and the upload queue
+  recordDiagnostic("socket.receive", m.t === "tile_ready"
+    ? { t: m.t, tile_id: m.tile_id, draft: m.guide.draft, content_version: m.guide.content_version, places: m.guide.places.length, story: m.guide.story?.length ?? 0 }
+    : m);
   if (m.t === "welcome") {
     researchTimeS = researchTimeSeconds(m.research_time_s);
     supportsPlans = m.tile_plan === true;
@@ -205,6 +211,19 @@ function onMessage(m: ServerMsg) {
 }
 
 // ---------------------------------------------------------------- fixes -> tile requests
+const hashes = new WeakMap<object, string>(); // guide object -> guideHash, worked out once per guide
+/** The guides held for these blocks, by fingerprint: the server skips sending them again. */
+function heldGuides(ids: string[]): Record<string, string> {
+  const have: Record<string, string> = {};
+  for (const id of ids) {
+    const g = state.tiles[id]?.guide;
+    if (!g || g.streaming) continue; // a guide still being streamed in was merged here: its bytes differ
+    let h = hashes.get(g);
+    if (!h) { h = guideHash(g); hashes.set(g, h); }
+    have[id] = h;
+  }
+  return have;
+}
 function requestFor(fix: Fix) {
   const requests = getArea(areaIdAt(fix)) ? areaRequests(fix, fix.heading, fix.speed, state.tileId, researchTimeS)
     .map(tileId => ({ tileId, priority: tileId === state.tileId ? "high" as const : "normal" as const })) : tilesWanted(fix, researchTimeS);
@@ -215,7 +234,7 @@ function requestFor(fix: Fix) {
       return !!g && !g.draft && g.discovery_complete !== false;
     });
     if (ids.length === lastPlan.length && ids.every((id,i) => id === lastPlan[i])) return;
-    if (send({ t: "tile_plan", tile_ids: ids })) {
+    if (send({ t: "tile_plan", tile_ids: ids, have: heldGuides(ids) })) {
       for (const id of lastPlan) if (!ids.includes(id)) sentAt.delete(id);
       lastPlan = ids;
       for (const id of ids) if (!state.tiles[id]?.requestedAt) patchTile(id, { requestedAt: Date.now() });
@@ -237,7 +256,10 @@ function requestFor(fix: Fix) {
 let lastFixSent = 0;
 export function handleFix(fix: Fix, sendPosition = true): boolean {
   if (!Number.isFinite(fix.lat) || !Number.isFinite(fix.lng) || Math.abs(fix.lat) >= 90 || Math.abs(fix.lng) > 180 ||
-    (fix.acc != null && (!Number.isFinite(fix.acc) || fix.acc > TRIGGER.maxAccM))) return false;
+    (fix.acc != null && (!Number.isFinite(fix.acc) || fix.acc > TRIGGER.maxAccM))) {
+    if (!state.fix && fix.acc != null && Number.isFinite(fix.acc)) set({ roughAcc: Math.round(fix.acc) });
+    return false;
+  }
   const tileId = activeAreaId(fix, state.tileId);
   if (tileId !== state.tileId) {
     set({ fix, tileId, enteredAt: Date.now() });

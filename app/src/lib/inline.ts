@@ -1,16 +1,18 @@
-import { bearing, distanceM, type LatLng } from "../../shared/geo";
+import { bearing, type LatLng } from "../../shared/geo";
 import type { RouteStep } from "../../shared/types";
+import { directionTo, type Subject, type Wall } from "../../shared/subject";
 
 // Where things are, said inside the narrative rather than before it. The narrative names places exactly as the guide
 // does; the phone finds those names and, just before each one is spoken, adds where that place is from you right then:
 // "…at Torvehallerne, to your right, the stalls…". Pure functions: the narrator decides when to call them.
 
-export type Spot = { name: string; lat: number; lng: number };
+export type Spot = Subject;
 /** A place named in a part: `at` is the index just after its name, `places` every place on the block with that name. */
-export type Mention = { at: number; name: string; places: Spot[] };
+export type Mention = { at: number; name: string; places: Spot[]; repeat?: boolean };
 
 const MIN_NAME = 4; // "Bo", "7" … are too likely to be ordinary words
 export const MAX_MENTIONS = 3; // per part: more than that and the directions crowd the story
+export const MAX_REPEATS = 2; // later mentions that may get a fresh cue (only said when you've moved relative to the place)
 
 const isWordChar = (c: string | undefined) => !!c && (c.toLowerCase() !== c.toUpperCase() || (c >= "0" && c <= "9"));
 
@@ -19,7 +21,7 @@ const isWordChar = (c: string | undefined) => !!c && (c.toLowerCase() !== c.toUp
  * Names match with the guide's capitals ("First" the shop, never "first" the word); a one-word name opening a sentence
  * is skipped too, since any word is capitalised there. Case is only ignored for a leading "the" ("the Round Tower").
  */
-export function findMentions(text: string, places: Spot[]): Mention[] {
+export function findMentions(text: string, places: Spot[], opts: { repeats?: boolean } = {}): Mention[] {
   const byName = new Map<string, Spot[]>();
   for (const p of places) {
     const n = p.name.trim().replace(/[.\s]+$/, "").toLowerCase();
@@ -29,6 +31,7 @@ export function findMentions(text: string, places: Spot[]): Mention[] {
   const lower = text.toLowerCase();
   const taken: [number, number][] = []; // ranges claimed by longer names, so "Round Tower" isn't found inside "Round Tower Café"
   const found: Mention[] = [];
+  const repeats: Mention[] = [];
   for (const name of [...byName.keys()].sort((a, b) => b.length - a.length)) {
     let mentioned = false;
     const exact = byName.get(name)![0].name.trim().replace(/[.\s]+$/, "").replace(/^the /i, "");
@@ -40,12 +43,16 @@ export function findMentions(text: string, places: Spot[]): Mention[] {
       if (taken.some(([a, b]) => i < b && end > a)) continue;
       taken.push([i, end]);
       // "the Round Tower's ramp": a direction after the name would split the phrase, so wait for a plain mention
-      if (mentioned || /^['’]s\b/.test(text.slice(end))) continue;
+      if (/^['’]s\b/.test(text.slice(end))) continue;
+      if (mentioned) { if (opts.repeats) repeats.push({ at: end, name: text.slice(i, end), places: byName.get(name)!, repeat: true }); continue; }
       mentioned = true;
       found.push({ at: end, name: text.slice(i, end), places: byName.get(name)! });
     }
   }
-  return found.sort((a, b) => a.at - b.at).slice(0, MAX_MENTIONS);
+  const firsts = found.sort((a, b) => a.at - b.at).slice(0, MAX_MENTIONS);
+  const kept = new Set(firsts.map((m) => m.places));
+  const later = repeats.filter((r) => kept.has(r.places) && r.at > firsts.find((f) => f.places === r.places)!.at).sort((a, b) => a.at - b.at).slice(0, MAX_REPEATS);
+  return [...firsts, ...later].sort((a, b) => a.at - b.at);
 }
 
 /** Splits a part at its mentions: pieces[0] ends with the first name, pieces[k] starts right after the k-th name. */
@@ -55,6 +62,41 @@ export function splitAt(text: string, mentions: Mention[]): string[] {
 }
 
 /** Puts a direction right after the name that ends the previous piece: ", to your right," (or ", to your right" before punctuation). */
+/** A direction cue as its own sentence, said as a clip after the sentence naming the place: "That's to your right." */
+export const cueSentence = (phrase: string) => `That's ${phrase.replace(/^(ahead|behind you) (to your|to the) (left|right)$/, "$1, $2 $3")}.`;
+/** Every cue sentence a walk can need without a distance: the eight sides of you, and the compass when there's no heading. */
+export const BANKED_CUES = [
+  ...["ahead of you", "ahead to your right", "to your right", "behind you to the right", "behind you", "behind you to the left", "to your left", "ahead to your left"],
+  ...["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"].map((c) => `to the ${c}`),
+  "right here",
+].map(cueSentence);
+
+/**
+ * Puts cue sentences right after the end of the first sentence in `piece` (the one that named the places). When the
+ * sentence doesn't end in this piece, nothing is put in and they're carried on to the next piece.
+ */
+export function withCues(piece: string, cues: string[]): { text: string; carried: string[] } {
+  if (!cues.length) return { text: piece, carried: [] };
+  const m = /[.!?…]+["'’”)\]]*(?=\s|$)/.exec(piece);
+  if (!m) return { text: piece, carried: cues };
+  const at = m.index + m[0].length;
+  return { text: `${piece.slice(0, at)} ${cues.join(" ")}${piece.slice(at)}`, carried: [] };
+}
+
+/** `text` cut into pieces at each cue sentence in it, the cues being pieces of their own; joined they give `text` again. */
+export function splitCues(text: string, cueTexts: Set<string>): string[] {
+  const out: string[] = [];
+  let rest = text;
+  for (;;) {
+    let best = -1, cue = "";
+    for (const c of cueTexts) { const i = rest.indexOf(c); if (i >= 0 && (best < 0 || i < best)) { best = i; cue = c; } }
+    if (best < 0) break;
+    out.push(rest.slice(0, best), cue);
+    rest = rest.slice(best + cue.length);
+  }
+  out.push(rest);
+  return out.filter((p) => p.length);
+}
 export function withDirection(piece: string, phrase: string): string {
   if (!phrase) return piece;
   return /^[.,;:!?]/.test(piece) ? `, ${phrase}${piece}` : `, ${phrase},${piece}`;
@@ -62,24 +104,9 @@ export function withDirection(piece: string, phrase: string): string {
 
 const COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
 const relAngle = (b: number, h: number) => (b - h + 360) % 360;
-
-/** "to your right", "behind you", "around the block", "right here" … for a place on your block. */
-export function inlineDirection(you: LatLng, places: Spot[], heading: number | null): string {
-  const p = [...places].sort((a, b) => distanceM(you, a) - distanceM(you, b))[0];
-  if (!p) return "";
-  const d = distanceM(you, p);
-  if (d <= 15) return "right here";
-  const b = bearing(you, p);
-  if (heading == null) return d > 80 ? "around the block" : `to the ${COMPASS[Math.round(b / 45) % 8]}`;
-  const r = relAngle(b, heading);
-  const behind = r >= 130 && r < 230;
-  if (d > 80 || (behind && d > 40)) return "around the block";
-  if (r < 30 || r >= 330) return "ahead of you";
-  if (r < 75) return "ahead to your right";
-  if (r < 130) return "to your right";
-  if (behind) return "behind you";
-  if (r < 285) return "to your left";
-  return "ahead to your left";
+/** "to your right", "about 60 metres behind you", "right here" … for a place on your block (see directionTo). */
+export function inlineDirection(you: LatLng & { acc?: number | null }, places: Spot[], heading: number | null, walls: Wall[] = []): string {
+  return directionTo(you, places, heading, walls);
 }
 
 const distance = (m: number) => (m < 150 ? `about ${Math.max(10, Math.round(m / 10) * 10)} metres` : `about ${Math.max(1, Math.round(m / 200))} block${Math.round(m / 200) > 1 ? "s" : ""}`);
@@ -166,4 +193,29 @@ export function lastSentenceEnd(text: string, from = 0): number {
   re.lastIndex = from;
   for (let m; (m = re.exec(text)); ) end = m.index + m[0].length;
   return end;
+}
+
+/** A street block (its centreline outline) used as a subject is left once you're clearly across its street. */
+export const BLOCK_LEAVE_M = 20;
+
+/**
+ * What story part `i` of a block is about: its place and the block's places it names. A part naming nothing carries on
+ * the topic before it (the nearest earlier part that names something, else the next one); a story naming nothing at all
+ * is about its street block's outline, or on a grid cell, where the part started.
+ */
+export function partSubjects(
+  parts: { text: string; place?: Spot }[], i: number, spots: Spot[],
+  area?: { name: string; polygon: LatLng[] } | null, startedAt?: LatLng | null,
+): Subject[] {
+  const own = (k: number) => {
+    const out: Subject[] = parts[k].place ? [parts[k].place!] : [];
+    for (const m of findMentions(parts[k].text, spots)) out.push(...m.places);
+    return out;
+  };
+  const mine = own(i);
+  if (mine.length) return mine;
+  for (let k = i - 1; k >= 0; k--) { const o = own(k); if (o.length) return o; }
+  for (let k = i + 1; k < parts.length; k++) { const o = own(k); if (o.length) return o; }
+  if (area) return [{ name: area.name, lat: area.polygon[0].lat, lng: area.polygon[0].lng, footprint: area.polygon, leaveM: BLOCK_LEAVE_M }];
+  return startedAt ? [{ name: "where this part started", lat: startedAt.lat, lng: startedAt.lng }] : [];
 }

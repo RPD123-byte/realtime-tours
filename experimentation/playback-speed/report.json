@@ -1,0 +1,37 @@
+{
+ "1.0 (Kokoro)": {
+  "seconds": 14.82,
+  "speed_vs_1x": 1.0,
+  "voiced_speed_vs_1x": 1.0,
+  "median_f0_hz": 195.1,
+  "pitch_shift_semitones": 0.0
+ },
+ "1.25 Kokoro speed": {
+  "seconds": 12.62,
+  "speed_vs_1x": 1.174,
+  "voiced_speed_vs_1x": 1.164,
+  "median_f0_hz": 198.3,
+  "pitch_shift_semitones": 0.28
+ },
+ "1.25 WSOLA (audio-api)": {
+  "seconds": 11.89,
+  "speed_vs_1x": 1.247,
+  "voiced_speed_vs_1x": 1.243,
+  "median_f0_hz": 195.1,
+  "pitch_shift_semitones": 0.0
+ },
+ "1.5 Kokoro speed": {
+  "seconds": 9.28,
+  "speed_vs_1x": 1.598,
+  "voiced_speed_vs_1x": 1.641,
+  "median_f0_hz": 200.0,
+  "pitch_shift_semitones": 0.43
+ },
+ "1.5 WSOLA (audio-api)": {
+  "seconds": 9.91,
+  "speed_vs_1x": 1.496,
+  "voiced_speed_vs_1x": 1.482,
+  "median_f0_hz": 196.7,
+  "pitch_shift_semitones": 0.14
+ }
+}

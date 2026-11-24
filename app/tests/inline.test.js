@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 import { findMentions, HANDOFF_PHRASES, inlineDirection, lastSentenceEnd, routeSentence, splitAt, withDirection, withHandoffPhrase } from '../src/lib/inline';
 import { offset } from '../shared/geo';
+import { cueDirection } from '../shared/subject';
 
 const you = { lat: 55.6813, lng: 12.5759 };
 const at = (name, heading, m) => ({ name, ...offset(you, heading, m) });
@@ -18,19 +19,46 @@ test('a part is split after each name and the direction goes between the name an
   const m = findMentions(text, [at('Torvehallerne', 90, 40), at('Kultorvet', 0, 100)]);
   const pieces = splitAt(text, m);
   expect(pieces).toEqual(['Look at Torvehallerne', ', where the stalls open early. Then Kultorvet', '.']);
-  expect(pieces[0] + withDirection(pieces[1], 'to your right') + withDirection(pieces[2], 'around the block'))
-    .toBe('Look at Torvehallerne, to your right, where the stalls open early. Then Kultorvet, around the block.');
+  expect(pieces[0] + withDirection(pieces[1], 'to your right') + withDirection(pieces[2], 'about 100 metres ahead'))
+    .toBe('Look at Torvehallerne, to your right, where the stalls open early. Then Kultorvet, about 100 metres ahead.');
   expect(withDirection(' is old.', 'ahead of you')).toBe(', ahead of you, is old.');
 });
 
-test('directions from where you face: right here, ahead, to your right, behind you, around the block', () => {
+test('directions from where you face: right here, ahead, to your right, behind you, never around the block', () => {
   expect(inlineDirection(you, [at('A', 0, 10)], 0)).toBe('right here');
-  expect(inlineDirection(you, [at('A', 5, 50)], 0)).toBe('ahead of you');
-  expect(inlineDirection(you, [at('A', 95, 50)], 0)).toBe('to your right');
-  expect(inlineDirection(you, [at('A', 180, 30)], 0)).toBe('behind you');
-  expect(inlineDirection(you, [at('A', 180, 60)], 0)).toBe('around the block');
-  expect(inlineDirection(you, [at('A', 90, 120)], 0)).toBe('around the block');
-  expect(inlineDirection(you, [at('A', 90, 300), at('A', 270, 40)], 0)).toBe('to your left'); // same name twice: the nearer one
+  expect(inlineDirection(you, [at('A', 5, 40)], 0)).toBe('about 40 metres ahead');
+  expect(inlineDirection(you, [at('A', 95, 40)], 0)).toBe('about 40 metres to your right');
+  expect(inlineDirection(you, [at('A', 180, 30)], 0)).toBe('about 30 metres behind you');
+  // a place behind you is behind you, however far: distance alone never proves a block is in the way
+  expect(inlineDirection(you, [at('A', 180, 60)], 0)).toBe('about 60 metres behind you');
+  expect(inlineDirection(you, [at('A', 90, 110)], 0)).toBe('about 100 metres to your right');
+  expect(inlineDirection(you, [at('A', 90, 300)], 0)).toBe(''); // a pin this far: too unreliable to point at
+  expect(inlineDirection(you, [at('A', 90, 300), at('A', 270, 40)], 0)).toBe('about 40 metres to your left'); // same name twice: the nearer one
+});
+
+// The general case behind a reported cue ("to your right" for a restaurant ~70 m away behind a hotel): past 10 m the
+// distance is said, and a known outline across the straight line is named. Synthetic geometry, no real place.
+test('past 10 m a cue says how far, and says when a known building stands in between; it never claims you can see it', () => {
+  const square = (c, half) => [offset(offset(c, 0, half), 90, half), offset(offset(c, 0, half), 270, half), offset(offset(c, 180, half), 270, half), offset(offset(c, 180, half), 90, half)];
+  const wallAt = (m) => ({ name: 'Shop', ...offset(you, 90, m + 5), footprint: square(offset(you, 90, m + 5), 5) }); // nearest wall m away
+  expect(inlineDirection(you, [wallAt(9)], 0)).toBe('to your right'); // within 10 m: no distance needed
+  expect(inlineDirection(you, [wallAt(14)], 0)).toBe('about 10 metres to your right');
+  expect(inlineDirection(you, [at('A', 90, 12)], 0)).toBe('right here'); // a pin this close can't say more
+  const target = at('Brasserie', 90, 70);
+  const hotel = square(offset(you, 90, 35), 15);
+  expect(inlineDirection(you, [target], 0, [hotel])).toBe('about 70 metres to your right, past the buildings in between');
+  expect(inlineDirection(you, [target], 0, [hotel.flatMap((q) => [q.lat, q.lng])])).toBe('about 70 metres to your right, past the buildings in between'); // as the guide sends it
+  // an outline off to one side, or none known: no claim either way
+  expect(inlineDirection(you, [target], 0, [square(offset(you, 0, 35), 15)])).toBe('about 70 metres to your right');
+  expect(inlineDirection(you, [target], 0, [])).toBe('about 70 metres to your right');
+  // a restaurant whose pin is inside the hotel is in it, not past it; nor is the building you stand in, or its own
+  expect(inlineDirection(you, [target], 0, [square(offset(you, 90, 60), 15)])).toBe('about 70 metres to your right');
+  expect(inlineDirection(you, [target], 0, [square(you, 5)])).toBe('about 70 metres to your right');
+  const own = { ...offset(you, 90, 70), name: 'Hall', footprint: square(offset(you, 90, 70), 10) }; // wall 60 m away
+  expect(inlineDirection(you, [own], 0, [own.footprint])).toBe('about 60 metres to your right');
+  // the side of a cue ignores its distance and what is in between, so a later mention isn't "fresh" for those alone
+  expect(cueDirection('about 70 metres to your right, past the buildings in between')).toBe('to your right');
+  expect(cueDirection('about 30 metres ahead')).toBe('ahead of you');
 });
 
 test('a walking route becomes a turn from where you face, then the next turn', () => {
@@ -66,4 +94,17 @@ test('the handoff sentence is said in one of twenty ways, each naming the place'
   expect(withHandoffPhrase(body, P, 0)).toBe('A quiet block. You should check out the Round Tower next.');
   expect(withHandoffPhrase(body, P, 1)).toBe('A quiet block. The Round Tower has much more to learn about.');
   expect(withHandoffPhrase('No handoff here.', P, 3)).toBe('No handoff here.');
+});
+
+test('a direction cue is its own sentence after the one naming the place; the banked set covers all eight sides', async () => {
+  const { cueSentence, withCues, BANKED_CUES, splitCues } = await import('../src/lib/inline');
+  expect(cueSentence('behind you to the left')).toBe("That's behind you, to the left.");
+  expect(cueSentence('about 60 metres behind you to the left, past the buildings in between')).toBe("That's about 60 metres behind you to the left, past the buildings in between.");
+  expect(BANKED_CUES.length).toBe(17);
+  expect(withCues(' was built in 1642. Its ramp', ["That's to your right."])).toEqual({ text: " was built in 1642. That's to your right. Its ramp", carried: [] });
+  expect(withCues(' and the Clock Tower', ["That's to your right."])).toEqual({ text: ' and the Clock Tower', carried: ["That's to your right."] });
+  const cues = new Set(["That's to your right."]);
+  const parts = splitCues("It was built in 1642. That's to your right. Its ramp is wide.", cues);
+  expect(parts).toEqual(['It was built in 1642. ', "That's to your right.", ' Its ramp is wide.']);
+  expect(parts.join('')).toBe("It was built in 1642. That's to your right. Its ramp is wide.");
 });

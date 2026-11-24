@@ -24,7 +24,7 @@ export async function completeIosDelivery(options: DeliveryOptions): Promise<Del
   let uploadError: unknown;
   if (isInstallable(status)) return status;
   // Never resubmit an accepted/pending version. Processing is a waiting state, not success.
-  if (!status.uploadState && !status.buildState) {
+  if (!status.buildState && (!status.uploadState || status.uploadState === "AWAITING_UPLOAD")) {
     try { await options.upload(); }
     catch (error) { uploadError = error; }
     status = await options.readStatus();
