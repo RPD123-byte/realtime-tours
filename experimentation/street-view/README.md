@@ -29,3 +29,18 @@ refreshed after moving 40 m).
   Apple throttles MKDirections, so many places per refresh needs to stay modest.
 
 Not tested: on an iPhone, Apple's rate limits over a long walk, battery cost.
+
+## iOS test app (ios/StreetViewLab), separate from the Realtime Tours app
+
+Native SwiftUI + MapKit. Cards show a Look Around preview and the live distance. Tapping one
+opens Apple's interactive Look Around (drag to look around, tap the street to move), the
+story line, a Directions button that draws Apple's walking route in an in-app map with the
+walking time, Open in Apple Maps, and an X to come back. Walking time appears only there.
+
+    cd experimentation/street-view/ios && xcodegen generate
+    xcodebuild -project StreetViewLab.xcodeproj -scheme StreetViewLab -destination 'name=iPhone 17' -derivedDataPath build build
+
+Apple Maps itself cannot be embedded like an iframe; this uses the same MapKit pieces
+(Look Around, maps, walking routes) inside the app. Places come from ios/StreetViewLab/places.json
+(Copenhagen Botanical Garden block). Several places share one coordinate in the data, so they
+show the same view.
