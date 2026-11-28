@@ -24,3 +24,13 @@ test('an event too big for a batch is sent as a short stand-in, and the ones aft
   expect(big.data.chars).toBeGreaterThan(240_000);
   expect(rest.map((e) => e.event)).toEqual(['playback.start', 'socket.send']);
 });
+
+test('only faults and new block guides are kept; the chatter is not', async () => {
+  const { kept } = await import('../src/lib/diagnostics');
+  for (const e of ['socket.send', 'socket.receive', 'playback.sentence', 'playback.start', 'app.log', 'gps.background_fix', 'voice.session', 'gps.pace'])
+    expect(kept(e, {})).toBe(false);
+  for (const e of ['guide.ready', 'voice.repair', 'voice.synthesis_failed', 'voice.synthesis_cut', 'gps.no_fix', 'gps.background_error', 'tile.failed', 'server.error', 'playback.voice_lost'])
+    expect(kept(e, {})).toBe(true);
+  expect(kept('voice.status', { state: 'failed' })).toBe(true);
+  expect(kept('voice.status', { state: 'ready' })).toBe(false);
+});

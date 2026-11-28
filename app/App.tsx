@@ -9,12 +9,12 @@ import { Blocks } from "./src/components/Blocks";
 import { DevSheet, TOP_BAR, TopBar } from "./src/components/Chrome";
 import { SunPlayer } from "./src/components/SunPlayer";
 import { PlaceSheet } from "./src/components/PlaceSheet";
-import { onFix, resetSim, startGps, startSim, stopGps, stopSim } from "./src/lib/location";
+import { onFix, onPace, paceRates, resetSim, startGps, startSim, stopGps, stopSim } from "./src/lib/location";
 import { appStateChanged, initNarrator, narrateFor, setLevel, setRouteRequester, storyShown } from "./src/lib/narrator";
 import { levelFix, startLevel, stopLevel } from "./src/lib/levelSensor";
 import { recordDiagnostic } from "./src/lib/diagnostics";
 
-import { connect, disconnect, getState, handleFix, requestRoute, useStore } from "./src/lib/store";
+import { connect, disconnect, getState, handleFix, requestRoute, setFixSendMs, useStore } from "./src/lib/store";
 import { PROVIDER_LABEL } from "./src/lib/mapSource";
 import { C, F, S } from "./src/theme";
 setRouteRequester(requestRoute);
@@ -39,7 +39,8 @@ function Main() {
   const [open, setOpen] = useState<GuidePlace | null>(null);
   const [gpsError, setGpsError] = useState<string | null>(null);
 
-  const fix = useStore((s) => s.fix);
+  // whether there is a fix, not the fix itself: the page doesn't re-render as you move (only the map's dot does)
+  const hasFix = useStore((s) => !!s.fix);
   const conn = useStore((s) => s.conn);
   const tileId = useStore((s) => s.tileId);
   const info = useStore((s) => (s.tileId ? s.tiles[s.tileId] : undefined));
@@ -49,6 +50,8 @@ function Main() {
     initNarrator();
     void startLevel(setLevel);
     connect();
+    setFixSendMs(paceRates().sendFixMs);
+    const unPace = onPace(() => setFixSendMs(paceRates().sendFixMs)); // a bike reports its position more often
     const unsubscribe = onFix((f) => {
       if (!handleFix(f)) return;
       const st = getState();
@@ -64,7 +67,7 @@ function Main() {
       if (state === "background") wasBackground = true;
       if (state === "active" && wasBackground) { wasBackground = false; disconnect(); connect(); }
     });
-    return () => { unsubscribe(); subscription.remove(); disconnect(); stopLevel(); void stopGps(); };
+    return () => { unPace(); unsubscribe(); subscription.remove(); disconnect(); stopLevel(); void stopGps(); };
   }, []);
 
   // when a guide arrives for the block you're in, check narration again (you may already be next to something)
@@ -85,14 +88,14 @@ function Main() {
   const roughAcc = useStore((s) => s.roughAcc);
   const [slowFix, setSlowFix] = useState(0); // how many times the GPS was restarted for want of a fix
   useEffect(() => {
-    if (fix || simOn) return;
+    if (hasFix || simOn) return;
     const t = setTimeout(() => {
       recordDiagnostic("gps.no_fix", { restarts: slowFix + 1, roughAcc: getState().roughAcc ?? null });
       setSlowFix((n) => n + 1);
       void stopGps().then(() => startGps()).then((e) => { if (e) setGpsError(e); });
     }, 15_000);
     return () => clearTimeout(t);
-  }, [fix, simOn, slowFix]);
+  }, [hasFix, simOn, slowFix]);
 
   // fade the page in whenever the block or its guide version changes
   const [fade] = useState(() => new Animated.Value(1)); // made once; a ref read during render broke the React rules
@@ -121,14 +124,14 @@ function Main() {
         )}
         {guide ? (
           <Animated.View style={{ opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }}>
-            <Blocks guide={guide} onOpen={setOpen} you={fix} />
+            <Blocks guide={guide} onOpen={setOpen} />
             <Text style={st.footer}>Places from {PROVIDER_LABEL}, facts from Wikipedia. Written by Claude.{guide.area ? " Areas © OpenStreetMap contributors." : ""}</Text>
           </Animated.View>
         ) : (
           <View style={st.empty}>
             <Text style={st.emptyTitle}>{gpsProblem ? "Location is off" : "Finding what's around you…"}</Text>
             <Text style={st.emptyBody}>
-              {gpsProblem ?? (fix ? (conn === "open" ? "The guide for this block is on its way. Usually a few seconds." : "Reconnecting to your Mac. Saved guides remain available while offline.")
+              {gpsProblem ?? (hasFix ? (conn === "open" ? "The guide for this block is on its way. Usually a few seconds." : "Reconnecting to your Mac. Saved guides remain available while offline.")
                 : roughAcc ? `Your location is only accurate to about ${roughAcc} m so far. Waiting for a better fix; moving to open sky helps.`
                 : slowFix ? "Still no location from the phone. Trying again… If this lasts, check Location Services for Realtime Tours in Settings." : "Waiting for your location.")}
             </Text>

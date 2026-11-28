@@ -3,15 +3,13 @@ import { guideHash } from "../../shared/guideHash";
 import { activeAreaId, areaIdAt, areaRequests, getArea, registerAreas } from "../../shared/areas";
 import { recordDiagnostic, startDiagnostics } from "./diagnostics";
 import { cacheGuide, cachedGuides, deviceId } from "./cache";
-import Constants from "expo-constants";
 import { useSyncExternalStore } from "react";
 import { tilesWanted, TRIGGER, RESEARCH_TIME_S, researchTimeSeconds, type Fix } from "../../shared/geo";
 import type { RouteStep, ServerMsg, TileGuide, TileState } from "../../shared/types";
 import { MAP_SOURCE } from "./mapSource";
 
-const extra = (Constants.expoConfig?.extra ?? {}) as { serverUrl?: string };
-export const SERVER_URL = extra.serverUrl ?? "ws://localhost:8787/ws";
-const HTTP_BASE = SERVER_URL.replace(/^ws/, "http").replace(/\/ws$/, "");
+import { HTTP_BASE, SERVER_URL } from "./serverUrl";
+export { SERVER_URL };
 /** Apple Look Around snapshot of an Apple Maps place, rendered by the Mac on first request. */
 export function lookAroundUrl(placeId: string): string | undefined {
   const m = placeId.match(/^apple:([A-Za-z0-9]{6,64})$/);
@@ -67,7 +65,6 @@ let backoff = 1000;
 const sentAt = new Map<string, number>();
 
 function send(o: object): boolean {
-  recordDiagnostic("socket.send", o);
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   ws.send(JSON.stringify(o));
   return true;
@@ -122,7 +119,7 @@ export function connect() {
   sock.onmessage = (ev) => {
     if (ws !== sock) return;
     try { onMessage(JSON.parse(String(ev.data)) as ServerMsg); }
-    catch { log("Ignored an invalid server message"); }
+    catch { recordDiagnostic("socket.invalid_message", { chars: String(ev.data).length }); log("Ignored an invalid server message"); }
   };
   sock.onclose = (ev) => {
     if (ws !== sock) return;
@@ -148,10 +145,6 @@ export function requestRoute(from: { lat: number; lng: number }, to: { lat: numb
 }
 
 function onMessage(m: ServerMsg) {
-  // a guide is logged as a summary: whole guides (60–240 KB, often resent) filled SQLite and the upload queue
-  recordDiagnostic("socket.receive", m.t === "tile_ready"
-    ? { t: m.t, tile_id: m.tile_id, draft: m.guide.draft, content_version: m.guide.content_version, places: m.guide.places.length, story: m.guide.story?.length ?? 0 }
-    : m);
   if (m.t === "welcome") {
     researchTimeS = researchTimeSeconds(m.research_time_s);
     supportsPlans = m.tile_plan === true;
@@ -192,6 +185,9 @@ function onMessage(m: ServerMsg) {
     const req = state.tiles[m.tile_id]?.requestedAt;
     patchTile(m.tile_id, { guide: m.guide, state: m.guide.draft ? state.tiles[m.tile_id]?.state : "cached", readyAt: Date.now() });
     const ms = req ? Date.now() - req : 0;
+    // a new guide for a block: one of the two things still logged (with faults); a summary, never the guide itself
+    recordDiagnostic("guide.ready", { tile_id: m.tile_id, draft: !!m.guide.draft, content_version: m.guide.content_version,
+      places: m.guide.places.length, story: m.guide.story?.length ?? 0, ms });
     log(`${m.guide.draft ? "quick" : "full "} ${m.tile_id} in ${(ms / 1000).toFixed(1)}s (${m.guide.places.length} places)`);
     if (supportsPlans && !m.guide.draft && state.fix) requestFor(state.fix);
   } else if (m.t === "tile_status") {
@@ -203,9 +199,11 @@ function onMessage(m: ServerMsg) {
         lastPlan = [];
         if (state.fix) requestFor(state.fix);
       }, 30_000);
+      recordDiagnostic("tile.failed", { tile_id: m.tile_id, detail: m.detail });
       log(`failed ${m.tile_id}: ${m.detail ?? ""}`);
     }
   } else if (m.t === "error") {
+    recordDiagnostic("server.error", { message: m.message });
     log(`server: ${m.message}`);
   }
 }
@@ -225,6 +223,9 @@ function heldGuides(ids: string[]): Record<string, string> {
   return have;
 }
 function requestFor(fix: Fix) {
+  // Offline, every fix used to try every block again (a failed send marks nothing as asked): up to ~2,000 attempts a
+  // minute on 25 Nov. Nothing can be asked now; the socket's open handler asks for all of it once it's back.
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
   const requests = getArea(areaIdAt(fix)) ? areaRequests(fix, fix.heading, fix.speed, state.tileId, researchTimeS)
     .map(tileId => ({ tileId, priority: tileId === state.tileId ? "high" as const : "normal" as const })) : tilesWanted(fix, researchTimeS);
   if (supportsPlans) {
@@ -254,6 +255,9 @@ function requestFor(fix: Fix) {
 }
 
 let lastFixSent = 0;
+let fixSendMs = 10_000; // set by the pace: every 5 s on a bike, 10 s walking, 30 s standing (it was every 3 s)
+/** How often your position goes to the server (the research plan is still worked out on every fix, on the phone). */
+export function setFixSendMs(ms: number) { fixSendMs = ms; }
 export function handleFix(fix: Fix, sendPosition = true): boolean {
   if (!Number.isFinite(fix.lat) || !Number.isFinite(fix.lng) || Math.abs(fix.lat) >= 90 || Math.abs(fix.lng) > 180 ||
     (fix.acc != null && (!Number.isFinite(fix.acc) || fix.acc > TRIGGER.maxAccM))) {
@@ -274,7 +278,7 @@ export function handleFix(fix: Fix, sendPosition = true): boolean {
     }
   } else set({ fix });
   requestFor(fix);
-  if (sendPosition && Date.now() - lastFixSent > 3000) {
+  if (sendPosition && Date.now() - lastFixSent > fixSendMs) {
     lastFixSent = Date.now();
     send({ t: "fix", lat: fix.lat, lng: fix.lng, acc: fix.acc, heading: fix.heading, speed: fix.speed, ts: fix.ts });
   }

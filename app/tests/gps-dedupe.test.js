@@ -1,14 +1,17 @@
 import { expect, mock, test } from 'bun:test';
 // The foreground watcher and the background task both deliver each fix while the app is open. Native parts are doubles.
 let task, watch;
+mock.module('react-native', () => ({ AppState: { currentState: 'active' } }));
 mock.module('expo-task-manager', () => ({ defineTask: (_n, fn) => { task = fn; }, isAvailableAsync: async () => false, isTaskRegisteredAsync: async () => false }));
 mock.module('expo-location', () => ({
-  Accuracy: { BestForNavigation: 6 },
+  Accuracy: { BestForNavigation: 6, Highest: 5, High: 4, Balanced: 3 },
+  getLastKnownPositionAsync: async () => null, getCurrentPositionAsync: () => new Promise(() => {}),
   requestForegroundPermissionsAsync: async () => ({ status: 'granted' }),
   watchPositionAsync: async (_o, cb) => { watch = cb; return { remove() {} }; },
   watchHeadingAsync: async () => ({ remove() {} }),
   hasStartedLocationUpdatesAsync: async () => false, stopLocationUpdatesAsync: async () => {},
 }));
+mock.module('expo-sensors', () => ({ Pedometer: { isAvailableAsync: async () => false, getPermissionsAsync: async () => ({ status: 'granted', canAskAgain: false }), requestPermissionsAsync: async () => ({ status: 'granted' }), watchStepCount: () => ({ remove() {} }) } }));
 mock.module('../src/lib/diagnostics', () => ({ recordDiagnostic() {} }));
 const loc = await import('../src/lib/location');
 

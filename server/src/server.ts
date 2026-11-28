@@ -7,12 +7,14 @@ import { audit, captureConsole } from "./audit";
 captureConsole();
 import type { ClientMsg, ServerMsg } from "../../shared/types";
 import { tileIdAt, researchTimeSeconds } from "../../shared/geo";
-import { getTile, placesNear, recentTiles, stats } from "./db";
+import { getTile, hasSpeech, placesNear, readyGuides, recentTiles, stats } from "./db";
 import { lookAround } from "./lookaround";
 import { parseTileKey, providerFor, SERVER_DEFAULT, tileKey } from "./providers";
 import type { ProviderId } from "../../shared/providers";
 import { needsWork, queueInfo, requestTile, replaceTilePlan, unsubscribeAll, type Listener } from "./pipeline";
-import { allowImage, allowNewTile, allowRoute, clientIp, isLocal } from "./limits";
+import { allowImage, allowNewTile, allowRoute, allowSpeech, allowSpeechRender, clientIp, isLocal } from "./limits";
+import { renderAhead, renderCuesAhead, renderGuideAhead, speech, speechKey, speechQueue } from "./speech";
+import { partSentences, SPEECH_BATCH, SPEECH_MAX_CHARS, SPEECH_VOICE } from "../../shared/speech";
 import { walkingRoute } from "./directions";
 
 const PORT = Number(process.env.PORT || 8787);
@@ -28,6 +30,9 @@ function send(ws: WS, msg: ServerMsg) {
     msg = { ...msg, guide: withFootprints(msg.guide) }; // walls, for directions and relevance
     if (!isNew(ws.data, msg)) return;
   } else if (!isNew(ws.data, msg)) return;
+  // a block a phone may walk into: its narration is rendered ahead, so the audio is ready before it's needed
+  if (msg.t === "tile_ready" && !msg.guide.draft) renderGuideAhead(msg.guide);
+  else if (msg.t === "story_part") renderAhead(partSentences(msg.part.text));
   audit("socket.send", { session: ws.data.connectedAt, device: ws.data.deviceId, provider: ws.data.provider, fix: ws.data.lastFix, message: msg });
   ws.send(JSON.stringify(msg));
 }
@@ -76,6 +81,25 @@ const server = Bun.serve<Session, {}>({
       })();
     }
     if (url.pathname === "/health") return Response.json({ ok: true });
+    // Narration audio rendered on this Mac (speech.ts): kept sentences are sent at once, the rest rendered first.
+    if (url.pathname === "/api/speech" && req.method === "POST") {
+      if (!allowSpeech(ip)) return new Response("too many", { status: 429 });
+      if (Number(req.headers.get("content-length") ?? 0) > 256 * 1024) return new Response("too large", { status: 413 });
+      return (async () => {
+        let body: any;
+        try { body = JSON.parse(await req.text()); } catch { return new Response("bad json", { status: 400 }); }
+        const texts = body?.texts;
+        if (body?.voice !== SPEECH_VOICE) return new Response("unknown voice", { status: 400 });
+        if (!Array.isArray(texts) || texts.length > SPEECH_BATCH || texts.some((t) => typeof t !== "string" || !t.trim() || t.length > SPEECH_MAX_CHARS))
+          return new Response("bad texts", { status: 400 });
+        // a sentence not kept yet costs the Mac a render: those count against the caller's hourly budget
+        const t0 = Date.now(), kept = texts.filter((t: string) => hasSpeech(SPEECH_VOICE, speechKey(t))).length;
+        const allowed = texts.filter((t: string) => hasSpeech(SPEECH_VOICE, speechKey(t)) || allowSpeechRender(ip));
+        const out = (await speech(allowed)).filter(Boolean);
+        console.log(`speech  ${texts.length} asked, ${kept} kept, ${out.length - kept} rendered, ${texts.length - out.length} not sent, ${Date.now() - t0} ms`);
+        return Response.json({ speech: out });
+      })();
+    }
     const img = url.pathname.match(/^\/img\/apple\/([A-Za-z0-9]{6,64})\.jpg$/);
     if (img && !allowImage(ip)) return new Response("slow down", { status: 429 });
     if (img) return lookAround(img[1]).then((file) => file
@@ -85,7 +109,7 @@ const server = Bun.serve<Session, {}>({
     if (!isLocal(req, socketIp)) return new Response("not found", { status: 404 });
     if (url.pathname === "/api/status")
       return Response.json({
-        queue: queueInfo(), tiles: stats(), recent: recentTiles(),
+        queue: queueInfo(), speech: speechQueue(), tiles: stats(), recent: recentTiles(),
         devices: [...sessions].map((s) => ({ device: s.data.deviceId, lastFix: s.data.lastFix, requests: s.data.requests, since: s.data.connectedAt })),
       });
     if (url.pathname.startsWith("/api/tile/")) return Response.json(getTile(decodeURIComponent(url.pathname.slice(10))));
@@ -173,3 +197,6 @@ const server = Bun.serve<Session, {}>({
 });
 
 console.log(`realtime-tours server on :${server.port}  (ws path /ws)`);
+// the common cues, then every finished block's story, newest first: behind anything a phone asks for, one at a time
+renderCuesAhead();
+for (const g of readyGuides()) renderGuideAhead(g);

@@ -5,7 +5,7 @@ let foregroundFix;
 const watchPosition = mock(async (_options, cb) => { foregroundFix = cb; return { remove() {} }; });
 const startBackground = mock(async () => { throw new Error('Background location unavailable'); });
 mock.module('expo-location', () => ({
-  Accuracy: { BestForNavigation: 6 }, ActivityType: { Fitness: 3 },
+  Accuracy: { BestForNavigation: 6, Highest: 5, High: 4, Balanced: 3 }, ActivityType: { Fitness: 3 },
   requestForegroundPermissionsAsync: async () => ({ status: 'granted' }),
   requestBackgroundPermissionsAsync: async () => ({ status: 'denied' }),
   watchHeadingAsync: async () => ({ remove() {} }),
@@ -14,6 +14,7 @@ mock.module('expo-location', () => ({
   startLocationUpdatesAsync: startBackground,
   stopLocationUpdatesAsync: async () => {},
 }));
+mock.module('expo-sensors', () => ({ Pedometer: { isAvailableAsync: async () => false, getPermissionsAsync: async () => ({ status: 'granted', canAskAgain: false }), requestPermissionsAsync: async () => ({ status: 'granted' }), watchStepCount: () => ({ remove() {} }) } }));
 let backgroundTask;
 mock.module('expo-task-manager', () => ({ defineTask(_name, fn) { backgroundTask = fn; }, isAvailableAsync: async () => false }));
 const speak = mock(() => {}), pause = mock(async () => true), resume = mock(async () => {}), stopVoice = mock(() => {});
@@ -24,7 +25,7 @@ mock.module('../src/lib/voice', () => ({
   VOICE_LABEL: 'Kokoro · Heart (American)',
   voiceStatus: () => ({ state: 'ready', progress: 1 }),
   onVoiceStatus: () => () => {}, loadVoice: async () => {}, stopKokoro: stopVoice,
-  pauseKokoro: pause, resumeKokoro: resume, checkVoice: async () => {}, onVoiceLost: () => () => {}, setKokoroRate() {}, bankClips() {},
+  pauseKokoro: pause, resumeKokoro: resume, checkVoice: async () => {}, onVoiceLost: () => () => {}, setKokoroRate() {}, prefetchSpeech() {},
   speakKokoro: (text, options) => {
     speak(text, { onDone: options.onDone, onBoundary: event => options.onWord(event.charIndex) });
     return true;

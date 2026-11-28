@@ -18,7 +18,7 @@ export function PlaceSheet({ place, accent, onClose }: { place: GuidePlace | nul
             <Text style={st.meta}>{place.category.toUpperCase()}</Text>
           </View>
           <View style={{ marginTop: 28 }}>
-            <MapBlock places={[place]} accent={accent} you={null} onOpen={() => {}} height={180} />
+            <MapBlock places={[place]} accent={accent} onOpen={() => {}} height={180} />
           </View>
           <View style={[st.body, { marginTop: 18 }]}>
             {place.sources.map((u) => (

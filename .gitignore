@@ -25,3 +25,8 @@ research/
 *.log
 expo-go-qr.svg
 __pycache__/
+
+# Kokoro on the Mac: Python env and scratch files
+server/tts/.venv/
+server/tts/probe/
+server/tts/__pycache__/

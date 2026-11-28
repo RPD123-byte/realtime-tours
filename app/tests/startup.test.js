@@ -8,7 +8,7 @@ mock.module('expo-constants', () => ({ default: { expoConfig: { extra: { serverU
 let foreground;
 let lastKnown = null, current = null;
 mock.module('expo-location', () => ({
-  Accuracy: { BestForNavigation: 6, High: 4 }, ActivityType: { Fitness: 3 },
+  Accuracy: { BestForNavigation: 6, Highest: 5, High: 4, Balanced: 3 }, ActivityType: { Fitness: 3 },
   requestForegroundPermissionsAsync: async () => ({ status: 'granted' }),
   requestBackgroundPermissionsAsync: async () => ({ status: 'granted' }),
   watchHeadingAsync: async () => ({ remove() {} }),
@@ -18,6 +18,7 @@ mock.module('expo-location', () => ({
   hasStartedLocationUpdatesAsync: async () => true, // registered by an earlier version: iOS keeps it across the update
   startLocationUpdatesAsync: async () => {}, stopLocationUpdatesAsync: async () => {},
 }));
+mock.module('expo-sensors', () => ({ Pedometer: { isAvailableAsync: async () => false, getPermissionsAsync: async () => ({ status: 'granted', canAskAgain: false }), requestPermissionsAsync: async () => ({ status: 'granted' }), watchStepCount: () => ({ remove() {} }) } }));
 let backgroundTask;
 mock.module('expo-task-manager', () => ({ defineTask(_n, fn) { backgroundTask = fn; }, isAvailableAsync: async () => true }));
 mock.module('expo-speech', () => ({ speak() {}, stop: async () => {}, getAvailableVoicesAsync: async () => [] }));
@@ -46,6 +47,9 @@ globalThis.WebSocket = FakeSocket;
 const here = { latitude: 55.6858, longitude: 12.5773, accuracy: 8, heading: -1, speed: -1, altitude: 10, altitudeAccuracy: 3 };
 const reading = (ts) => ({ coords: here, timestamp: ts });
 const tick = () => new Promise((r) => setTimeout(r, 0));
+// With background location granted only the background task runs (the watcher would only duplicate it): a fix comes
+// from whichever stream is running.
+const deliver = async (r) => { if (foreground) foreground(r); else await backgroundTask({ data: { locations: [r] } }); };
 
 test('cold launch after an update: a fix that arrives before the screen listens still reaches the store, standing still', async () => {
   const location = await import('../src/lib/location');
@@ -58,7 +62,8 @@ test('cold launch after an update: a fix that arrives before the screen listens 
   const unsubscribe = location.onFix((f) => { store.handleFix(f); });
   // 3. its second effect starts the GPS; the new watcher reports the same cached position, then nothing (no movement)
   expect(await location.startGps()).toBeNull();
-  foreground(reading(1000));
+  expect(foreground).toBeNull(); // one location stream, not two
+  await deliver(reading(1000));
   await backgroundTask({ data: { locations: [reading(1000)] } }); // and the background copy of it, again
   await tick();
   expect(store.getState().fix?.ts).toBe(1000);
@@ -74,16 +79,16 @@ test('a restarted GPS (the no-fix retry) gets its first, repeated position throu
   const got = [];
   const unsubscribe = location.onFix((f) => got.push(f.ts));
   await location.startGps();
-  foreground(reading(2000));
+  await deliver(reading(2000));
   expect(got.at(-1)).toBe(2000);
   await location.stopGps();
   lastKnown = reading(1500);
   await location.startGps();
   await tick();
-  foreground(reading(2000)); // the restarted watcher repeats the position it had
+  await deliver(reading(2000)); // the restarted GPS repeats the position it had
   expect(got.filter((t) => t === 2000).length).toBe(2);
   expect(got).toContain(1500); // seeded from the last known position before any movement
-  foreground(reading(2000)); // a true duplicate on the same run is still dropped
+  await deliver(reading(2000)); // a true duplicate on the same run is still dropped
   expect(got.filter((t) => t === 2000).length).toBe(2);
   unsubscribe();
   await location.stopGps();

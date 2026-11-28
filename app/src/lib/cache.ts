@@ -10,7 +10,9 @@ function database() {
     db = openDatabaseSync("tours-cache.sqlite");
     db.execSync(`PRAGMA journal_mode = WAL;
       CREATE TABLE IF NOT EXISTS guides (tile_id TEXT PRIMARY KEY, draft INTEGER NOT NULL, json TEXT NOT NULL, updated_at INTEGER NOT NULL);
-      CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS diagnostics (id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0);
+      CREATE INDEX IF NOT EXISTS diagnostics_pending ON diagnostics (uploaded, id);`);
     // guides from an older version are never shown again, so they don't stay on the phone either
     db.runSync("DELETE FROM guides WHERE COALESCE(json_extract(json, '$.content_version'), 0) != ?", GUIDE_VERSION);
   }
@@ -56,14 +58,10 @@ export function deviceId(): string {
 
 // Separate from the disposable guide cache. Retain history, including uploaded events.
 export function appendDiagnostic(json: string) {
-  const d = database();
-  d.execSync("CREATE TABLE IF NOT EXISTS diagnostics (id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0)");
-  d.runSync("INSERT INTO diagnostics (json) VALUES (?)", json);
+  database().runSync("INSERT INTO diagnostics (json) VALUES (?)", json);
 }
 export function pendingDiagnostics() {
-  const d = database();
-  d.execSync("CREATE TABLE IF NOT EXISTS diagnostics (id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, uploaded INTEGER NOT NULL DEFAULT 0)");
-  return d.getAllSync<{ id: number; json: string }>("SELECT id, json FROM diagnostics WHERE uploaded = 0 ORDER BY id LIMIT 50");
+  return database().getAllSync<{ id: number; json: string }>("SELECT id, json FROM diagnostics WHERE uploaded = 0 ORDER BY id LIMIT 50");
 }
 export function acknowledgeDiagnostics(ids: number[]) {
   if (ids.length) database().runSync(`UPDATE diagnostics SET uploaded = 1 WHERE id IN (${ids.map(() => "?").join(",")})`, ...ids);

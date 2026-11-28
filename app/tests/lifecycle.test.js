@@ -40,6 +40,7 @@ const listeners = {};
 const session = []; // every activation (true) and deactivation (false) of the iOS audio session, in order
 mock.module('react-native-audio-api', () => ({
   AudioContext: FakeContext,
+  decodeAudioData: async () => ({ length: 24000 * 10, getChannelData: () => new Float32Array(24000 * 10) }),
   AudioManager: { setSystemOptions() {}, observeAudioInterruptions() {}, addSystemEventListener: (name, cb) => { listeners[name] = cb; return { remove() {} }; },
     setAudioSessionActivity: async (on) => { session.push(on); } },
 }));
@@ -64,6 +65,17 @@ mock.module('react-native-executorch', () => ({
   } }),
 }));
 
+// The Mac sends audio only for the sentences in `macHas` (none, unless a test says so): everything else is said by the
+// phone's own Kokoro, the fallback most of this file exercises (voice-startup.test.js covers the audio from the Mac).
+const macHas = new Set();
+const fetched = [];
+globalThis.fetch = async (_url, init) => {
+  const { texts } = JSON.parse(init.body);
+  fetched.push(...texts);
+  const speech = texts.filter((t) => macHas.has(t)).map((text) => ({ text, skip: 0, mp3: btoa(text),
+    words: [...text.matchAll(/\S+/g)].map((m, i) => ({ offset: m.index, start: i * 0.3 })), duration: (text.match(/\S+/g).length) * 0.3 }));
+  return { ok: true, status: 200, json: async () => ({ speech }) };
+};
 const voice = await import('../src/lib/voice');
 const narrator = await import('../src/lib/narrator');
 await voice.loadVoice(false);
@@ -348,20 +360,9 @@ test('a synthesis cut short by an abandoned one finishing is continued from the 
   expect(events.some((e) => e.event === 'voice.synthesis_cut')).toBe(true);
 });
 
-test('direction clips: made only while nothing is said, then played without synthesis, back to back with the narration at every speed', async () => {
-  voice.stopKokoro();
-  synthesized.length = 0;
+test('a cue from the Mac joins the narration the phone said exactly, at every speed: no synthesis, no added or lost gap', async () => {
   const cue = "That's behind you, to the left.";
-  // narration queued first: banking waits for it
-  let done = false;
-  voice.speakKokoro('The tower was rebuilt twice.', { onWord() {}, onDone: () => { done = true; } });
-  voice.bankClips([cue]);
-  await play(0.1);
-  expect(synthesized).toEqual(['The tower was rebuilt twice.']);
-  while (!done) await play(0.1);
-  for (let i = 0; i < 40 && !voice.bankedClips().includes(cue); i++) await play(0.1); // it checks again every 2 s
-  expect(voice.bankedClips()).toContain(cue);
-  expect(synthesized).toEqual(['The tower was rebuilt twice.', cue]);
+  macHas.add(cue);
   for (const rate of [1, 1.25, 1.5]) {
     voice.stopKokoro();
     voice.setKokoroRate(rate);
@@ -370,18 +371,19 @@ test('direction clips: made only while nothing is said, then played without synt
     const words = [];
     let finished = false;
     voice.speakKokoro('Sailors could see it from the water.', { onWord() {}, onDone() {} });
-    voice.speakKokoro(cue, { onWord: (at) => words.push(at), onDone: () => { finished = true; }, clip: true });
+    voice.speakKokoro(cue, { onWord: (at) => words.push(at), onDone: () => { finished = true; } });
     await settle();
-    expect(synthesized).toEqual(['Sailors could see it from the water.']); // the cue came from the bank
+    expect(synthesized).toEqual(['Sailors could see it from the water.']); // the cue came from the Mac
     const [a, b] = ctx().sources.slice(before);
-    // the clip starts exactly where the sentence's audio (with its own trailing pause) ends: no added or lost gap
-    expect(b.when - a.when).toBeCloseTo(a.duration ?? (7 * 0.3) / rate, 2);
-    expect(a.options?.pitchCorrection ?? b.options?.pitchCorrection).toBeTruthy();
+    // the cue starts exactly where the sentence's audio ends
+    expect(b.when - a.when).toBeCloseTo((7 * 0.3) / rate, 2);
+    expect(a.options?.pitchCorrection && b.options?.pitchCorrection).toBe(true);
     expect(b.playbackRate.value).toBe(rate);
     while (!finished) await play(0.1);
     expect(words).toEqual([0, 7, 14, 19, 22, 26]);
   }
   voice.setKokoroRate(1);
+  macHas.clear();
 }, 20_000);
 
 // The iOS audio session ducks other apps for as long as it is active, playing or not. These follow every activation
@@ -390,17 +392,18 @@ test('direction clips: made only while nothing is said, then played without synt
 const held = () => voice.audioSessionHeld();
 const idleOut = () => play(1.5); // longer than the 1.2 s grace after the last audio
 
-test('session: let go at launch and while clips are made in the background; nothing ducks other audio when idle', async () => {
+test('session: let go at launch and while audio is fetched ahead; nothing ducks other audio when idle', async () => {
   voice.stopKokoro();
   await idleOut();
   expect(held()).toBe(false);
   expect(ctx().state).toBe('suspended');
   expect(session.at(-1)).toBe(false);
   const before = session.length;
-  voice.bankClips(["That's to the northwest."]);
-  for (let i = 0; i < 30 && !voice.bankedClips().includes("That's to the northwest."); i++) await play(0.1);
-  expect(voice.bankedClips()).toContain("That's to the northwest.");
-  expect(session.length).toBe(before); // making a clip never takes the session
+  macHas.add("That's to the northwest.");
+  voice.prefetchSpeech(["That's to the northwest."]);
+  for (let i = 0; i < 30 && !voice.madeSpeech().includes("That's to the northwest."); i++) await play(0.1);
+  expect(voice.madeSpeech()).toContain("That's to the northwest.");
+  expect(session.length).toBe(before); // fetching audio ahead never takes the session
   expect(held()).toBe(false);
 }, 10_000);
 

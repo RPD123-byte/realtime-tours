@@ -28,7 +28,8 @@ type Mode = "hidden" | "sun" | "bar";
 export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; expanded: boolean; setExpanded: (v: boolean) => void }) {
   const n = useNarrator();
   const voice = useVoiceStatus();
-  const waiting = !!n.now && !n.line;
+  // waiting for the voice: a story held by your pause has no text yet either, but it's paused, with Play to start it
+  const waiting = !!n.now && !n.line && !n.paused;
   const voiceMessage = !waiting ? null : voice.state === "failed"
     ? "Voice could not load. Tap Retry voice to try again."
     : voice.state === "downloading" ? `Downloading voice… ${Math.round(voice.progress * 100)}%`
@@ -118,7 +119,7 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
     onPanResponderRelease: (_, g) => { if (g.dy > 40) setExpanded(false); },
   }), [setExpanded]);
 
-  // Scroll after commit; refs track layout and do not belong in render.
+  // Scroll after commit, when the spoken word moves; refs track layout and do not belong in render.
   useEffect(() => {
     const at = n.line?.at;
     if (at == null || !n.now || !follow.current || !viewH) return;
@@ -128,22 +129,29 @@ export function SunPlayer({ names, expanded, setExpanded }: { names: string[]; e
     if (y === lastY.current) return;
     lastY.current = y;
     scroll.current?.scrollTo({ y: Math.max(0, y - viewH / 3), animated: true });
-  });
+  }, [n.line, n.now, viewH, breaks]);
 
-  if ((mode === "hidden" && gone) || !item) return null;
+  // The transcript as runs (spoken or not, place names marked), built once per word, not on every render.
+  const transcript = useMemo(() => {
+    if (!item) return null;
+    // the whole part: what's been built for the voice, then the rest as written; when nothing plays, all of it, read
+    const whole = stripMarkers(item.body);
+    const line = n.line && n.now
+      ? { text: n.line.rest ? n.line.text + (/\S$/.test(n.line.text) && /^\S/.test(n.line.rest) && !/^[,.;:!?]/.test(n.line.rest) ? " " : "") + n.line.rest : n.line.text, at: n.line.at }
+      : { text: whole, at: waiting ? 0 : whole.length };
+    const runs = transcriptRuns(line.text, line.at, names, true);
+    let at = 0;
+    const starts = runs.map((r) => { const from = at; at += r.t.length; return from; });
+    return { runs, starts, shown: runs.map((r) => r.t).join("") };
+  }, [item, n.line, n.now, waiting, names]);
+
+  if ((mode === "hidden" && gone) || !item || !transcript) return null;
   // a block story shows every part written so far: those told above, those to come below
   const parts = item.story ? storyParts(item.tileId) : [];
   const partIdx = item.story ? Number(item.key.split(":").pop()) : -1;
   const before = partIdx > 0 ? parts.slice(0, partIdx) : [];
   const after = partIdx >= 0 ? parts.slice(partIdx + 1) : [];
-  // the whole part: what's been built for the voice, then the rest as written; when nothing plays, all of it, read
-  const whole = stripMarkers(item.body);
-  const line = n.line && n.now
-    ? { text: n.line.rest ? n.line.text + (/\S$/.test(n.line.text) && /^\S/.test(n.line.rest) && !/^[,.;:!?]/.test(n.line.rest) ? " " : "") + n.line.rest : n.line.text, at: n.line.at }
-    : { text: whole, at: waiting ? 0 : whole.length };
-  const runs = transcriptRuns(line.text, line.at, names, true);
-  const shown = runs.map((r) => r.t).join("");
-  const starts = runs.map((_, i) => runs.slice(0, i).reduce((n, r) => n + r.t.length, 0));
+  const { runs, starts, shown } = transcript;
 
 
   return (

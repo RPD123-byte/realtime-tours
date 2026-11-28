@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { lookAroundUrl } from "../lib/store";
 import type { Block, GuidePlace, TileGuide } from "../../shared/types";
@@ -8,20 +8,21 @@ import { C, F, ICON, S } from "../theme";
 import { MapBlock } from "./MapBlock";
 import { RichText, stripIcons } from "./RichText";
 
-type Props = { guide: TileGuide; onOpen: (p: GuidePlace) => void; you: { lat: number; lng: number } | null };
+type Props = { guide: TileGuide; onOpen: (p: GuidePlace) => void };
 
-export function Blocks({ guide, onOpen, you }: Props) {
+/** The guide's page. It changes with the guide, not with your position (only the map's own dot follows the GPS). */
+export const Blocks = memo(function Blocks({ guide, onOpen }: Props) {
   const byId = new Map(guide.places.map((p) => [p.id, p]));
   return (
     <View>
       {guide.blocks.map((b, i) => (
-        <BlockView key={`${guide.tile_id}:${i}`} b={b} guide={guide} byId={byId} onOpen={onOpen} you={you} />
+        <BlockView key={`${guide.tile_id}:${i}`} b={b} guide={guide} byId={byId} onOpen={onOpen} />
       ))}
     </View>
   );
-}
+});
 
-function BlockView({ b, guide, byId, onOpen, you }: { b: Block; byId: Map<string, GuidePlace> } & Props) {
+function BlockView({ b, guide, byId, onOpen }: { b: Block; byId: Map<string, GuidePlace> } & Props) {
   if (b.type === "lede") {
     const highlight = [...b.highlight, ...guide.places.filter((p) => p.importance >= 4).map((p) => p.name)];
     return <RichText text={b.text} style={st.lede} size={26} accent={guide.theme.accent} maxIcons={3} places={guide.places}
@@ -33,7 +34,7 @@ function BlockView({ b, guide, byId, onOpen, you }: { b: Block; byId: Map<string
   return (
     <View style={st.section}>
       <Text style={st.h2}>{b.title}</Text>
-      <MapBlock places={places} accent={guide.theme.accent} you={you} onOpen={onOpen} />
+      <MapBlock places={places} accent={guide.theme.accent} showYou onOpen={onOpen} />
     </View>
   );
 }

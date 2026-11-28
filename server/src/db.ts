@@ -148,3 +148,32 @@ export function placeSources(ids: string[]): { id: string; tags: Record<string, 
   return (db.query(`SELECT id, osm_json, enriched_json FROM places WHERE id IN (${ids.map(() => "?").join(",")})`).all(...ids) as any[])
     .map((r) => ({ id: r.id, tags: r.osm_json ? JSON.parse(r.osm_json) : {}, enriched: r.enriched_json ? JSON.parse(r.enriched_json) : undefined }));
 }
+
+// ---- Narration audio (speech.ts): each sentence rendered once on this Mac, kept with its exact words.
+db.exec(`
+CREATE TABLE IF NOT EXISTS speech (
+  voice TEXT NOT NULL, key TEXT NOT NULL,   -- key: sha256 of the text
+  text TEXT NOT NULL, duration REAL NOT NULL, skip INTEGER NOT NULL, words_json TEXT NOT NULL,
+  mp3 BLOB NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY (voice, key)
+);
+`);
+export type SpeechRow = { text: string; duration: number; skip: number; words: { offset: number; start: number }[]; mp3: Uint8Array };
+
+export function getSpeech(voice: string, key: string): SpeechRow | null {
+  const r = db.query("SELECT text, duration, skip, words_json, mp3 FROM speech WHERE voice = ? AND key = ?").get(voice, key) as any;
+  return r ? { text: r.text, duration: r.duration, skip: r.skip, words: JSON.parse(r.words_json), mp3: r.mp3 } : null;
+}
+export function hasSpeech(voice: string, key: string): boolean {
+  return !!db.query("SELECT 1 FROM speech WHERE voice = ? AND key = ?").get(voice, key);
+}
+export function saveSpeech(voice: string, key: string, s: SpeechRow) {
+  db.query(`INSERT OR IGNORE INTO speech (voice, key, text, duration, skip, words_json, mp3, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(voice, key, s.text, s.duration, s.skip, JSON.stringify(s.words), s.mp3, Date.now());
+}
+/** Every finished guide, most recently written first (for rendering their narration ahead). */
+export function readyGuides(): TileGuide[] {
+  return (db.query(`SELECT guide_json FROM tiles WHERE status = 'ready' AND guide_json IS NOT NULL ORDER BY updated_at DESC`).all() as any[])
+    .map((r) => JSON.parse(r.guide_json) as TileGuide)
+    .filter((g) => g.content_version === GUIDE_VERSION && !!g.story?.length);
+}

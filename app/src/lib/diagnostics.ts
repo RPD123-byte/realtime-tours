@@ -3,8 +3,18 @@ const session = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 let endpoint: string | undefined;
 let busy = false;
 let started = false;
-let idle = 0, failures = 0, failed = false;
+let failures = 0;
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
 const BATCH_BYTES = 900_000;
+// Logging every send, fix and sentence cost a SQLite write each and kept an upload going every few seconds (the phone's
+// radio never slept). Only faults and each new guide for a block are kept now; the call sites stay, as test hooks.
+const FAULT = /fail|error|stall|repair|unavailable|lost|no_fix|_cut|invalid|denied/;
+/** Whether an event is worth keeping: a fault, or a new guide (summary) for a block. */
+export function kept(event: string, data: unknown): boolean {
+  if (event === "guide.ready" || FAULT.test(event)) return true;
+  return event === "voice.status" && (data as { state?: string } | null)?.state === "failed";
+}
+const SEND_AFTER_MS = 30_000; // events are batched: one upload half a minute after the first, not one per event
 /** A summary of an oversized event: what it was and how big, without its body. */
 export function standIn(json: string): string {
   try {
@@ -14,17 +24,23 @@ export function standIn(json: string): string {
   } catch { return JSON.stringify({ ts: new Date().toISOString(), event: "diagnostic.unreadable", data: { chars: json.length } }); }
 }
 export function recordDiagnostic(event: string, data: unknown) {
+  if (!kept(event, data)) return;
   try { appendDiagnostic(JSON.stringify({ ts: new Date().toISOString(), session, event, data })); }
   catch (error) { console.error("Diagnostic history write failed", error); }
+  scheduleFlush(SEND_AFTER_MS);
 }
 export function startDiagnostics(base: string) {
   endpoint = `${base}/api/telemetry`;
-  if (!started) { started = true; void flushDiagnostics(); }
+  if (!started) { started = true; void flushDiagnostics(); } // whatever is left from last time
+}
+function scheduleFlush(ms: number) {
+  if (flushTimer || !endpoint) return;
+  flushTimer = setTimeout(() => { flushTimer = null; void flushDiagnostics(); }, ms);
 }
 async function flushDiagnostics() {
   if (busy || !endpoint) return;
   busy = true;
-  failed = false;
+  let failed = false;
   try {
     let size = 0;
     // A row too big for a batch on its own (a whole guide received at once) is sent as a short stand-in. Skipped, it
@@ -44,9 +60,7 @@ async function flushDiagnostics() {
   } catch { failed = true; failures++; /* SQLite outbox retries after network loss; history is never deleted. */ }
   finally {
     busy = false;
-    // soon while there's a backlog, slowly when there's nothing to send or the upload failed
-    const left = pendingDiagnostics().length;
-    idle = left ? 0 : Math.min(idle + 1, 6);
-    setTimeout(() => { void flushDiagnostics(); }, left ? (failed ? Math.min(60_000, 5000 * 2 ** failures) : 5000) : 5000 * idle);
+    // Nothing left: no timer at all until the next event. A backlog drains in steps; a failed upload backs off.
+    if (pendingDiagnostics().length) scheduleFlush(failed ? Math.min(10 * 60_000, 5000 * 2 ** failures) : 5000);
   }
 }

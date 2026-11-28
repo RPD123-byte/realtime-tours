@@ -18,7 +18,7 @@ let lost = null;
 mock.module('../src/lib/voice', () => ({
   VOICE_LABEL: 'Kokoro', voiceStatus: () => ({ state: 'ready', progress: 1 }), onVoiceStatus: () => () => {}, loadVoice: async () => {},
   stopKokoro: stop, pauseKokoro: pause, resumeKokoro: resume, checkVoice: async () => {}, onVoiceLost: (f) => { lost = f; return () => {}; },
-  setKokoroRate() {}, bankClips() {},
+  setKokoroRate() {}, prefetchSpeech() {},
   speakKokoro: (text, o) => { spoken.push(text); return true; }, // stays "playing": no word or end reports unless a test sends them
 }));
 const { registerAreas } = await import('../shared/areas');

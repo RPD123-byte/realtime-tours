@@ -18,7 +18,7 @@ const spoken = [];
 mock.module('../src/lib/voice', () => ({
   VOICE_LABEL: 'Kokoro', voiceStatus: () => ({ state: 'ready', progress: 1 }), onVoiceStatus: () => () => {}, loadVoice: async () => {},
   stopKokoro() {}, pauseKokoro: async () => true, resumeKokoro: async () => {}, checkVoice: async () => {}, onVoiceLost: () => () => {},
-  setKokoroRate() {}, bankClips() {}, speakKokoro: (text) => { spoken.push(text); return true; },
+  setKokoroRate() {}, prefetchSpeech() {}, speakKokoro: (text) => { spoken.push(text); return true; },
 }));
 const { registerAreas } = await import('../shared/areas');
 registerAreas([AREA_A, AREA_B]);

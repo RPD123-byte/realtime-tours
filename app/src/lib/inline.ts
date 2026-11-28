@@ -62,14 +62,8 @@ export function splitAt(text: string, mentions: Mention[]): string[] {
 }
 
 /** Puts a direction right after the name that ends the previous piece: ", to your right," (or ", to your right" before punctuation). */
-/** A direction cue as its own sentence, said as a clip after the sentence naming the place: "That's to your right." */
-export const cueSentence = (phrase: string) => `That's ${phrase.replace(/^(ahead|behind you) (to your|to the) (left|right)$/, "$1, $2 $3")}.`;
-/** Every cue sentence a walk can need without a distance: the eight sides of you, and the compass when there's no heading. */
-export const BANKED_CUES = [
-  ...["ahead of you", "ahead to your right", "to your right", "behind you to the right", "behind you", "behind you to the left", "to your left", "ahead to your left"],
-  ...["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"].map((c) => `to the ${c}`),
-  "right here",
-].map(cueSentence);
+// The cue sentences live in shared/clips.ts (the Mac renders them ahead); re-exported for the narrator.
+export { BANKED_CUES, cueSentence } from "../../shared/clips";
 
 /**
  * Puts cue sentences right after the end of the first sentence in `piece` (the one that named the places). When the
@@ -152,39 +146,8 @@ export function lastWordsStart(text: string, words = 10): number {
   return starts.length > words ? starts[starts.length - words] : 0;
 }
 
-/** Ways to point you at the next place, for the story's "There will be more action at X." ({x}: its name). */
-export const HANDOFF_PHRASES = [
-  "You should check out {x} next.",
-  "{x} has much more to learn about.",
-  "Next, head over to {x}.",
-  "There's plenty more to see at {x}.",
-  "{x} is worth the short walk.",
-  "If you have a few minutes, {x} makes a good next stop.",
-  "The story picks up again at {x}.",
-  "Keep going toward {x}; there's more there.",
-  "For more, make your way to {x}.",
-  "There's more to discover at {x}.",
-  "Your next stop could be {x}.",
-  "Wander over to {x} next.",
-  "{x} has a story of its own.",
-  "It's worth carrying on to {x}.",
-  "Things get interesting again at {x}.",
-  "{x} is a good place to go next.",
-  "Don't miss {x}, not far from here.",
-  "When you're ready, {x} is waiting.",
-  "Save some time for {x}, close by.",
-  "Next up: {x}.",
-];
-
-/** The handoff sentence at the end of `body`, said with phrase `i` instead. */
-export function withHandoffPhrase(body: string, prefix: string, i: number): string {
-  const at = body.lastIndexOf(prefix);
-  if (at < 0) return body;
-  const name = body.slice(at + prefix.length).trim().replace(/[.!]+$/, "");
-  const phrase = HANDOFF_PHRASES[i % HANDOFF_PHRASES.length];
-  const x = phrase.startsWith("{x}") ? name.charAt(0).toUpperCase() + name.slice(1) : name.replace(/^The /, "the ");
-  return `${body.slice(0, at)}${phrase.replace("{x}", x)}`;
-}
+// The handoff phrasings live in shared/speech.ts: the server renders each of them ahead.
+export { HANDOFF_PHRASES, withHandoffPhrase } from "../../shared/speech";
 
 /** Index just past the last sentence end in `text` at or after `from` (closing quotes included); `from` if there's none. */
 export function lastSentenceEnd(text: string, from = 0): number {

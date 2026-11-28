@@ -3,12 +3,16 @@ import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, PROVIDER_DEFAULT } from "react-native-maps";
 import type { GuidePlace } from "../../shared/types";
+import { getState, useStore } from "../lib/store";
 import { C, ICON, S } from "../theme";
 
-export type MapProps = { places: GuidePlace[]; accent: string; you: { lat: number; lng: number } | null; onOpen: (p: GuidePlace) => void; height?: number; inset?: boolean };
+/** `showYou`: your position as a dot. Only that dot follows the GPS; the map and its pins don't re-render on each fix. */
+export type MapProps = { places: GuidePlace[]; accent: string; showYou?: boolean; onOpen: (p: GuidePlace) => void; height?: number; inset?: boolean };
 
-export function MapBlock({ places, accent, you, onOpen, height = 320, inset = true }: MapProps) {
+export function MapBlock({ places, accent, showYou = false, onOpen, height = 320, inset = true }: MapProps) {
+  // Framed once, on the places and where you were when the map appeared (an inset map never re-centres by itself).
   const region = useMemo(() => {
+    const you = showYou ? getState().fix : null;
     const pts = [...places.map((p) => ({ lat: p.lat, lng: p.lng })), ...(you ? [you] : [])];
     if (!pts.length) return undefined;
     const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng);
@@ -19,9 +23,9 @@ export function MapBlock({ places, accent, you, onOpen, height = 320, inset = tr
       latitudeDelta: Math.max(0.0035, Math.max(...lats) - Math.min(...lats) + pad * 2),
       longitudeDelta: Math.max(0.0035, Math.max(...lngs) - Math.min(...lngs) + pad * 3),
     };
-  }, [places, you]);
+  }, [places, showYou]);
 
-  return <AppleMap places={places} accent={accent} you={you} onOpen={onOpen} height={height} inset={inset} region={region} />;
+  return <AppleMap places={places} accent={accent} showYou={showYou} onOpen={onOpen} height={height} inset={inset} region={region} />;
 }
 
 type Region = { latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number };
@@ -42,12 +46,23 @@ function groupPlaces(places: GuidePlace[], r: Region | undefined): Group[] {
   return groups.map(({ sLat, sLng, ...g }) => ({ ...g, key: g.places.length === 1 ? g.key : `g:${g.key}:${g.places.length}` }));
 }
 
-function AppleMap({ places, accent, you, onOpen, height, inset, region }: MapProps & { region?: Region }) {
+/** Your position on the map: the one part that re-renders as you move. */
+function YouMarker() {
+  const you = useStore((s) => s.fix);
+  if (!you) return null;
+  return (
+    <Marker coordinate={{ latitude: you.lat, longitude: you.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false} zIndex={10}>
+      <View style={st.youHalo}><View style={st.you} /></View>
+    </Marker>
+  );
+}
+
+function AppleMap({ places, accent, showYou, onOpen, height, inset, region }: MapProps & { region?: Region }) {
   const map = useRef<MapView>(null);
   const [view, setView] = useState<Region | undefined>(region);
   const [list, setList] = useState<GuidePlace[] | null>(null);
   const groups = useMemo(() => groupPlaces(places, view), [places, view]);
-  const labelled = new Set(places.filter((p, i) => places.length <= 4 || i < 4 || p.importance >= 4).map((p) => p.id));
+  const labelled = useMemo(() => new Set(places.filter((p, i) => places.length <= 4 || i < 4 || p.importance >= 4).map((p) => p.id)), [places]);
 
   const pressGroup = (g: Group) => {
     if (g.places.length === 1) return onOpen(g.places[0]);
@@ -88,11 +103,7 @@ function AppleMap({ places, accent, you, onOpen, height, inset, region }: MapPro
             </Marker>
           );
         })}
-        {you && (
-          <Marker coordinate={{ latitude: you.lat, longitude: you.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false} zIndex={10}>
-            <View style={st.youHalo}><View style={st.you} /></View>
-          </Marker>
-        )}
+        {showYou && <YouMarker />}
       </MapView>
       {list && (
         <View style={st.list}>

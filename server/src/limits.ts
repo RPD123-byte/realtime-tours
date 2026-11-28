@@ -3,6 +3,7 @@
 //  - per client IP: new blocks per hour (a walker asks for the block they're on and its neighbours, a few per minute)
 //  - for the whole server: new blocks per day, whatever the IPs
 //  - per client IP: walking directions and Look Around photos per minute
+//  - per client IP: narration audio requests per minute, and sentences rendered for it per hour
 // The debug endpoints (they show where devices are) only answer on this Mac, never through the tunnel.
 
 export const LIMITS = {
@@ -10,6 +11,8 @@ export const LIMITS = {
   newTilesPerDay: Number(process.env.NEW_TILES_PER_DAY || 500),
   routesPerIpMinute: Number(process.env.ROUTES_PER_IP_MINUTE || 20),
   imagesPerIpMinute: Number(process.env.IMAGES_PER_IP_MINUTE || 240),
+  speechPerIpMinute: Number(process.env.SPEECH_PER_IP_MINUTE || 120), // requests for narration audio
+  speechRendersPerIpHour: Number(process.env.SPEECH_RENDERS_PER_IP_HOUR || 900), // sentences not kept yet (a GPU render each)
 };
 
 /** Sliding-window counter: `take(key)` is false once `max` uses fell in the last `windowMs`. */
@@ -34,6 +37,8 @@ const tilesPerIp = new Window(LIMITS.newTilesPerIpHour, HOUR);
 const tilesPerDay = new Window(LIMITS.newTilesPerDay, DAY);
 const routes = new Window(LIMITS.routesPerIpMinute, MINUTE);
 const images = new Window(LIMITS.imagesPerIpMinute, MINUTE);
+const speechRequests = new Window(LIMITS.speechPerIpMinute, MINUTE);
+const speechRenders = new Window(LIMITS.speechRendersPerIpHour, HOUR);
 
 /** May this client start writing a new block? Counts against both its hourly and the server's daily budget. */
 export function allowNewTile(ip: string, now = Date.now()): boolean {
@@ -41,6 +46,8 @@ export function allowNewTile(ip: string, now = Date.now()): boolean {
 }
 export const allowRoute = (ip: string) => routes.take(ip);
 export const allowImage = (ip: string) => images.take(ip);
+export const allowSpeech = (ip: string) => speechRequests.take(ip);
+export const allowSpeechRender = (ip: string) => speechRenders.take(ip);
 
 /** The caller's address: the tunnel's X-Forwarded-For when it came through ngrok, else the socket's. */
 export function clientIp(req: Request, socketIp: string | undefined): string {

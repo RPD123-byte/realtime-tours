@@ -8,11 +8,12 @@ import { HANDOFF_PREFIX } from "../../shared/types";
 import { findMentions, HANDOFF_PHRASES, partSubjects, inlineDirection, lastSentenceEnd, lastWordsStart, type Mention, routeSentence, splitAt, withHandoffPhrase, cueSentence, withCues, BANKED_CUES, splitCues } from "./inline";
 import type { LevelState } from "./level";
 import { stripMarkers } from "../../shared/icons";
+import { sentences } from "../../shared/speech";
 import { activeAreaId, getArea } from "../../shared/areas";
 import { getSetting, setSetting } from "./cache";
 import { cueDirection, leaveDistance, meanCourse, Relevance, sector, type Subject, type Wall } from "../../shared/subject";
 import { getCompassHeading } from "./location";
-import { bankClips, checkVoice, loadVoice, onVoiceLost, onVoiceStatus, pauseKokoro, resumeKokoro, setKokoroRate, speakKokoro, stopKokoro, voiceStatus, VOICE_LABEL } from "./voice";
+import { checkVoice, prefetchSpeech, loadVoice, onVoiceLost, onVoiceStatus, pauseKokoro, resumeKokoro, setKokoroRate, speakKokoro, stopKokoro, voiceStatus, VOICE_LABEL } from "./voice";
 
 // Everything here runs on the phone, no AI and no network:
 //  - each block has one narrative, told in parts (TileGuide.story), written before you arrive: entering the block queues all of it
@@ -65,7 +66,6 @@ type Item = {
   story?: boolean; // part of a block story: stays queued while you're on the block, and isn't merged with other parts
   route?: Promise<RouteStep[] | null>; // walking route to the narrative's handoff place, asked for when the part starts
   routeSteps?: RouteStep[] | null;
-  handoffPhrase?: number; // which of HANDOFF_PHRASES ends this part
 };
 /** `line` is the piece being spoken and how far into it the voice is (character index), for the on-screen transcript. */
 type NState = {
@@ -85,7 +85,14 @@ export function storyParts(tileId?: string): string[] {
 
 let s: NState = { now: null, queue: [], paused: false, voiceName: VOICE_LABEL, voiceQuality: "Kokoro", line: null, rate: 1, last: null, plays: 0 };
 const subs = new Set<() => void>();
-const set = (p: Partial<NState>) => { s = { ...s, ...p }; subs.forEach((f) => f()); };
+// The player re-renders the transcript on every word. Off screen nobody sees it, so word-by-word updates (only `line`
+// changed) wait; anything else still goes out, and coming back to the app shows the current state at once.
+let onScreen = AppState.currentState !== "background"; // "unknown" at launch counts as on screen
+const notify = () => subs.forEach((f) => f());
+const set = (p: Partial<NState>) => {
+  s = { ...s, ...p };
+  if (onScreen || Object.keys(p).some((k) => k !== "line")) notify();
+};
 export const useNarrator = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => s);
 
 const spoken = new Map<string, number>();
@@ -133,7 +140,7 @@ export async function initNarrator() {
     if (v.state !== "ready") return;
     set({ voiceName: VOICE_LABEL, voiceQuality: "Kokoro" });
     if (s.now && !s.line && !s.paused) play(s.now);
-    bankClips(BANKED_CUES); // the common direction cues, made while nothing is being said
+    prefetchSpeech(BANKED_CUES); // the common direction cues, from the Mac
   });
   // the voice was repaired (dead audio after the background, an interruption, a stuck synthesis): what it was saying
   // was dropped, so say it again from the current word, now or, if you paused, when you resume
@@ -260,15 +267,33 @@ function askRoute(item: Item) {
   void item.route.then((steps) => { item.routeSteps = steps; });
 }
 
-/** A handoff phrase for this part: random, never the one used last time; the same one if the part is played again. */
+/**
+ * A handoff phrase for this part: random, never the one used last time; the same one if the part is played again, or
+ * if its audio was fetched ahead with the rest of the story.
+ */
 let lastHandoff = -1;
+const handoffChoice = new Map<string, number>(); // part key -> phrase
 function handoffPhrase(item: Item): number {
-  if (item.handoffPhrase == null) {
-    let i: number;
+  let i = handoffChoice.get(item.key);
+  if (i == null) {
     do i = Math.floor(Math.random() * HANDOFF_PHRASES.length); while (i === lastHandoff);
-    item.handoffPhrase = lastHandoff = i;
+    handoffChoice.set(item.key, i);
+    lastHandoff = i;
   }
-  return item.handoffPhrase;
+  return i;
+}
+/** What a part says: icon markers are for reading, not speaking; "There will be more action at X." (how the story
+ *  marks its handoff) is said in one of many ways. */
+function spokenBody(item: Item): string {
+  const written = stripMarkers(item.body);
+  return item.story && written.includes(HANDOFF_PREFIX) ? withHandoffPhrase(written, HANDOFF_PREFIX, handoffPhrase(item)) : written;
+}
+/** Every sentence of the block story `item` is part of, after it (the parts written so far). */
+function restOfStory(item: Item): string[] {
+  const g = item.tileId ? guides.get(item.tileId) : undefined;
+  const parts = g ? storyItems(g) : [];
+  const at = parts.findIndex((x) => x.key === item.key);
+  return parts.slice(at + 1).flatMap((x) => sentences(spokenBody(x)).map((t) => t.text));
 }
 
 // ---------------------------------------------------------------- a pause you made holds for this block
@@ -337,10 +362,8 @@ function play(item: Item, manual = false) {
     void loadVoice(silent);
     return;
   }
-  const written = stripMarkers(item.body); // icon markers are for reading, not speaking
-  const handoffPiece = !!item.story && written.includes(HANDOFF_PREFIX);
-  // "There will be more action at X." is how the story marks its handoff; it's said in one of many ways
-  const body = handoffPiece ? withHandoffPhrase(written, HANDOFF_PREFIX, handoffPhrase(item)) : written;
+  const handoffPiece = !!item.story && stripMarkers(item.body).includes(HANDOFF_PREFIX);
+  const body = spokenBody(item);
   const street = level.level === "street" && !!lastFix;
   // a story part is spoken in pieces, split right after each place it names; the quick fallback opens with where it is
   const mentions: Mention[] = item.story && street ? findMentions(body, blockSpots(item.tileId), { repeats: true }) : [];
@@ -350,6 +373,11 @@ function play(item: Item, manual = false) {
     pieces[0] = `${openingFor(lastFix, item.place)}${lookUp(lastFix, item.place)} ${pieces[0]}`.trim();
   }
   if (handoffPiece) askRoute(item);
+  // The Mac's audio, asked for now so it's here before it's said: this part, and with it the rest of the block's story
+  // (sentences already held aren't asked for again). Two requests sent together, one radio wake-up: this part comes
+  // back on its own, so it's never held up by the rest when the Mac still has to make some of it.
+  prefetchSpeech(sentences(pieces.join("")).map((x) => x.text));
+  if (item.story) prefetchSpeech(restOfStory(item));
   const total = pieces.length + (handoffPiece ? 1 : 0);
   // piece k (k ≥ 1) is built just before it's needed (about 10 words before the audio queued so far runs out): the
   // direction is from where you are and face at that moment, never one worked out when the story started
@@ -479,7 +507,6 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
       // a cue clip is too short to time the next piece by: the sentence before it already did
       onWord: (at) => { reached(at); if (!clip && at >= nearAt) prepareAfter(k); },
       onDone: done,
-      clip,
     });
     if (kokoro) { if (nearAt === 0 && !clip) { if (handing) prepareDue = true; else prepareAfter(k); } return; }
     // A readiness loss must never route narration to another voice.
@@ -779,6 +806,8 @@ export function togglePause(): Promise<unknown> {
  * if iOS left it dead, and a story about something you've since walked away from is dropped rather than carried on.
  */
 export function appStateChanged(state: string) {
+  onScreen = state !== "background";
+  if (onScreen) notify();
   recordDiagnostic("app.state", { state, key: s.now?.key, paused: s.paused, playing: !!s.line, queue: s.queue.length, fix: lastFix, voice: voiceStatus().state });
   if (state !== "active") return;
   if (s.now && s.line && !s.paused && lastFix && !stillNear(s.now, lastFix)) {
