@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T18:59:35.157023Z",
+    "display_name": "GPT Image 2.6",
+    "id": "8c54ca85-cdbb-4b97-b452-fd7ca9782ff0",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_185935_8c54ca85-cdbb-4b97-b452-fd7ca9782ff0_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character pose sheet on a pure white background, five poses of the SAME character in one row, evenly spaced, same scale, nothing overlapping, no text, no ground shadows: (1) standing still, (2) walking mid-stride, (3) jumping for joy with both feet off the ground and arms up, (4) standing dejected, head bowed looking down at her feet, shoulders slumped, (5) riding a small ink-coloured bicycle with round wheels. Flat illustration in the spirit of a two-colour risograph print: simple confident rounded shapes, no outlines, flat colour with a fine black halftone dot texture only on shaded areas, slight print misregistration. Big head, short body, charming and characterful, a distinctive silhouette that reads instantly at 40 pixels tall. Side view facing right. No white anywhere on the character. Palette strictly: ink #1C1B19, warm orange #F08A24, butter yellow #FCEFA1, deeper sunflower yellow #F5C842.  The character, \"Puffs\": a girl about seven years old with two huge round hair puffs high on her head like big ink pom-poms, each tied with an orange ribbon, and large perfectly round ink glasses that make her eyes look big. She wears a chunky sunflower-yellow knitted cardigan buttoned wrong, a short ink pinafore dress, striped orange-and-ink tights and ink Mary-Jane shoes. She holds a big magnifying glass and a canvas satchel stuffed with leaves and a folded map hangs at her hip. Medium brown skin #A46A45. The two hair puffs and round glasses are her signature.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_185935_8c54ca85-cdbb-4b97-b452-fd7ca9782ff0.png",
+    "status": "completed"
+  }
+]

@@ -66,7 +66,14 @@ type Item = {
   story?: boolean; // part of a block story: stays queued while you're on the block, and isn't merged with other parts
   route?: Promise<RouteStep[] | null>; // walking route to the narrative's handoff place, asked for when the part starts
   routeSteps?: RouteStep[] | null;
+  pinned?: boolean; // you chose it (reader seek, history, replay): walking away doesn't stop it
+  startFrom?: number; // the sentence a seek left it at, played from when you press play
 };
+/** Where the voice is in the story on screen: which part, which of its sentences, how far through that sentence. */
+export type ReaderPos = { part: number; sentence: number; frac: number };
+/** A story that played, for the reader's swipe back and forward: a block story by its block, anything else as it was. */
+export type HistEntry = { id: string; title: string; tileId?: string; item?: Item };
+const HISTORY_MAX = 30;
 /** `line` is the piece being spoken and how far into it the voice is (character index), for the on-screen transcript. */
 type NState = {
   now: Item | null; queue: Item[]; paused: boolean; voiceName: string; voiceQuality: string;
@@ -75,6 +82,12 @@ type NState = {
   plays: number; // goes up each time a story starts or is replayed
   /** the last story told; it stays in the player after it ends so you can replay it */
   last: Item | null;
+  /** where the voice is in `now` (or where a seek left it); null before it starts */
+  pos: ReaderPos | null;
+  /** the stories that played, oldest first, and which one is on screen */
+  history: HistEntry[]; histAt: number;
+  /** the Sprinter is being held or dragged: the audio waits */
+  scrubbing: boolean;
 };
 
 /** A block story's parts as written (markers removed), for the player to show the whole story. */
@@ -83,7 +96,7 @@ export function storyParts(tileId?: string): string[] {
   return (g?.story ?? []).map((p) => stripMarkers(p.text));
 }
 
-let s: NState = { now: null, queue: [], paused: false, voiceName: VOICE_LABEL, voiceQuality: "Kokoro", line: null, rate: 1, last: null, plays: 0 };
+let s: NState = { now: null, queue: [], paused: false, voiceName: VOICE_LABEL, voiceQuality: "Kokoro", line: null, rate: 1, last: null, plays: 0, pos: null, history: [], histAt: -1, scrubbing: false };
 const subs = new Set<() => void>();
 // The player re-renders the transcript on every word. Off screen nobody sees it, so word-by-word updates (only `line`
 // changed) wait; anything else still goes out, and coming back to the app shows the current state at once.
@@ -91,7 +104,7 @@ let onScreen = AppState.currentState !== "background"; // "unknown" at launch co
 const notify = () => subs.forEach((f) => f());
 const set = (p: Partial<NState>) => {
   s = { ...s, ...p };
-  if (onScreen || Object.keys(p).some((k) => k !== "line")) notify();
+  if (onScreen || Object.keys(p).some((k) => k !== "line" && k !== "pos")) notify();
 };
 export const useNarrator = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => s);
 
@@ -348,29 +361,38 @@ function checkPauseRelease(fix: Fix, guide: TileGuide | undefined): boolean {
   return true;
 }
 
-function play(item: Item, manual = false) {
+function play(item: Item, manual = false, from = item.startFrom ?? 0) {
   if (!manual && userPause) {
     // nothing starts by itself while your pause holds: it's shown, paused, for you to start
     recordDiagnostic("playback.held_by_pause", { key: item.key, scope: userPause });
     if (s.line) return;
-    set({ now: item, line: null, paused: true });
+    set({ now: item, line: null, paused: true, pos: { part: partOf(item), sentence: from, frac: 0 } });
+    item.startFrom = from || undefined;
     return;
   }
   if (voiceStatus().state !== "ready") {
     // Keep only the selected item pending. Nothing is synthesized, marked spoken or timed out.
-    set({ now: item, line: null, paused: false });
+    set({ now: item, line: null, paused: false, pos: { part: partOf(item), sentence: from, frac: 0 } });
+    item.startFrom = from || undefined;
     void loadVoice(silent);
     return;
   }
+  item.startFrom = undefined;
   const handoffPiece = !!item.story && stripMarkers(item.body).includes(HANDOFF_PREFIX);
-  const body = spokenBody(item);
+  // a seek starts the part at one of its sentences: the voice says it from there
+  const whole = spokenBody(item), written = sentences(whole);
+  const start = Math.max(0, Math.min(from, written.length - 1));
+  const body = start > 0 ? whole.slice(written[start].at) : whole;
   const street = level.level === "street" && !!lastFix;
   // a story part is spoken in pieces, split right after each place it names; the quick fallback opens with where it is
   const mentions: Mention[] = item.story && street ? findMentions(body, blockSpots(item.tileId), { repeats: true }) : [];
   const pieces = splitAt(body, mentions);
-  if (!item.story && item.place && lastFix) {
+  let lead = 0; // sentences said before the written text (a place's opening line): not on the reader's page
+  if (!item.story && item.place && lastFix && start === 0) {
     item.startDist = distanceM(lastFix, item.place);
-    pieces[0] = `${openingFor(lastFix, item.place)}${lookUp(lastFix, item.place)} ${pieces[0]}`.trim();
+    const opening = `${openingFor(lastFix, item.place)}${lookUp(lastFix, item.place)}`.trim();
+    lead = sentences(opening).length;
+    pieces[0] = `${opening} ${pieces[0]}`.trim();
   }
   if (handoffPiece) askRoute(item);
   // The Mac's audio, asked for now so it's here before it's said: this part, and with it the rest of the block's story
@@ -406,12 +428,25 @@ function play(item: Item, manual = false) {
     if (!h || !item.routeSteps || !lastFix || level.level !== "street") return "";
     return routeSentence(h.name, item.routeSteps, lastFix, headingNow());
   };
-  item.relevance = new Relevance(subjectsFor(item));
-  if (lastFix) item.relevance.update(lastFix);
+  item.relevance = item.pinned ? undefined : new Relevance(subjectsFor(item));
+  if (lastFix) item.relevance?.update(lastFix);
+  const part = partOf(item), count = written.length;
+  // the transcript position the voice reports, as the reader's sentence: cue sentences and the opening aren't written
+  posOf = (P: number) => {
+    const ss = sentences(s.line?.text ?? "");
+    let n = 0, cur = -1;
+    for (let i = 0; i < ss.length && ss[i].at <= P; i++) { cur = i; if (!cueTexts.has(ss[i].text)) n++; }
+    if (cur < 0) return { part, sentence: start, frac: 0 };
+    const isCue = cueTexts.has(ss[cur].text);
+    const sentence = Math.max(0, Math.min(count - 1, start + n - 1 - lead));
+    const frac = isCue || n - 1 < lead ? 0 : Math.max(0, Math.min(1, (P - ss[cur].at) / Math.max(1, ss[cur].text.length)));
+    return { part, sentence, frac };
+  };
+  noteHistory(item);
   spoken.set(item.key, Date.now());
   if (item.place) spokenNames.set(item.place.name.toLowerCase(), Date.now());
   recordDiagnostic("playback.start", { item, fix: lastFix, level, rate: s.rate, silent, queue: s.queue.map(i => i.key) });
-  set({ now: item, last: item, paused: false, plays: s.plays + 1 });
+  set({ now: item, last: item, paused: false, plays: s.plays + 1, pos: { part, sentence: start, frac: 0 } });
   if (__DEV__) console.log(`[narrate] ${silent ? "(silent) " : ""}${item.queuedDist != null ? Math.round(item.queuedDist) + "m→" + Math.round(item.startDist ?? 0) + "m " : ""}${item.subtitle}${mentions.length ? ` · names ${mentions.map((m) => m.name).join(", ")}` : ""}`);
   const generation = ++playbackGeneration;
   speechWork = speechWork.then(() => {
@@ -495,7 +530,7 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
     const reached = (at: number) => {
       if (!live(e) || !s.line) return;
       cur = { k, text, offset };
-      set({ line: { ...s.line, at: offset + at } });
+      set({ line: { ...s.line, at: offset + at }, pos: posOf?.(offset + at) ?? s.pos });
     };
     const done = () => {
       if (!live(e)) return;
@@ -537,6 +572,9 @@ function speakPieces(gen: number, first: string, build: (k: number) => string, t
 }
 let respeak: (() => void) | null = null;
 let invalidate: (() => void) | null = null;
+let posOf: ((transcriptAt: number) => ReaderPos) | null = null;
+/** Which part of its block story an item is (0 for anything else). */
+const partOf = (item: Item) => (item.story ? Number(item.key.split(":").pop()) || 0 : 0);
 
 /** What a part is about (partSubjects): a standalone place is just itself. */
 function subjectsFor(item: Item): Subject[] {
@@ -549,6 +587,7 @@ function subjectsFor(item: Item): Subject[] {
 }
 /** Still near enough to something this queued part is about. */
 function stillNear(item: Item, fix: LatLng): boolean {
+  if (item.pinned) return true;
   const m = new Relevance(subjectsFor(item)).distance(fix);
   return !m || m.d <= leaveDistance(m);
 }
@@ -567,7 +606,7 @@ function checkRelevance(fix: Fix) {
 }
 
 function tooFar(item: Item): boolean {
-  if (!item.place || !lastFix) return false;
+  if (!item.place || !lastFix || item.pinned) return false;
   if (item.story && item.tileId === lastGuide?.tile_id) return false; // the block's story is told whole while you're on it
   const d = distanceM(lastFix, item.place);
   if (d > DROP_FAR_M || (item.queuedDist != null && d > item.queuedDist + DROP_AWAY_M)) return true;
@@ -691,7 +730,8 @@ export function narrateFor(fix: Fix | null, guide: TileGuide | undefined) {
   if (!introducedBlocks.has(guide.tile_id)) {
     introducedBlocks.add(guide.tile_id);
     enteredAt.set(guide.tile_id, Date.now());
-    const stay = s.queue.filter((i) => i.story ? i.tileId === guide.tile_id : i.place ? distanceM(fix, i.place) <= KEEP_ON_NEW_BLOCK_M : i.tileId === guide.tile_id);
+    // a story you went back to (swiped or dragged to) is finished first; this block's story queues behind it
+    const stay = s.queue.filter((i) => i.pinned || (i.story ? i.tileId === guide.tile_id : i.place ? distanceM(fix, i.place) <= KEEP_ON_NEW_BLOCK_M : i.tileId === guide.tile_id));
     if (stay.length !== s.queue.length) {
       if (__DEV__) console.log(`[narrate] dropped ${s.queue.length - stay.length} queued from previous block`);
       set({ queue: stay });
@@ -775,13 +815,21 @@ export function togglePause(): Promise<unknown> {
   const pausing = !s.paused;
   set({ paused: pausing });
   if (pausing) notePause(); else savePause(null);
+  return audioFollow();
+}
+
+/** The audio is held while you've paused or while you hold the Sprinter. */
+const wantHeld = () => s.paused || s.scrubbing;
+/** Bring the audio in line with wantHeld(), in order after earlier taps; each step does what the latest state asks. */
+function audioFollow(): Promise<unknown> {
   const gen = playbackGeneration;
   pauseWork = pauseWork.then(async () => {
-    if (gen !== playbackGeneration || s.paused !== pausing || audioHeld === pausing) return; // superseded, or nothing to change
+    const pausing = wantHeld();
+    if (gen !== playbackGeneration || !s.line || audioHeld === pausing) return; // superseded, or nothing to change
     audioHeld = pausing;
     if (pausing) {
       const held = await pauseKokoro();
-      if (!held && gen === playbackGeneration && s.paused) {
+      if (!held && gen === playbackGeneration && wantHeld()) {
         recordDiagnostic("playback.pause_stop", { key: s.now?.key, at: s.line?.at });
         heldByStop = true;
         invalidate?.();
@@ -840,7 +888,7 @@ export function cycleRate() {
 export function skip() {
   stopSpeech();
   savePause(null); // you asked for the next one
-  set({ now: null, last: null, line: null, paused: false });
+  set({ now: null, last: null, line: null, paused: false, pos: null });
   next();
 }
 
@@ -848,5 +896,114 @@ export function skip() {
 export function clearQueue() {
   stopSpeech();
   savePause(null);
-  set({ now: null, last: null, line: null, queue: [], paused: false });
+  set({ now: null, last: null, line: null, queue: [], paused: false, pos: null, history: [], histAt: -1, scrubbing: false });
+}
+
+// ---------------------------------------------------------------- the reader: seek, hold, history
+//
+// The reader shows one story at a time and has one timeline: the voice's place in it (pos). Dragging the Sprinter
+// holds the audio while he's held and plays from the sentence he's let go on; a cancelled drag lets the audio carry on
+// from where it was. Swiping the text goes to the story that played before (or after) this one, from its start.
+
+const clampI = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+const entryOf = (item: Item): HistEntry => item.story && item.tileId
+  ? { id: `story:${item.tileId}`, title: guides.get(item.tileId)?.area?.name ?? item.title, tileId: item.tileId }
+  : { id: item.key, title: item.title, item };
+function itemsOf(e: HistEntry): Item[] {
+  if (e.tileId) { const g = guides.get(e.tileId); return g ? storyItems(g) : []; }
+  return e.item ? [{ ...e.item, relevance: undefined, route: undefined, routeSteps: undefined }] : [];
+}
+let navigating: number | null = null; // the history entry a swipe asked for
+function noteHistory(item: Item) {
+  const e = entryOf(item);
+  const asked = navigating; navigating = null;
+  if (asked != null && s.history[asked]?.id === e.id) { if (s.histAt !== asked) set({ histAt: asked }); return; }
+  if (s.history[s.histAt]?.id === e.id) return; // another part of the story on screen
+  const history = [...s.history.filter((h) => h.id !== e.id), e].slice(-HISTORY_MAX);
+  set({ history, histAt: history.length - 1 });
+}
+
+/** A story as the reader shows it: its parts as they're said (markers removed, the handoff in the words used). */
+export type ReaderStory = { id: string; title: string; tileId?: string; parts: string[]; part: number; streaming: boolean; story: boolean };
+export function readerStory(item: Item | null = s.now ?? s.last): ReaderStory | null {
+  if (!item) return null;
+  if (item.story && item.tileId) {
+    const g = guides.get(item.tileId);
+    const items = g ? storyItems(g) : [item];
+    return { id: `story:${item.tileId}`, title: g?.area?.name ?? item.title, tileId: item.tileId, parts: items.map(spokenBody),
+      part: partOf(item), streaming: !!g?.draft, story: true };
+  }
+  return { id: item.key, title: item.title, parts: [spokenBody(item)], part: 0, streaming: false, story: false };
+}
+/** The story before (-1) or after (+1) the one on screen in what has played, for the swipe's preview. */
+export function historyStory(dir: -1 | 1): ReaderStory | null {
+  const e = s.history[s.histAt + dir];
+  const first = e ? itemsOf(e)[0] : undefined;
+  return first ? readerStory(first) : null;
+}
+
+/** Play from this sentence of the story on screen (or, `resume` false, stand there paused). Later parts follow it. */
+export function seekTo(to: { part: number; sentence: number }, resume = !!s.now && !s.paused) {
+  const cur = s.now ?? s.last;
+  if (!cur) return;
+  const items = cur.story && cur.tileId ? itemsOf(entryOf(cur)) : [{ ...cur, relevance: undefined }];
+  if (!items.length) return;
+  const i = clampI(to.part, 0, items.length - 1), target = items[i];
+  for (const x of items) x.pinned = true;
+  const sameStory = (q: Item) => (cur.story ? q.story && q.tileId === cur.tileId : q.key === cur.key);
+  const queue = [...items.slice(i + 1), ...s.queue.filter((q) => !sameStory(q))];
+  recordDiagnostic("playback.seek", { key: target.key, part: i, sentence: to.sentence, resume });
+  stopSpeech();
+  set({ queue, scrubbing: false });
+  scrubResume = false;
+  if (resume) { savePause(null); play(target, true, to.sentence); return; }
+  target.startFrom = to.sentence;
+  set({ now: target, last: target, line: null, paused: true, pos: { part: i, sentence: to.sentence, frac: 0 } });
+}
+
+/** The story is over and you tap: the whole story again from its start. */
+export function replayStory() {
+  const cur = s.now ?? s.last;
+  if (cur?.story && cur.tileId) seekTo({ part: 0, sentence: 0 }, true);
+  else replay();
+}
+
+let scrubResume = false;
+/** You've picked the Sprinter up (held past a tap, or started dragging): the audio waits, nothing is paused. */
+export function scrubBegin() {
+  if (s.scrubbing) return;
+  scrubResume = !!s.now && !!s.line && !s.paused;
+  if (__DEV__) console.log(`[control] hold (audio waits; was ${scrubResume ? "playing" : "not playing"})`);
+  set({ scrubbing: true });
+  void audioFollow();
+}
+/** Let go without moving him, or the gesture was cancelled: carry on exactly as before. */
+export function scrubCancel() {
+  if (!s.scrubbing) return;
+  scrubResume = false;
+  if (__DEV__) console.log(`[control] let go: carries on ${s.paused ? "paused" : "playing"}`);
+  set({ scrubbing: false });
+  void audioFollow();
+}
+/** Let go after dragging him: play from there if it was playing when you picked him up, else stand there. */
+export function scrubCommit(to: { part: number; sentence: number }) {
+  const resume = s.scrubbing ? scrubResume : !!s.now && !s.paused;
+  seekTo(to, resume);
+}
+
+/** Go to the story that played before (-1) or after (+1) this one, from its start. False at either end. */
+export function goHistory(dir: -1 | 1): boolean {
+  const at = s.histAt + dir, e = s.history[at];
+  const items = e ? itemsOf(e) : [];
+  if (!e || !items.length) return false;
+  for (const x of items) x.pinned = true;
+  const queue = [...items.slice(1), ...s.queue.filter((q) => !(e.tileId ? q.story && q.tileId === e.tileId : q.key === e.id))];
+  recordDiagnostic("playback.history", { from: s.history[s.histAt]?.id, to: e.id, dir });
+  stopSpeech();
+  savePause(null);
+  navigating = at;
+  set({ queue, histAt: at, scrubbing: false });
+  scrubResume = false;
+  play(items[0], true);
+  return true;
 }

@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T23:42:33.036116Z",
+    "display_name": "GPT Image 2.6",
+    "id": "dde5621f-8e89-4586-974b-2b9e25a1a5a3",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_234233_dde5621f-8e89-4586-974b-2b9e25a1a5a3_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 576,
+      "medias": [
+        {
+          "data": {
+            "id": "1eb4b99f-1d20-47e3-a6cb-6fefcf3089de",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/1eb4b99f-1d20-47e3-a6cb-6fefcf3089de.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Reproduce this exact image unchanged: same characters, same poses, same positions, same scale, same colours, same flat riso-print style with halftone dot shading, same white background. The ONLY change: remove the pom-pom from the tip of every yellow hood, so each hood simply ends in a soft rounded point. No pom-pom, no ball, no tassel anywhere. No text, no labels.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "1k",
+      "width": 1344
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_234233_dde5621f-8e89-4586-974b-2b9e25a1a5a3.png",
+    "status": "completed"
+  }
+]

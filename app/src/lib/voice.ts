@@ -405,6 +405,8 @@ async function speechFor(text: string): Promise<Speech | null> {
 
 /** Test seam: the sentences held from the Mac. */
 export const madeSpeech = () => [...made.keys()];
+/** How long the Mac's audio for this sentence lasts at 1× (undefined until it's here). For the reader's time left. */
+export const speechDuration = (text: string): number | undefined => made.get(text.trim())?.duration;
 
 function lastWordOffset(text: string) { let at = -1; for (const m of text.matchAll(/\S+/g)) at = m.index!; return at; }
 /** Where the word after the one at `at` starts (0 when nothing was reached). */

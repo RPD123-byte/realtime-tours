@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-29T10:53:16.678721Z",
+    "display_name": "GPT Image 2.6",
+    "id": "a8ebee84-ee17-4007-bb18-74cbc75edd6d",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_105316_a8ebee84-ee17-4007-bb18-74cbc75edd6d_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [
+        {
+          "data": {
+            "id": "ccdf776d-e726-4e57-b8ed-19e6f42f1ace",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/ccdf776d-e726-4e57-b8ed-19e6f42f1ace.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "fad03106-5117-4239-b870-5bc6457b75cc",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/fad03106-5117-4239-b870-5bc6457b75cc.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D animation prop sheet, in exactly the same hand-drawn Studio Ghibli 2D style as the reference (soft dark-brown ink outlines, flat cel colours with gentle shadow shapes, a little painterly texture). Separate objects laid out in one row with lots of white space between them, none touching, each drawn complete, EXACT SIDE VIEW: (1) the small round green metal canteen with a brass cap, on its own, with a short stub of brown strap at the top; (2) the black binoculars on their own, side view, two barrels; (3) the brass pocket compass on its own, round, with a little ring on top; (4) three separate soft round dust cloud puffs, cream-beige with a light brown outline, of different sizes, like the dust kicked up in the reference. Flat pure white #FFFFFF background everywhere. No vignette, no glow, no ground shadow, no text, no letters, no numbers, no labels.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_105316_a8ebee84-ee17-4007-bb18-74cbc75edd6d.png",
+    "status": "completed"
+  }
+]

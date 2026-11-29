@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T20:27:49.332477Z",
+    "display_name": "GPT Image 2.6",
+    "id": "5d4e2c43-92af-463a-9ccf-fa34547d3f50",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_202749_5d4e2c43-92af-463a-9ccf-fa34547d3f50_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character costume sheet on a plain white background: the SAME original alien character shown four times in one row, evenly spaced, same scale, full body. No text, no labels, no background shapes. DRAWING STYLE: the official character-model-sheet look of Disney's Lilo & Stitch (2002): crisp bold black ink outlines with tapered varying line weight, flat cel colours, exactly one hard-edged darker shadow shape per colour, no gradients, no texture, no painterly rendering. Very simple, iconic design with only three colours plus black and white, huge glossy black eyes with a white highlight. The character is a happy, cute, endlessly curious little alien tourist visiting Earth. Its body plan must be completely its own: NOT a chunky Stitch-like biped, not a koala, no bat ears. Give it a distinct personality that shows in every pose and expression, and vary the expressions (awe, delight, sniffing, giggling, wide-eyed wonder), not the same open grin each time. Four costumes, left to right: (1) tourist: tiny bucket hat and a camera; (2) Paris: a beret, holding a baguette bigger than itself; (3) Rome: licking a towering gelato cone; (4) a ski trip: goggles pushed up and a puffy jacket. THE CHARACTER \"Bop\": a tiny round fuzzy puffball alien, tangerine-orange (#FF8A3D) fluff with no neck, two enormous flat feet, small stubby arms, one springy antenna with a ball on the end, and two huge eyes taking up half its body. Hyperactive and bouncy, mid-hop in most poses, squealing with excitement.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_202749_5d4e2c43-92af-463a-9ccf-fa34547d3f50.png",
+    "status": "completed"
+  }
+]

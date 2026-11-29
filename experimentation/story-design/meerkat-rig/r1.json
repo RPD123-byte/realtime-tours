@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-28T22:25:09.661441Z",
+    "display_name": "GPT Image 2.6",
+    "id": "9bffad88-f9e9-45c9-9544-0cba9c9d924e",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_222509_9bffad88-f9e9-45c9-9544-0cba9c9d924e_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [
+        {
+          "data": {
+            "id": "ebd2a12b-d3a8-4dbd-8e12-e68bba798d00",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/ebd2a12b-d3a8-4dbd-8e12-e68bba798d00.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "786cd627-2bb4-4e11-bad1-a1b7c81d4534",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/786cd627-2bb4-4e11-bad1-a1b7c81d4534.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D character model sheet for an animated TV series, of ONE character: EXACTLY the cartoon meerkat in the reference images. Same design: tall slim cartoon body, big round head with a tuft of hair on top, small dark ear low on the side of the head, short muzzle with a dark nose, big flat feet, thin tube arms and legs, curled tail, plain natural tan fur with a cream belly and face, no pattern. Same face: SLEEPY HALF-CLOSED DREAMY EYES (heavy upper lids cover the top half), with a spiral iris in butter yellow and sea-green teal bands and a tiny coral centre, white sparkle; rosy blush; small contented closed-mouth smile, no tongue. Blissfully hypnotised by the city, endearing. Same flat cartoon style: clean bold dark-brown outlines of even weight, flat colours with one soft shadow tone, very simple shapes. Pure white background. No text, no labels, no numbers. Its explorer gear uses ONLY two colours, sunflower yellow (#F5C842) and soft light sky blue (#9CC7E8), with dark-brown outlines, simple and bold so it still reads when the character is tiny: a small yellow bucket hat with a light-blue band, tipped back on its head; a light-blue neckerchief knotted at the neck with two short tails; a small yellow satchel at its hip on a thin light-blue strap across the body. SHOW FOUR VIEWS in one row, all the same size: 1) three-quarter front view standing, 2) exact side profile facing RIGHT standing upright, arms relaxed, 3) exact side profile facing RIGHT walking upright mid-stride, arms swinging, 4) exact side profile facing RIGHT riding a small simple light-blue bicycle, sitting on the saddle, paws on the handlebars, feet on the pedals.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_222509_9bffad88-f9e9-45c9-9544-0cba9c9d924e.png",
+    "status": "completed"
+  }
+]

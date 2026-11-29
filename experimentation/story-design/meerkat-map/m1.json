@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T21:55:11.136799Z",
+    "display_name": "GPT Image 2.6",
+    "id": "cd3dcb4a-8dde-4879-8604-4132a3796787",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_215511_cd3dcb4a-8dde-4879-8604-4132a3796787_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "9ea79ce4-2cee-48db-93f1-a498df818dea",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/9ea79ce4-2cee-48db-93f1-a498df818dea.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D character design line-up sheet: EIGHT different design takes on ONE original character, a hypnotised explorer meerkat, in a neat grid of 4 columns and 2 rows in the order given, all roughly the same size. STYLE: hand-drawn 2D animated feature in the spirit of Studio Ghibli, like the reference image: confident soft ink linework, flat cel colours with one gentle shadow tone, painted fur edges. PATTERN AND PALETTE taken from the reference fox: warm terracotta fur (#CB775B), soft cream-tan belly (#F3CFA2), and a topographic-map pattern of flowing sea-green teal contour lines (#7FB89C) across the fur, with a coral-red and teal concentric bullseye (#E07468) like a map pin. THE EYES: hypnotised spiral eyes, swirling concentric rings of teal, coral and cream, as if the city has completely mesmerised it. The meerkat is so engrossed in exploring that it looks hypnotised into exploring with vigour: dazzled, delighted, leaning forward, a small open happy smile. Enchanted, never creepy, never zombie-like, never babyish. Pure white background. No text, no numbers, no labels. THE EIGHT: 1) terracotta fur covered in teal wavy contour lines, a coral-and-teal bullseye on its belly; standing tall on hind legs in classic sentry pose but leaning forward, entranced. 2) sandy cream base fur with terracotta contour lines, teal only in rings around the tail; bullseye on its back; mid-stride on all fours, marching with vigour. 3) terracotta fur where the teal contour lines ripple outward in concentric rings from each eye across the face, replacing the dark eye patches of a real meerkat; striding upright. 4) deeper rust fur with cream contour lines, a coral bullseye on each shoulder, teal-ringed tail; nose pointed forward eagerly, one paw raised. 5) contour lines only along its back like a mountain ridge on a map, plain cream belly; teal eye patches around the spiral eyes; on tiptoes peeking at something. 6) a long tail that curls into a spiral at the tip, echoing its eyes; terracotta with teal lines; walking on all fours with its tail up. 7) a rounder, chubbier, shorter meerkat with bold thick contour stripes and huge spiral eyes; trotting. 8) a lanky taller meerkat with fine thin contour lines like a real survey map and a small dotted trail line running down its back to a coral bullseye on its hip; standing tall and pointing ahead.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_215511_cd3dcb4a-8dde-4879-8604-4132a3796787.png",
+    "status": "completed"
+  }
+]

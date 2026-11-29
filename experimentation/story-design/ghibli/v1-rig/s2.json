@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-29T10:22:27.339909Z",
+    "display_name": "GPT Image 2.6",
+    "id": "2d8f73e8-8d7c-4520-91a6-a835c053a833",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102227_2d8f73e8-8d7c-4520-91a6-a835c053a833_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [
+        {
+          "data": {
+            "id": "1ab46d5a-ab9c-4393-bf2f-45710e8c3f5c",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/1ab46d5a-ab9c-4393-bf2f-45710e8c3f5c.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "2f0f0430-bb8e-42e7-a001-54a242888458",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/2f0f0430-bb8e-42e7-a001-54a242888458.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D animation model sheet of ONE character: EXACTLY the boy in the reference images, same hand-drawn Studio Ghibli 2D style: confident soft dark-brown linework, flat cel colours with gentle shadow shapes, a little painterly texture. Same design: small stocky boy, wild messy dark-brown hair, cream shirt with rolled sleeves, red neckerchief, brown belt with a brass buckle, khaki shorts, green canteen on a strap, brass compass on a chain, black binoculars on a strap, chunky cream wool socks, laced brown boots, and a cream pith helmet with a brown chin strap. He is obsessed with places: when he spots one his pupils become glowing red-orange map destination pins (upside-down teardrop pin with a round white-hot hole in the middle, soft glow). Pure white background. No text, no letters, no numbers, no labels, no arrows, no guide lines. EVERY view is an EXACT SIDE PROFILE FACING RIGHT (we see his left side), full body, all the same size and scale, feet on one invisible ground line, in one row: (1) standing still, relaxed, helmet on his head pushed back, normal round dark eyes, a curious little smile; (2) sprinting flat out, the V1 look from the reference: helmet flown off his head and trailing behind on its chin strap, glowing map-pin pupils, gritted-teeth manic grin, fists pumping, binoculars and canteen bouncing; (3) sprinting with the other leg forward; (4) riding a small simple black bicycle, sitting on the saddle, hands on the handlebars, feet on the pedals, leaning forward, pin eyes glowing, helmet trailing behind on its strap.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102227_2d8f73e8-8d7c-4520-91a6-a835c053a833.png",
+    "status": "completed"
+  }
+]

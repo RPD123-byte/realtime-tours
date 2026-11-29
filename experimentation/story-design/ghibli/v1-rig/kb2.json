@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-29T11:16:16.492474Z",
+    "display_name": "GPT Image 2.6",
+    "id": "7a45b4a3-0e1b-4ba4-a056-1e19ff55149a",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_111616_7a45b4a3-0e1b-4ba4-a056-1e19ff55149a_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "d3cb6ff1-a49c-495f-9c04-a360de54d72b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/d3cb6ff1-a49c-495f-9c04-a360de54d72b.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "31ffed41-8abd-413c-bd23-61d6f03371d1",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/31ffed41-8abd-413c-bd23-61d6f03371d1.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D animation PARTS sheet of the small black child bicycle the boy is riding in the reference image, drawn ON ITS OWN with nobody on it, same hand-drawn Studio Ghibli 2D style, same colours, same linework, EXACT SIDE VIEW facing right. It is a small kids bike: low frame, low brown saddle close above the pedals, short black chain guard, upright handlebars with brown grips, fairly big spoked wheels for its size. Two separate items with lots of white space between them, not touching: (LEFT) the bicycle FRAME with NO WHEELS: frame, saddle, handlebars, fork, mudguards, chain guard, chainring with ONE crank arm and pedal; the two wheels are completely removed so we see white background where they were; (RIGHT) ONE single wheel on its own: black tyre, cream rim, thin spokes, small hub, a perfect circle, nothing else. Flat pure white #FFFFFF background everywhere. No shadow, no text, no labels.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_111616_7a45b4a3-0e1b-4ba4-a056-1e19ff55149a.png",
+    "status": "completed"
+  }
+]

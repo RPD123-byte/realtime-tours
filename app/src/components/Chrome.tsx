@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useVoiceStatus, VOICE_LABEL } from "../lib/voice";
 import { pinLevel, pinnedLevel } from "../lib/levelSensor";
 import { SERVER_URL, useStore } from "../lib/store";
+import { setPaceOverride, usePaceOverride } from "../lib/movement";
 import { C, S } from "../theme";
 
 export function GlassButton({ icon, onPress, label, tint }: { icon: string; onPress: () => void; label: string; tint?: string }) {
@@ -58,6 +59,7 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
         <Text style={st.devRow}>Current block: {tileId ?? "—"}</Text>
         <VoiceRow />
         {__DEV__ && <LevelRow />}
+        <PaceRow />
         <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Simulated walk speed</Text>
         <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
           {[1, 3, 10].map((x) => (
@@ -79,6 +81,21 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
         </ScrollView>
       </View>
     </Modal>
+  );
+}
+
+/** Testing only: pin the reader's Sprinter to walking or cycling instead of the GPS pace. */
+function PaceRow() {
+  const pace = usePaceOverride();
+  return (
+    <View style={{ flexDirection: "row", gap: 8, marginTop: 12, alignItems: "center" }}>
+      <Text style={[st.devRow, { marginTop: 0, fontWeight: "600", color: C.ink }]}>Pace</Text>
+      {(["auto", "walk", "bike"] as const).map((v) => (
+        <Pressable key={v} onPress={() => setPaceOverride(v)} style={[st.chip, pace === v && { backgroundColor: C.ink }]}>
+          <Text style={{ color: pace === v ? "#fff" : C.ink, fontWeight: "600" }}>{v === "auto" ? "From GPS" : v === "walk" ? "Walking" : "Cycling"}</Text>
+        </Pressable>
+      ))}
+    </View>
   );
 }
 

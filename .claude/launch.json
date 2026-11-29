@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "v1-rig",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "experimentation/story-design/ghibli/v1-rig"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "reader",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "experimentation/story-design/fairytale/web"
+      ],
+      "port": 8766
+    }
+  ]
+}

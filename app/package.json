@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo-google-fonts/libre-caslon-text": "^0.4.0",
     "@expo-google-fonts/newsreader": "^0.4.1",
     "@expo/vector-icons": "^15.0.2",
     "@kesha-antonov/react-native-background-downloader": "^4.8.0",
@@ -29,8 +30,11 @@
     "react-native-audio-api": "^1.0.0",
     "react-native-blob-util": "^1.1.1",
     "react-native-executorch": "^0.11.0",
+    "react-native-gesture-handler": "~3.3.0",
     "react-native-maps": "1.29.11",
+    "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1",
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {

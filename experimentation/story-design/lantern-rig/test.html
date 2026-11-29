@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>rig test</title>
+<style>body{margin:0;background:#FAF8F4;font:13px system-ui}.row{display:flex;gap:10px;align-items:flex-end;padding:10px;border-bottom:2px solid #1C1B19}svg{width:260px;height:331px;display:block}.ref{height:331px}.small svg{width:47px;height:60px}</style>
+<div class="row" id="r"></div>
+<div class="row small" id="s"></div>
+<div style="padding:10px"><button id="b">bones</button> <button id="slow">slow</button> <button id="frz">freeze</button></div>
+<img class="ref" src="side-stand.png"> <img class="ref" src="side-walk.png"> <img class="ref" src="side-bike.png">
+<script src="lantern.js"></script>
+<script>
+const big=location.hash.slice(1);
+if(big){document.body.innerHTML='<div class="row" id="r" style="height:560px"></div><div style="padding:10px"><button id="b">bones</button> <button id="slow">slow</button> <button id="frz">freeze</button></div>';document.querySelector('style').textContent+=location.hash.includes('!')?'svg{width:1100px;height:1400px}':'svg{width:440px;height:560px}';}
+const modes=big?big.replace('!','').split(','):['stand','walk','bike','held','back'],rigs=[];
+if(big){for(const m of modes){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');document.getElementById('r').appendChild(s);rigs.push(LanternRig.create(s,{mode:m}));}}
+else
+for(const row of ['r','s'])for(const m of modes){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');document.getElementById(row).appendChild(s);rigs.push(LanternRig.create(s,{mode:m}));}
+let bo=false;b.onclick=()=>{bo=!bo;rigs.forEach(r=>r.set({bones:bo}))};
+let sl=false;slow.onclick=()=>{sl=!sl;LanternRig.setTimeScale(sl?.2:1)};
+let fz=false;frz.onclick=()=>{fz=!fz;rigs.forEach(r=>r.set({playing:!fz}))};
+</script>

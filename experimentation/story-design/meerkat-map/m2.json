@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T21:55:10.477993Z",
+    "display_name": "GPT Image 2.6",
+    "id": "6d2e7e59-aaa6-42f1-a6e3-264994a37a9b",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_215510_6d2e7e59-aaa6-42f1-a6e3-264994a37a9b_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "05b088a7-69ae-4c9e-b1f7-1748e0efe65b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/05b088a7-69ae-4c9e-b1f7-1748e0efe65b.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D illustration sheet: FOUR scenes in a 2 by 2 grid showing the SAME hypnotised explorer meerkat exploring a European city, separated by white space. STYLE: hand-drawn 2D animated feature in the spirit of Studio Ghibli, like the reference image: confident soft ink linework, flat cel colours with one gentle shadow tone, painted fur edges. PATTERN AND PALETTE taken from the reference fox: warm terracotta fur (#CB775B), soft cream-tan belly (#F3CFA2), and a topographic-map pattern of flowing sea-green teal contour lines (#7FB89C) across the fur, with a coral-red and teal concentric bullseye (#E07468) like a map pin. THE EYES: hypnotised spiral eyes, swirling concentric rings of teal, coral and cream, as if the city has completely mesmerised it. The meerkat is so engrossed in exploring that it looks hypnotised into exploring with vigour: dazzled, delighted, leaning forward, a small open happy smile. Enchanted, never creepy, never zombie-like, never babyish. Pure white background. No text, no numbers, no labels. The meerkat: terracotta fur with flowing teal contour lines and a coral-and-teal bullseye on its belly, spiral eyes. Backgrounds are loose, light pencil-and-wash sketches of the city in cream, pale grey and a little teal, so the meerkat stays the focus. THE FOUR: 1) marching briskly down a cobbled street past shopfronts on all fours, nose forward, spiral eyes swirling, little motion lines behind it. 2) standing on its hind legs on the pavement, staring up at a tall old church spire, completely entranced, mouth slightly open. 3) riding a small simple bicycle at full speed along a canal, ears back, spiral eyes, delighted. 4) pressing its nose to a bakery window, paws on the glass, spiral eyes reflecting the pastries.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_215510_6d2e7e59-aaa6-42f1-a6e3-264994a37a9b.png",
+    "status": "completed"
+  }
+]

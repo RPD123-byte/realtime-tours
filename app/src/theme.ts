@@ -17,7 +17,12 @@ export const C = {
 export const F = {
   regular: "Newsreader_400Regular",
   semibold: "Newsreader_600SemiBold",
+  /** the reader's story text (Libre Caslon Text, as in the reader design) */
+  reader: "LibreCaslonText_400Regular",
 };
+
+/** The reader's colours: the sentence being said, and paragraphs already heard. */
+export const R = { hl: "#FFF3C4", read: "#9C978E", ground: "#D9D6CF", shadow: "rgba(70,45,25,0.18)" };
 
 export const S = { gutter: 20, radius: 22 };
 

@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T21:18:38.949473Z",
+    "display_name": "GPT Image 2.6",
+    "id": "6d54e071-dd46-4677-ac79-b892473dadd8",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_211838_6d54e071-dd46-4677-ac79-b892473dadd8_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Creature design exploration sheet by a Pixar character designer: EIGHT different design variations of one character idea, arranged in a neat grid of 4 columns and 2 rows, each full-body and fully inside its own cell, same scale, generous spacing, on a pure white background, soft contact shadows. No text, no numbers. Rendered in polished Pixar-style 3D (Monsters, Inc. quality): believable materials, glossy expressive eyes with catchlights, appealing stylised proportions. Every variation must look clearly different (shape, proportions, colour, signature details), and every one must have a unique, instantly recognisable silhouette. Shared brief: a small alien tourist on Earth that walks on two legs and has two hands. CURIOUS FIRST: wide attentive eyes, leaning in, poking, peering, head tilted, sniffing. A playful mischievous edge comes from attitude (a cheeky smirk, a confident swagger, quirky asymmetry), NEVER from menace: no snarls, no rows of sharp teeth, no scary claws, no horror. Not too cute or babyish either: it should appeal to adults and kids alike, like Stitch does. Saturated, rich colours (no pastels, no all-black bodies) that would pop against a butter-yellow background, with one accent colour each. Original designs, nothing like Stitch, Mike, Sulley or Toothless. THE IDEA: \"The Stray\": scrappy street-cat energy without being a cat: one ear (or antenna or fin) standing up and the other bent or notched, a small scar or a patch on one eye, a cocky little swagger, a scruffy tuft. Streetwise, confident, lovable rogue.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_211838_6d54e071-dd46-4677-ac79-b892473dadd8.png",
+    "status": "completed"
+  }
+]

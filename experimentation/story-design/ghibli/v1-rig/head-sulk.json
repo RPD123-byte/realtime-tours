@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-29T10:29:46.582941Z",
+    "display_name": "GPT Image 2.6",
+    "id": "25c01338-6df2-4b31-a9aa-355d5700ffb2",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102946_25c01338-6df2-4b31-a9aa-355d5700ffb2_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "29c6c2fe-dcba-47cf-805c-f5a4beb89d99",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/29c6c2fe-dcba-47cf-805c-f5a4beb89d99.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Redraw this exact image, identical in every way: the same boy head in exact side profile facing right, the same size and position in the frame, the same wild hair (every tuft in the same place), the same ear, nose, chin, neck and outline, the same hand-drawn Studio Ghibli 2D style and colours, the same pure white background. ONLY the face expression changes: he is upset: his eye is shut tight, his eyebrow pinched down, his lower lip pushed out in a sulky frown. Nothing else changes. Pure white background, no glow halo outside the eye, no text.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102946_25c01338-6df2-4b31-a9aa-355d5700ffb2.png",
+    "status": "completed"
+  }
+]

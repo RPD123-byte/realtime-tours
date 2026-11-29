@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T22:11:56.784016Z",
+    "display_name": "GPT Image 2.6",
+    "id": "8839972d-d991-4cd8-a8d5-fbe3b7e56b0c",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_221156_8839972d-d991-4cd8-a8d5-fbe3b7e56b0c_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "9185a88a-47c2-4845-8870-a47384cc4494",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/9185a88a-47c2-4845-8870-a47384cc4494.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character line-up sheet: EIGHT full-body takes on the same cartoon meerkat, each built from a DIFFERENT cartoon body shape, in a neat grid of 4 columns and 2 rows in the order given, all roughly the same height. The character is the meerkat in the reference image, keeping its SLEEPY HALF-CLOSED DREAMY EYES: heavy relaxed upper eyelids cover the top half of each eye, and a soft spiral swirls in the visible lower half of each iris, with a small white sparkle highlight. It looks blissfully hypnotised by the city it is exploring, smitten and daydreaming, endearing and funny, never creepy. Soft rosy blush on the cheeks. A small contented closed-mouth smile: NO tongue showing. EVERY eye in this image must be half closed like this. MAKE IT MUCH MORE CARTOONY than the reference, not realistic at all: simple bold rounded shapes, a big head, clean confident consistent outlines, flat colours with one soft shadow tone, only a few fur tufts at the edges, no realistic fur texture, like a modern 2D animated TV cartoon. Plain warm tan-and-cream meerkat fur with NO stripes, NO contour lines and NO pattern on the fur at all. Small dark ears, dark nose. No clothes, no hat, no goggles, no backpack, no scarf, no gear of any kind. Pure white background. No text, no numbers, no labels. Two eye colour families are used, as listed: YELLOW means a butter-yellow (#FCEFA1) and sunflower (#F5C842) spiral; MAP COLOURS means a spiral of all four original colours together: terracotta (#CB775B), sea-green teal (#7FB89C), coral red (#E07468) and cream (#F3CFA2).  THE EIGHT: 1) bean-shaped body with a big round head, stubby limbs, standing upright in sentry pose, YELLOW eyes. 2) pear-shaped body, tiny paws held together at its chest, MAP COLOURS eyes. 3) long noodle-like body on little legs, walking on all fours with its nose up, YELLOW eyes. 4) a very round head on a slim neck, up on tiptoes, MAP COLOURS eyes. 5) squat and chunky, mid-stride walking upright, YELLOW eyes. 6) tall and slim with big feet, swaying dreamily, MAP COLOURS eyes. 7) bendy rubber-hose cartoon limbs, strolling with arms swinging, YELLOW eyes. 8) small toddler proportions, sitting with its feet out, MAP COLOURS eyes.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_221156_8839972d-d991-4cd8-a8d5-fbe3b7e56b0c.png",
+    "status": "completed"
+  }
+]

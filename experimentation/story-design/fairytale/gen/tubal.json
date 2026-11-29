@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T16:21:25.046005Z",
+    "display_name": "GPT Image 2.6",
+    "id": "33a089b4-2169-4394-b14e-6ae38ba64e93",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_162125_33a089b4-2169-4394-b14e-6ae38ba64e93_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "height": 1024,
+      "medias": [
+        {
+          "data": {
+            "id": "daae2c1e-108c-4c90-9d6d-ad0054d0c010",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/daae2c1e-108c-4c90-9d6d-ad0054d0c010_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Use the reference photo only for the real architecture and setting. Subject: a dark bronze statue of Tubal-Cain, the first blacksmith, muscular, resting on a hammer, on a granite base in a garden. Delicate storybook illustration in fine pencil and soft transparent watercolour, in the manner of a modern classic illustrated fairy-tale book: gentle muted palette of sage green, dusty rose, warm ochre, faded cornflower blue and soft brown, careful fine linework, tiny charming details like small birds, ferns and flowers at the base. The subject sits on a little patch of ground and fades softly into pure white paper on all sides, lots of empty white space, no frame, no border, no text, no people.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "1k",
+      "width": 1024
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_162125_33a089b4-2169-4394-b14e-6ae38ba64e93.png",
+    "status": "completed"
+  }
+]

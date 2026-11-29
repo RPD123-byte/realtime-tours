@@ -1,0 +1,27 @@
+[
+  {
+    "created_at": "2026-11-28T17:41:11.492962Z",
+    "display_name": "GPT Image 2.6",
+    "id": "0f5c474f-9b39-470c-8299-ed4874ce97c0",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_174111_0f5c474f-9b39-470c-8299-ed4874ce97c0.gif",
+    "params": {
+      "aspect_ratio": "1:1",
+      "frame_count": 8,
+      "frame_duration_ms": 90,
+      "height": 288,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "gif",
+      "prompt": "Seamless looping 8-frame cycling animation, side view facing right, the girl riding a small ink-coloured bicycle in place (no travel), legs pedalling, wheels turning, on a pure white background, centred, same scale every frame. The character: a small girl about six years old, flat vector illustration in a minimal modern app style like Duolingo or Headspace: simple rounded geometric shapes, no outlines, no texture, no gradients, no shading except one flat darker tone. Palette strictly: ink #1C1B19 for hair (short round bob with a fringe) and tights, warm orange #F08A24 rain coat, soft butter yellow #FCEFA1 rubber boots, warm peach skin #F2C4A0, tiny dot eyes in ink, small rosy cheek. Big head, short body, very cute and charming, confident clean silhouette that reads at 40 pixels tall. Side view facing right. No white anywhere on the character.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "1k",
+      "size": "288x288",
+      "width": 288
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_174111_0f5c474f-9b39-470c-8299-ed4874ce97c0.gif",
+    "status": "completed"
+  }
+]

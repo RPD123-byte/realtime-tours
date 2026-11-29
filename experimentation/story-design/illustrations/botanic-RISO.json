@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-28T15:45:12.877101Z",
+    "display_name": "Nano Banana Pro",
+    "id": "811f08c8-379e-41c9-9b8f-3e20320bfed1",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154512_811f08c8-379e-41c9-9b8f-3e20320bfed1_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "cce61772-878c-4bb3-9b8b-5ea6c924d626",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/cce61772-878c-4bb3-9b8b-5ea6c924d626.jpg"
+        }
+      ],
+      "prompt": "Redraw this place as a two-colour risograph storybook illustration: fluorescent red and cobalt blue ink only on warm uncoated paper, fine confident ink linework, visible halftone grain and slight misregistration between the two inks, like a plate from a classic illustrated children's fairy-tale book. The building alone, isolated as a vignette with soft irregular edges fading into the plain paper, no people, no text, no border.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154512_811f08c8-379e-41c9-9b8f-3e20320bfed1.png",
+    "status": "completed"
+  }
+]

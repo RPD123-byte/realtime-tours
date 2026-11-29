@@ -1,0 +1,1 @@
+../../ghibli/v1-rig/boy.js

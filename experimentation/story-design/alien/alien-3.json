@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T20:13:26.664419Z",
+    "display_name": "GPT Image 2.6",
+    "id": "722dd9f9-3af4-4a99-8ae1-571a1f76f5d2",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_201326_722dd9f9-3af4-4a99-8ae1-571a1f76f5d2_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character costume sheet: the SAME original alien character shown four times in one row, evenly spaced, same scale, full body, each standing in front of its own large flat pale butter-yellow circle (#FCEFA1, like a sun) on a clean white background, no text, no labels. Art style of early-2000s Disney 2D feature animation in the spirit of Lilo & Stitch: chunky rounded appealing shapes, soft hand-drawn coloured line art, cel shading with one soft shadow tone and a rim of light, a subtle watercolour texture, big glossy expressive eyes with bright highlights, lively squash-and-stretch poses full of personality. Not flat vector, not a preschool cartoon. The character is happy, cute and endlessly curious, a small alien tourist visiting Earth. Its body colour must stand out clearly against the pale yellow circle. It must NOT resemble Stitch: no koala shape, no huge bat ears, not blue. The four costumes, left to right, each with a different curious pose: (1) explorer-tourist: a little khaki bucket hat, a camera on a strap round its neck, a tiny backpack, holding a crumpled map up close; (2) Copenhagen: a yellow rain jacket and a small bicycle helmet, holding a cinnamon pastry and sniffing it in wonder; (3) New York: a green foam Statue of Liberty crown, holding a big soft pretzel, pointing up at something amazing; (4) Paris: a red beret and a navy-and-white striped top, a baguette under one arm, peering at it curiously. The character: \"Moss\": a small round fluffy teal-green alien (#3FB8A6) with soft fur, two big feathery moth-like antennae that fan out above its head, huge sparkling eyes, a tiny pink nose, four small arms (two big, two small), and a fluffy round tail.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_201326_722dd9f9-3af4-4a99-8ae1-571a1f76f5d2.png",
+    "status": "completed"
+  }
+]

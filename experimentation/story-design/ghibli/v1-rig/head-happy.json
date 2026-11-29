@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-29T10:29:46.085838Z",
+    "display_name": "GPT Image 2.6",
+    "id": "4ffbeaa4-9189-4d1e-b0c9-b77a82af1fa1",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102946_4ffbeaa4-9189-4d1e-b0c9-b77a82af1fa1_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "10288e39-739e-4670-af84-85cde30a015b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/10288e39-739e-4670-af84-85cde30a015b.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Redraw this exact image, identical in every way: the same boy head in exact side profile facing right, the same size and position in the frame, the same wild hair (every tuft in the same place), the same ear, nose, chin, neck and outline, the same hand-drawn Studio Ghibli 2D style and colours, the same pure white background. ONLY the face expression changes: he is lifted up and delighted: his eye is squeezed shut into a happy upward arch, his mouth open in a big laugh. Nothing else changes. Pure white background, no glow halo outside the eye, no text.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_102946_4ffbeaa4-9189-4d1e-b0c9-b77a82af1fa1.png",
+    "status": "completed"
+  }
+]

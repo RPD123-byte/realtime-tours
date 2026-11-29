@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T20:27:49.541075Z",
+    "display_name": "GPT Image 2.6",
+    "id": "b8d0c756-1749-4773-8e28-54a656cad9ee",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_202749_b8d0c756-1749-4773-8e28-54a656cad9ee_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character costume sheet on a plain white background: the SAME original alien character shown four times in one row, evenly spaced, same scale, full body. No text, no labels, no background shapes. DRAWING STYLE: the official character-model-sheet look of Disney's Lilo & Stitch (2002): crisp bold black ink outlines with tapered varying line weight, flat cel colours, exactly one hard-edged darker shadow shape per colour, no gradients, no texture, no painterly rendering. Very simple, iconic design with only three colours plus black and white, huge glossy black eyes with a white highlight. The character is a happy, cute, endlessly curious little alien tourist visiting Earth. Its body plan must be completely its own: NOT a chunky Stitch-like biped, not a koala, no bat ears. Give it a distinct personality that shows in every pose and expression, and vary the expressions (awe, delight, sniffing, giggling, wide-eyed wonder), not the same open grin each time. Four costumes, left to right: (1) tourist: tiny bucket hat and a camera; (2) Copenhagen: a yellow rain jacket; (3) the Wild West: a cowboy hat and a sheriff star; (4) London: a bowler hat and an umbrella. THE CHARACTER \"Spark\": a five-pointed star-shaped alien, warm coral-red (#FF6B5B) with a pale peach centre, its face in the middle of the star; it walks on its two lower points, waves with its two side points, and the top point flops like a little cowlick. Very flexible and bendy, cheerful and a bit of a show-off, striking a different pose in each costume.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_202749_b8d0c756-1749-4773-8e28-54a656cad9ee.png",
+    "status": "completed"
+  }
+]

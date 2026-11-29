@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T20:41:36.116891Z",
+    "display_name": "GPT Image 2.6",
+    "id": "49d9344a-826f-4590-9d68-c4f219b95c31",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_204136_49d9344a-826f-4590-9d68-c4f219b95c31_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Professional character model sheet for an animated feature, on a plain white background, no text, no labels. One original character shown nine times at the same scale, arranged in two tidy rows. Top row: front view standing, three-quarter view standing, side view walking mid-stride on its two hind legs, and riding a small bicycle with its feet on the pedals and hands on the handlebars. Bottom row: five head-and-shoulder expressions: sniffing something with eyes closed in bliss, wide-eyed wonder, giggling, pointing excitedly at something off to the side, and a sad droopy pout. DRAWING STYLE: the official 2D character model sheets of Disney's Lilo & Stitch (2002): crisp bold black ink outlines with tapered varying line weight, flat cel colours, one hard-edged darker shadow shape per colour, no gradients, no texture, no painterly rendering. DESIGN QUALITY: designed with the craft of Pixar's Monsters, Inc. creatures: a strong, simple, instantly readable silhouette built from one dominant shape, appealing proportions, a few specific memorable details rather than many, a body that clearly works for walking and cycling, and a personality you can read from the shapes alone. Only three main colours plus black and white. The character is a small, very cute, happy and endlessly curious pig-like ALIEN tourist visiting Earth; it explores by sniffing everything with its snout. It must read as an alien first and a pig second, and must not resemble Stitch. THE CHARACTER: \"Truffle\": a chubby round piglet-alien, seafoam-mint skin (#6FD3B8) with a scattering of darker teal spots across its back like an old-spot pig, a big round soft-pink snout disc (#F7A1B5) that wiggles, two floppy ears that end in small glowing pink bulbs like antennae, a corkscrew curly tail with a glowing tip, huge glossy eyes, and little two-toed hoof hands and feet. Gentle, delighted, a happy snuffler.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_204136_49d9344a-826f-4590-9d68-c4f219b95c31.png",
+    "status": "completed"
+  }
+]

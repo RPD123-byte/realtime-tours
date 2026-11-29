@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T17:41:11.158279Z",
+    "display_name": "GPT Image 2.6",
+    "id": "35cb442d-1164-4130-b6e2-5844e75877dc",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_174111_35cb442d-1164-4130-b6e2-5844e75877dc_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character pose sheet on a pure white background, five poses of the SAME character in one row, evenly spaced, same scale, nothing overlapping, no text, no ground shadows: (1) standing still, (2) walking mid-stride, (3) jumping for joy with both feet off the ground and arms up, (4) standing dejected, head bowed looking down at her feet, shoulders slumped, (5) riding a small ink-coloured bicycle with round wheels. The character: a small girl about six years old, flat vector illustration in a minimal modern app style like Duolingo or Headspace: simple rounded geometric shapes, no outlines, no texture, no gradients, no shading except one flat darker tone. Palette strictly: ink #1C1B19 for hair (short round bob with a fringe) and tights, warm orange #F08A24 rain coat, soft butter yellow #FCEFA1 rubber boots, warm peach skin #F2C4A0, tiny dot eyes in ink, small rosy cheek. Big head, short body, very cute and charming, confident clean silhouette that reads at 40 pixels tall. Side view facing right. No white anywhere on the character.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_174111_35cb442d-1164-4130-b6e2-5844e75877dc.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T19:38:29.582056Z",
+    "display_name": "GPT Image 2.6",
+    "id": "9ee76fd2-4249-4509-8aec-813bd5455811",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_193829_9ee76fd2-4249-4509-8aec-813bd5455811_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character pose sheet on a pure white background, six poses of the SAME character in one row, evenly spaced, same scale, nothing overlapping, no text, no ground shadows: (1) standing tall on its hind legs in the classic meerkat sentry pose, paws held at its chest, alert, (2) walking on all fours mid-stride with the tail up, (3) jumping for joy with all feet off the ground, (4) sitting dejected, head bowed, ears and tail drooping, (5) riding a small ink-black bicycle with round wheels, paws on the handlebars, (6) standing on hind legs peering through binoculars. The character: a small, very cute meerkat explorer with natural meerkat colouring: sandy tan-brown fur #C9A47A with a lighter cream belly and face #EBD7B5, the characteristic dark brown eye patches #4A3426 around tiny shining ink eyes, small dark ears, a dark tail tip, a little dark nose. Big head, small body, long thin tail, expressive and charming. Flat illustration in the spirit of a two-colour risograph print: simple confident rounded shapes, no outlines, flat colour with a fine black halftone dot texture only on shaded areas, slight print misregistration. A distinctive silhouette that reads instantly at 40 pixels tall. Side view facing right. No white on the character. Her explorer gear is mostly warm yellow (#F5C842 sunflower and #FCEFA1 butter) with a few accents in a soft light blue #9CC7E8, plus ink #1C1B19 for straps and small details.  Gear: a round yellow pith helmet (safari explorer helmet) with a light blue band, a little too big for her; a yellow sash across the chest with small round light blue merit badges; a small yellow satchel at the hip with a folded light blue map poking out; a brass-yellow compass on a cord round her neck; ink binoculars.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_193829_9ee76fd2-4249-4509-8aec-813bd5455811.png",
+    "status": "completed"
+  }
+]

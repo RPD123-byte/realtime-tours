@@ -1,0 +1,316 @@
+<title>Storybook Readers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: two styles rendered from one marked-up story, each as two live phones on a quiet table. Paper look by choice. */
+:root{
+  --table:#ECEAE4; --tInk:#2A2824; --tMuted:#6B675F;
+  --paper:#FFFEFA; --ink:#33291F; --read:#A89C8D; --rose:#B4606C; --roseDeep:#8E4552; --sepia:#8C7A66; --path:rgba(140,122,102,.6);
+  --body:"Libre Caslon Text",Georgia,"Times New Roman",serif; --disp:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--table);color:var(--tInk);font:15px/1.45 var(--ui)}
+.page{max-width:1280px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:60px}
+.intro h1{font:400 46px/1 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+.intro p{margin:0;max-width:64ch;color:var(--tMuted);font-size:16px}
+.speed{display:inline-flex;margin-top:18px;background:#DEDAD2;border-radius:999px;padding:3px;gap:2px}
+.speed button{border:0;background:none;font:600 14px var(--ui);color:var(--tInk);padding:8px 16px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.speed button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.speed small{font-weight:400;color:var(--tMuted)}
+.dir{display:flex;flex-direction:column;gap:22px}
+.dir-head h2{margin:0 0 4px;font:600 24px/1.15 var(--ui);letter-spacing:-.02em}
+.dir-head p{margin:0;color:var(--tMuted);max-width:72ch}
+.phones{display:flex;flex-wrap:wrap;gap:40px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{max-width:360px;text-align:center;color:var(--tMuted);font-size:14px}
+figcaption b{color:var(--tInk)}
+.spec{background:#F6F4EF;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 32px}
+.spec h3{margin:0 0 6px;font:600 15px var(--ui)}
+.spec p{margin:0 0 10px;color:var(--tMuted)}
+.spec pre{margin:0;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border-radius:12px;padding:14px 16px;white-space:pre-wrap;overflow-x:auto;color:#3d3a34}
+.spec mark{background:#F7E3E6;color:var(--roseDeep);border-radius:3px;padding:0 2px}
+
+/* device */
+.phone{width:393px;max-width:100%;height:852px;border-radius:58px;padding:11px;background:#121212;box-shadow:0 40px 80px -34px rgba(30,25,20,.45),0 0 0 1.5px #3b3b3b inset}
+.screen{position:relative;width:100%;height:100%;border-radius:47px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:30}
+.status{position:absolute;inset:0 0 auto;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font:600 16px var(--ui);z-index:29;pointer-events:none;color:#111}
+.status .r{display:flex;gap:6px;align-items:center}
+.status .bat{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.status .bat::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1.5px}
+.status .bars{display:flex;gap:2px;align-items:flex-end}.status .bars i{width:3px;background:currentColor;border-radius:1px}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:#111;z-index:30}
+.topfade{position:absolute;inset:0 0 auto;height:104px;z-index:7;pointer-events:none;background:linear-gradient(var(--paper) 58%,rgba(255,254,250,0))}
+.glass{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 .5px rgba(255,255,255,.9) inset,0 8px 22px -12px rgba(40,30,20,.35)}
+.nav{position:absolute;top:56px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:8}
+.gbtn{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;color:#1B1A18;cursor:pointer}
+.gbtn svg{width:19px;height:19px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #3B5BDB;outline-offset:3px}
+.scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding:108px 28px 140px}
+.scroll::-webkit-scrollbar{display:none}
+
+/* story text */
+.title{font:400 40px/1.05 var(--disp);text-align:center;margin:6px 0 26px;text-wrap:balance;letter-spacing:-.005em}
+.story p{margin:0 0 16px;font:400 18.5px/31px var(--body);text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+.story .read{color:var(--read)}
+.story .s.on{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.em{margin:20px 0 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.em q{quotes:none;font:italic 400 23px/34px var(--body);text-align:center;text-wrap:balance;color:#2A2119}
+.em .orn{height:19px;width:auto;opacity:.95}
+.story .read + .em q,.em.read q{color:var(--read)}
+.pl{border:0;background:none;padding:0 0 1px;cursor:pointer;font:700 .78em/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--roseDeep);border-bottom:1px dotted var(--rose)}
+.read .pl{color:#B99AA0}
+
+/* street view (drag to look) */
+.sv{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#d9d6cf}
+.sv.drag{cursor:grabbing}
+.sv img{position:absolute;left:0;top:0;height:var(--H);width:auto;max-width:none;pointer-events:none;transform:translateX(var(--x,0px));will-change:transform}
+.sv .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:600 12px var(--ui);color:#fff;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
+.sv.moved .hint{opacity:0}
+
+/* style 1: paintings that turn into windows */
+.vig{position:relative;display:block;margin:4px -10px 2px;border:0;background:none;padding:0;cursor:pointer;width:calc(100% + 20px);height:262px}
+.vig .paint{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vig .paint img{max-height:100%;max-width:100%}
+.vig .win{position:absolute;left:50%;bottom:6px;width:252px;height:244px;transform:translateX(-50%) scale(.94);opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vig.real .paint{opacity:0;transform:scale(1.04)}
+.vig.real .win{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.arch{position:absolute;inset:0;border-radius:126px 126px 10px 10px;box-shadow:0 0 0 1px var(--sepia),0 0 0 5px var(--paper),0 0 0 6px rgba(140,122,102,.5)}
+.arch .sv{--H:244px;position:absolute;inset:0;border-radius:inherit}
+.wcap{font:italic 400 14.5px/1.35 var(--body);color:var(--sepia);text-align:center;margin:12px 0 16px;text-wrap:balance}
+.wcap b{font:700 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--roseDeep);margin-right:6px}
+.slot{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.slot.open{grid-template-rows:1fr}
+.slot > div{min-height:0;overflow:hidden}
+.slot .inner{padding:8px 0 2px;display:flex;flex-direction:column;align-items:center}
+.slot .arch{position:relative;width:220px;height:196px}
+.slot .arch .sv{--H:196px}
+
+/* style 2: big text, picture-words */
+.S2 .scroll{padding:106px 24px 140px}
+.S2 .title{font-size:44px;margin-bottom:18px}
+.S2 .story p{font-size:25px;line-height:44px;hyphens:manual;-webkit-hyphens:manual}
+.S2 .em q{font-size:28px;line-height:40px}
+.stk{height:1.5em;width:auto;vertical-align:-.38em;margin:0 .06em}
+.mv{display:inline-block;position:relative;width:124px;height:66px;border-radius:14px;vertical-align:middle;margin:-4px 3px 0;box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.5px rgba(140,122,102,.45),0 6px 14px -8px rgba(40,30,20,.5);cursor:pointer}
+.mv .sv{--H:94px;position:absolute;inset:0;border-radius:inherit}
+.mv .d{position:absolute;left:5px;bottom:5px;font:700 10.5px/1 var(--ui);color:var(--ink);background:rgba(255,255,255,.92);padding:3px 5px;border-radius:5px;pointer-events:none;letter-spacing:.01em}
+.read .mv{opacity:.55}
+.read .stk{opacity:.5}
+.toppaint{display:flex;justify-content:center;margin:-6px 0 6px}
+.toppaint img{height:150px;width:auto}
+/* lightbox for an opened picture-word */
+.lb{position:absolute;inset:0;z-index:20;display:none}
+.lb.on{display:block}
+.lb .dim{position:absolute;inset:0;background:rgba(40,30,22,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.lb .card{position:absolute;left:14px;right:14px;top:190px;background:var(--paper);border-radius:30px;padding:10px 10px 18px;box-shadow:0 30px 60px -20px rgba(40,30,20,.5);transform-origin:0 0}
+.lb .card .sv{--H:300px;height:300px;border-radius:22px}
+.lb .card h4{margin:14px 10px 2px;font:400 30px/1.1 var(--disp)}
+.lb .card .meta{margin:0 10px;font:italic 400 16px var(--body);color:var(--sepia)}
+.lb .card .meta b{font:700 12px var(--ui);color:var(--roseDeep);letter-spacing:.02em;font-style:normal;margin-right:6px}
+.lb .close{position:absolute;top:20px;right:20px;z-index:2}
+
+/* walking girl = progress through the whole block's story */
+.walk{position:absolute;left:0;right:0;bottom:0;height:112px;z-index:9;background:linear-gradient(rgba(255,254,250,0),var(--paper) 42%)}
+.walk .path{position:absolute;left:66px;right:26px;bottom:40px;height:1px;background:repeating-linear-gradient(90deg,var(--path) 0 3px,transparent 3px 7px)}
+.walk .done{position:absolute;left:66px;bottom:40px;height:1.5px;background:var(--sepia);border-radius:1px;transition:width 1.2s linear}
+.walk .girl{position:absolute;bottom:38px;height:46px;width:auto;transform:translateX(-50%);transition:left 1.2s linear;pointer-events:none}
+.walk .girl.bike{height:48px}
+.walk .end{position:absolute;right:16px;bottom:36px;height:18px;width:auto;opacity:.9}
+.walk .pp{position:absolute;left:20px;bottom:24px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(140,122,102,.55);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.walk .left{position:absolute;left:66px;bottom:16px;font:italic 400 13px var(--body);color:var(--sepia)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:440px){.phone{height:auto;aspect-ratio:393/852;padding:8px;border-radius:50px}.screen{border-radius:42px}}
+</style>
+
+<div class="page" lang="en">
+<div class="intro">
+  <h1>Storybook readers</h1>
+  <p>The block's story reads as one continuous tale. Lines the writer wants to land are lifted out and centred. A small girl walks along the bottom as the story plays, and gets on her bicycle when you're moving fast. Every street view is the real Apple Look Around image; drag it to look around.</p>
+  <div class="speed" role="group" aria-label="Simulated speed"><button data-speed="walk" aria-pressed="false">Walking <small>4 km/h</small></button><button data-speed="bike" aria-pressed="false">Cycling <small>15 km/h</small></button><button data-speed="mixed" aria-pressed="true">As shown</button></div>
+</div>
+
+<section class="dir">
+  <div class="dir-head"><h2>1 · Storybook</h2><p>Caslon set like an old fairy tale. Each place appears as a painting; tap it to turn it into an arched window onto the real street. Names in small capitals open a smaller window under their line.</p></div>
+  <div class="phones">
+    <figure><div class="phone" data-screen="s1a"></div><figcaption><b>Reading.</b> The girl walks the path as the story plays; the line in progress is underlined.</figcaption></figure>
+    <figure><div class="phone" data-screen="s1b"></div><figcaption><b>Further along, on a bike.</b> The Tycho painting has been tapped into its window. Tap the observatory's name to open another.</figcaption></figure>
+  </div>
+</section>
+
+<section class="dir">
+  <div class="dir-head"><h2>2 · Picture words</h2><p>Bigger text, with small things set right into the sentence: tiny street views you can drag in place, and little painted pictures. Tap a street view and it opens up.</p></div>
+  <div class="phones">
+    <figure><div class="phone" data-screen="s2a"></div><figcaption><b>Reading.</b> Place names carry a small live street view with its distance. Drag inside it to look around without leaving the line.</figcaption></figure>
+    <figure><div class="phone" data-screen="s2b"></div><figcaption><b>Opened.</b> Tapping the Palm House view grows it out of the sentence into a full-size view. Tap outside to put it back.</figcaption></figure>
+  </div>
+</section>
+
+<section class="spec">
+  <div><h3>What the story writer marks</h3><p>The generator returns plain text with a few tags the app parses. Both styles above are rendered by this page from exactly this kind of text.</p>
+<pre>Inside the <mark>[[place:palm|Palmehuset]]</mark>, narrow cast-iron
+spiral stairs climb to a gallery near the roof.
+<mark>==From there you look down on the canopy
+instead of up at it.==</mark>
+There is a <mark>[[pic:frond]]</mark> palm from 1824 in here.</pre></div>
+  <div><h3>Tags</h3>
+    <p><b>==…==</b> a line to lift out and centre. The writer uses it once or twice a page, for the lines that should land.</p>
+    <p><b>[[place:id|Name]]</b> a place from the block's list. Small capitals in Storybook, a little street view in Picture words.</p>
+    <p><b>[[pic:id]]</b> a picture word, chosen from a fixed set of painted stickers made once for the app. Ignored in Storybook.</p>
+    <p>The paintings of each place are made once per place when the block is prepared, never on the walk.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLACES={
+  palm:{name:'Palm House',dist:'60 m',paces:'sixty paces ahead',la:'la-palm.jpg',paint:'palm.webp',start:.42},
+  tycho:{name:'Tycho Brahe',dist:'40 m',paces:'forty paces ahead',la:'la-tycho.jpg',paint:'tycho.webp',start:.16},
+  observatory:{name:'Østervold Observatory',dist:'120 m',paces:'a short walk up the rampart',la:'la-observatory.jpg',start:.45},
+  botanic:{name:'Botanical Garden',dist:'210 m',paces:'two hundred paces back',la:'la-botanic.jpg',start:.5},
+};
+const PICS={frond:'o-frond.webp',star:'o-star.webp',sextant:'o-sextant.webp',sparrow:'o-sparrow.webp',acorn:'o-acorn.webp',dome:'o-dome.webp',fern:'o-fern.webp',meteor:'meteorite.webp'};
+
+// The story, as the writer would return it (one continuous text; paintings sit between paragraphs).
+const OPENING=[
+  {p:["Right here stands a glasshouse from 1874, the [[place:palm|Palmehuset]], and beside it a statue of [[place:tycho|Tycho Brahe]] at the [[place:observatory|Østervold Observatory]].","Look through the glass for [[pic:frond]] palms pressed against the roof, then up at the observatory, where Copenhagen once read the [[pic:star]] sky."]},
+  {p:["The glasshouses were a brewer's gift.","J. C. Jacobsen, who founded Carlsberg, paid for the whole of it and watched it rise from 1872 to 1874, modelled on the Crystal Palace in London."]},
+  {paint:'palm'},
+  {p:["Inside the [[place:palm|Palmehuset]], narrow cast-iron spiral stairs climb to a gallery near the roof.","==From there you look down on the canopy instead of up at it.==","There is a [[pic:frond]] palm from 1824 in here, and cycads more than a hundred years old.","Carlsberg money, turned into a tropical forest under glass."]},
+  {p:["Not every tree here is young.","A bald cypress planted in 1806 was dug up and moved here when it was about sixty years old."]}
+];
+const LATER=[
+  {paint:'tycho',real:true},
+  {p:["The statue ties this spot to his lost observatories on the island of Hven, and to the Round Tower.","==Brahe is the reason there is an observatory on this ground at all.==","Now look up at the [[place:observatory|observatory]] behind him.","It opened in 1861 on the old ramparts, and its foundations swallowed a third of all the bricks in the complex."]},
+  {p:["Great astronomers ran the place.","D'Arrest catalogued 1,942 nebulae, and Strömgren showed that hydrogen is the commonest element inside [[pic:star]] stars."]}
+];
+const OPENING2=[
+  {toppaint:'palm'},
+  {p:["Right here stands a glasshouse from 1874, the [[place:palm|Palmehuset]], and beside it a statue of [[place:tycho|Tycho Brahe]].","Look through the glass for [[pic:frond]] palms pressed against the roof.","==Then look up, where Copenhagen once read the [[pic:star]] sky.=="]},
+  {p:["The glasshouses were a brewer's gift, paid for by the man who founded Carlsberg."]}
+];
+const LATER2=[
+  {p:["Inside the [[place:palm|Palmehuset]], narrow cast-iron stairs climb to a gallery near the roof.","==From there you look down on the canopy instead of up at it.==","There is a [[pic:frond]] palm from 1824 in here.","Carlsberg money, turned into a forest under glass."]}
+];
+
+const SCREENS={
+  s1a:{style:1,title:"The Glass Garden",blocks:OPENING,readUntil:2,now:[3,0],girl:'walk',prog:22,left:'14 min to go'},
+  s1b:{style:1,blocks:LATER,readUntil:0,now:[1,0],girl:'bike',prog:61,left:'6 min to go'},
+  s2a:{style:2,title:"The Glass Garden",blocks:OPENING2,readUntil:0,now:[1,0],girl:'walk',prog:10,left:'15 min to go'},
+  s2b:{style:2,blocks:LATER2,readUntil:0,now:[0,1],girl:'bike',prog:30,left:'12 min to go',open:'palm'},
+};
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// parse one sentence's inline tags for a style
+function inline(text,style){
+  return esc(text).replace(/\[\[place:(\w+)\|([^\]]+)\]\]/g,(m,id,label)=>{
+    const P=PLACES[id];
+    if(style===1) return `<button class="pl" data-place="${id}" aria-expanded="false">${label}</button>`;
+    return `${label} <span class="mv" data-open="${id}" role="button" tabindex="0" aria-label="Street view of ${P.name}, ${P.dist}"><span class="sv" data-src="${P.la}" data-start="${P.start}"><img alt=""></span><span class="d">${P.dist}</span></span>`;
+  }).replace(/\[\[pic:(\w+)\]\]\s?/g,(m,id)=> style===2&&PICS[id]?`<img class="stk" src="${PICS[id]}" alt=""> `:'');
+}
+function renderStory(cfg){
+  let html='',si=0;
+  cfg.blocks.forEach((b,bi)=>{
+    const read=bi<cfg.readUntil?' read':'';
+    if(b.paint){const P=PLACES[b.paint];
+      html+=`<button class="vig${b.real?' real':''}" data-vig><span class="paint"><img src="${P.paint}" alt="Painting of the ${P.name}"></span><span class="win"><span class="arch"><span class="sv" data-src="${P.la}" data-start="${P.start}"><img alt="Apple Look Around view of the ${P.name}"><span class="hint">↔ Drag to look about</span></span></span></span></button><div class="wcap" data-name="${P.name}" data-paces="${P.paces}"></div>`;return;}
+    if(b.toppaint){html+=`<div class="toppaint"><img src="${PLACES[b.toppaint].paint}" alt="Painting of the ${PLACES[b.toppaint].name}"></div>`;return;}
+    let buf=[],slots='';
+    const flush=()=>{if(buf.length){html+=`<p class="${read.trim()}">${buf.join(' ')}</p>`;buf=[];}};
+    b.p.forEach((s,k)=>{
+      const nowCls=(bi===cfg.now[0]&&k===cfg.now[1])?' on':'';
+      const id=`data-si="${bi}-${k}"`;
+      const m=s.match(/^==(.*)==$/);
+      if(m){flush();html+=`<div class="em${read}"><img class="orn" src="o-frond.webp" alt=""><q class="s${nowCls}" ${id}>${inline(m[1],cfg.style)}</q><img class="orn" src="o-sparrow.webp" alt=""></div>`;}
+      else buf.push(`<span class="s${nowCls}" ${id}>${inline(s,cfg.style)}</span>`);
+      if(cfg.style===1) (s.match(/\[\[place:(\w+)/g)||[]).forEach(t=>{const id2=t.split(':')[1];if(!slots.includes(`data-slot="${id2}"`)){const P=PLACES[id2];slots+=`<div class="slot" data-slot="${id2}"><div><div class="inner"><span class="arch"><span class="sv" data-src="${P.la}" data-start="${P.start}"><img alt="Apple Look Around view of ${P.name}"><span class="hint">↔ Drag to look about</span></span></span><div class="wcap"><b>${P.name}</b>${P.paces}</div></div></div></div>`;}});
+    });
+    flush(); html+=slots;
+  });
+  return html;
+}
+const statusHTML=`<div class="island"></div><div class="status"><span>9:41</span><span class="r"><span class="bars"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span><span class="bat"></span></span></div><div class="topfade"></div>
+<div class="nav"><button class="gbtn glass" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gbtn glass" aria-label="Text size"><svg viewBox="0 0 24 24" fill="currentColor"><text x="1" y="18" font-family="Georgia" font-size="16">A</text><text x="12.5" y="18" font-family="Georgia" font-size="11">a</text></svg></button></div>`;
+const PAUSE='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>';
+const PLAY='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1v10l8.5-5z"/></svg>';
+
+// street view: drag to pan a wide Look Around snapshot, with a little glide
+function initSV(sv){
+  const img=sv.querySelector('img'); img.src=sv.dataset.src;
+  let x=0,min=0,start=+(sv.dataset.start||.5),v=0,last=0,lt=0,down=false,raf=0,sx=0;
+  const set=nx=>{x=Math.max(min,Math.min(0,nx));sv.style.setProperty('--x',x+'px');};
+  const measure=()=>{const H=parseFloat(getComputedStyle(sv).getPropertyValue('--H'))||200;const w=img.naturalWidth?img.naturalWidth*H/img.naturalHeight:H*3;min=Math.min(0,sv.clientWidth-w);};
+  sv._center=()=>{measure();set(min*start);};
+  img.complete&&img.naturalWidth?sv._center():img.addEventListener('load',sv._center);
+  sv.addEventListener('pointerdown',e=>{down=true;sx=last=e.clientX;lt=performance.now();v=0;cancelAnimationFrame(raf);measure();sv.classList.add('drag');sv.setPointerCapture(e.pointerId);sv._dragged=false;e.stopPropagation();});
+  sv.addEventListener('pointermove',e=>{if(!down)return;const t=performance.now(),dx=e.clientX-last;v=dx/Math.max(1,t-lt);last=e.clientX;lt=t;set(x+dx);if(Math.abs(e.clientX-sx)>4){sv._dragged=true;sv.classList.add('moved');}});
+  const up=()=>{if(!down)return;down=false;sv.classList.remove('drag');if(reduce)return;const step=()=>{v*=.93;set(x+v*16);if(Math.abs(v)>.02)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+}
+
+let speedMode='mixed';
+const screens=[];
+document.querySelectorAll('[data-screen]').forEach(ph=>{
+  const key=ph.dataset.screen,cfg=SCREENS[key];
+  ph.innerHTML=`<div class="screen ${cfg.style===2?'S2':'S1'}">${statusHTML}<div class="scroll"><div class="story">${cfg.title?`<h3 class="title">${cfg.title}</h3>`:''}${renderStory(cfg)}</div></div>
+   <div class="walk"><button class="pp" aria-label="Pause"></button><div class="path"></div><div class="done"></div><img class="end" src="o-toadstool.webp" alt=""><img class="girl" alt="The girl moving along the path, showing how far the story has played"><span class="left">${cfg.left}</span></div>
+   ${cfg.style===2?'<div class="lb"><div class="dim"></div><div class="card"><button class="gbtn glass close" aria-label="Close street view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sv"><img alt=""><span class="hint">↔ Drag to look around</span></div><h4></h4><p class="meta"></p></div></div>':''}
+   <div class="homeind"></div></div>`;
+  const scr=ph.querySelector('.screen');
+  scr.querySelectorAll('.sv[data-src]').forEach(initSV);
+
+  // style 1: paintings <-> windows, names open windows under their paragraph
+  scr.querySelectorAll('[data-vig]').forEach(v=>{
+    const cap=v.nextElementSibling;
+    const sync=()=>{const real=v.classList.contains('real');cap.innerHTML=`<b>${cap.dataset.name}</b>${cap.dataset.paces}<br>${real?'tap for the painting':'tap to see it today'}`;v.setAttribute('aria-label',real?`Show the painting of ${cap.dataset.name}`:`Show ${cap.dataset.name} as it is today`);if(real)setTimeout(()=>v.querySelector('.sv')._center(),30);};
+    v.addEventListener('click',e=>{const sv=v.querySelector('.sv');if(sv._dragged){sv._dragged=false;return;}if(v.classList.contains('real')&&e.target.closest('.sv'))return;v.classList.toggle('real');sync();});
+    sync();
+  });
+  scr.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>{
+    const slot=b.closest('p,.em').parentElement.querySelector(`[data-slot="${b.dataset.place}"]`)||scr.querySelector(`[data-slot="${b.dataset.place}"]`);if(!slot)return;
+    const open=!slot.classList.contains('open');slot.classList.toggle('open',open);
+    scr.querySelectorAll(`.pl[data-place="${b.dataset.place}"]`).forEach(x=>x.setAttribute('aria-expanded',open));
+    if(open)setTimeout(()=>slot.querySelector('.sv')._center(),40);
+  }));
+
+  // style 2: a picture-word grows into a full view
+  const lb=scr.querySelector('.lb');
+  if(lb){
+    const card=lb.querySelector('.card'),lsv=card.querySelector('.sv');let from=null;
+    const openLB=(id,el,animate=true)=>{const P=PLACES[id];lsv.dataset.src=P.la;lsv.dataset.start=P.start;if(!lsv._init){initSV(lsv);lsv._init=1;}else{lsv.querySelector('img').src=P.la;}
+      card.querySelector('h4').textContent=P.name;card.querySelector('.meta').innerHTML=`<b>${P.dist}</b>${P.paces}`;lb.classList.add('on');lsv.classList.remove('moved');requestAnimationFrame(()=>lsv._center());
+      from=el;if(animate&&el&&!reduce){const a=el.getBoundingClientRect(),c=card.getBoundingClientRect(),s=a.width/c.width;
+        card.animate([{transform:`translate(${a.left-c.left}px,${a.top-c.top}px) scale(${s})`,opacity:.6},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
+        lb.querySelector('.dim').animate([{opacity:0},{opacity:1}],{duration:300});}};
+    const closeLB=()=>{if(from&&!reduce){const a=from.getBoundingClientRect(),c=card.getBoundingClientRect(),s=a.width/c.width;
+        card.animate([{transform:'none',opacity:1},{transform:`translate(${a.left-c.left}px,${a.top-c.top}px) scale(${s})`,opacity:.4}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>lb.classList.remove('on');}else lb.classList.remove('on');};
+    lb.querySelector('.dim').addEventListener('click',closeLB);lb.querySelector('.close').addEventListener('click',closeLB);
+    scr.querySelectorAll('.mv').forEach(m=>{const go=()=>{const sv=m.querySelector('.sv');if(sv._dragged){sv._dragged=false;return;}openLB(m.dataset.open,m);};m.addEventListener('click',go);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+    if(cfg.open){const el=scr.querySelector(`.mv[data-open="${cfg.open}"]`);setTimeout(()=>openLB(cfg.open,el,false),60);}
+  }
+
+  // read-along + girl on the path
+  const ss=[...scr.querySelectorAll('.s')].filter(s=>!s.closest('.read'));
+  const girl=scr.querySelector('.girl'),done=scr.querySelector('.done'),pp=scr.querySelector('.pp');
+  let i=Math.max(0,ss.findIndex(s=>s.classList.contains('on'))),prog=cfg.prog,playing=!reduce,t=null;
+  const pathW=()=>scr.querySelector('.path').getBoundingClientRect().width||300;
+  const mode=()=>speedMode==='mixed'?cfg.girl:speedMode;
+  const paint=()=>{ss.forEach((s,k)=>s.classList.toggle('on',k===i));const px=66+pathW()*prog/100;girl.style.left=px+'px';done.style.width=(pathW()*prog/100)+'px';
+    const m=mode(),src=`girl-${m}${playing?'':'-still'}.webp`;if(!girl.src.endsWith(src))girl.src=src;girl.classList.toggle('bike',m==='bike');};
+  const tick=()=>{prog=prog>=94?6:prog+(mode()==='bike'?1.4:.7);if(prog%6<1.5)i=(i+1)%Math.max(1,ss.length);paint();};
+  const setP=p=>{playing=p;clearInterval(t);if(p)t=setInterval(tick,900);pp.innerHTML=p?PAUSE:PLAY;pp.setAttribute('aria-label',p?'Pause':'Play');paint();};
+  pp.addEventListener('click',()=>setP(!playing));
+  setP(playing);screens.push({paint});
+  // land the second screens a little into the text
+  if(key==='s1a'){const sc=scr.querySelector('.scroll');setTimeout(()=>{const v=scr.querySelector('[data-vig]');sc.scrollTop=Math.max(0,v.offsetTop-150);},50);}
+});
+document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>{speedMode=b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b));screens.forEach(s=>s.paint());}));
+addEventListener('resize',()=>document.querySelectorAll('.sv').forEach(s=>s._center&&s._center()));
+})();
+</script>

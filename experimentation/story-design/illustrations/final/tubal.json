@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-28T15:48:42.372919Z",
+    "display_name": "Nano Banana Pro",
+    "id": "97c1a69f-b399-4f98-8b66-c2c43d01a73f",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154842_97c1a69f-b399-4f98-8b66-c2c43d01a73f_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "a90ba18d-3da5-4d2b-9088-924b8d2450f7",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/a90ba18d-3da5-4d2b-9088-924b8d2450f7.jpg"
+        }
+      ],
+      "prompt": "Use the reference photo only for the real setting and architecture. Subject: a bronze statue of Tubal-Cain, the biblical first blacksmith, muscular, holding a hammer, on a granite base, in a garden. Two-colour risograph storybook illustration: fluorescent red and cobalt blue ink only on warm uncoated cream paper, fine confident ink linework with hatching, visible halftone grain and slight misregistration between the two inks, like a plate from a classic illustrated fairy-tale book. The subject alone, isolated as a vignette with soft irregular edges fading into plain paper, generous empty paper around it, no people, no text, no lettering, no border.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154842_97c1a69f-b399-4f98-8b66-c2c43d01a73f.png",
+    "status": "completed"
+  }
+]

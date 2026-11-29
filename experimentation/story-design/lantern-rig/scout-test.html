@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>scout test</title>
+<style>body{margin:0;background:#FAF8F4;font:13px system-ui}.row{display:flex;gap:6px;align-items:flex-end;padding:10px 10px 0;border-bottom:2px solid #1C1B19}svg{width:236px;height:300px;display:block}.small svg{width:47px;height:60px}.small{gap:40px;padding-left:40px}</style>
+<div class="row" id="r"></div><div class="row small" id="s"></div>
+<script src="scout.js"></script>
+<script>
+const modes=(location.hash.slice(1)||'stand,walk,bike,held,back,sit,sitBike').split(',');
+for(const row of ['r','s'])for(const m of modes){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');document.getElementById(row).appendChild(s);ScoutRig.create(s,{mode:m});}
+</script>

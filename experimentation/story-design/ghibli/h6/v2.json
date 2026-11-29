@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-29T10:13:51.807352Z",
+    "display_name": "GPT Image 2.6",
+    "id": "9b3e9536-8fe3-464c-8607-cc4bd498ede9",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_101351_9b3e9536-8fe3-464c-8607-cc4bd498ede9_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 1152,
+      "medias": [
+        {
+          "data": {
+            "id": "495d0b20-18ce-4186-8637-8f528bd7e97d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/495d0b20-18ce-4186-8637-8f528bd7e97d.png"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D character design sheet of ONE character: EXACTLY the small boy explorer in the reference image, in the same hand-drawn Studio Ghibli 2D style (confident soft linework, flat cel colours with gentle shadow shapes, a little painterly texture). Keep his design: small stocky boy, a cream pith helmet far too big for him, red neckerchief, cream shirt with rolled sleeves, khaki shorts, brown belt, green canteen, a brass compass on a chain, chunky wool socks and laced brown boots, big black binoculars. NEW: he is not a typical kid who likes exploring. He is OBSESSED with places, to a funny, slightly unhealthy degree, and you see it in his EYES: wide, intense, manic, a little unhinged, like a cartoon character who cannot stop. When he spots a cool place his pupils turn into glowing map destination pins (an upside-down teardrop location pin with a round hole, glowing red-orange with a white-hot core and a soft glow around it). His helmet is pushed up or tipped back so his eyes are always clearly visible. Funny and lovable, never horror, never creepy, never sinister. Each version below has the same boy but a DIFFERENT extra trait, pose and expression, so he reads as a specific weird little person, not a basic kid. Pure white background. No text, no words, no letters, no numbers anywhere. FIVE full-body versions in one row, all the same size, generous spacing, in this order: (1) THE CLAIMER: standing triumphantly on top of a park bench planting a tiny homemade flag on a stick, fist raised, chest puffed, glowing pin pupils blazing, mouth wide open in a victory yell; (2) THE STAMP ARM: both arms and one cheek covered in rubber-stamp marks from places he has been, holding a battered little passport booklet open, stamping his own forehead, cross-eyed with delight, glowing pin pupils; (3) THE BINOCULAR FRIEND: his binoculars have a little face drawn on them and he is whispering secrets to them, eyes darting sideways, glowing pin pupils, a conspiratorial grin, as if they are his best friend and partner in crime; (4) THE COUNTER: mid-stride counting his steps out loud on his fingers, a pen tally of thousands of marks scrawled up both forearms and legs, an ancient pedometer clipped to his belt, intense staring glowing pin pupils, lips moving; (5) THE TRANCE: arms limp at his sides, mouth hanging open, a tiny trickle of drool, swaying on the spot, both eyes fully taken over by big glowing pin symbols with rings of light pulsing out from them, a small rainbow of sparkles around his head, completely hypnotised by a place just out of frame.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261129_101351_9b3e9536-8fe3-464c-8607-cc4bd498ede9.png",
+    "status": "completed"
+  }
+]

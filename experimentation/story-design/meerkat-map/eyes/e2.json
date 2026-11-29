@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T22:02:50.957919Z",
+    "display_name": "GPT Image 2.6",
+    "id": "d08069c6-9525-4c98-aa58-b924249742d2",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_220250_d08069c6-9525-4c98-aa58-b924249742d2_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character design sheet: EIGHT head-and-shoulders portraits of the SAME original meerkat explorer character, in a neat grid of 4 columns and 2 rows in the order given, all the same size, facing slightly to the side in three-quarter view, on a pure white background. No text, no numbers, no labels. The meerkat: a real meerkat head shape (small rounded head, short pointed muzzle, small dark nose, small crescent ears set low on the sides), soft cream face, light dusting of whiskers. STYLE: hand-drawn 2D animated feature in the spirit of Studio Ghibli: soft confident ink linework, flat cel colours with one gentle shadow tone, painted fur edges. THE FEELING: it is so enchanted by the city it is exploring that it looks sweetly hypnotised: smitten, dreamy, dizzy with delight, like a cartoon character who has fallen in love with a place. ENDEARING AND HUGGABLE, warm and funny. Absolutely never creepy, never staring blankly, never zombie-like, no dark rings around the eyes, no wide hard target eyes. Soft rosy blush on the cheeks. Small gentle mouth. Each portrait is a clearly different take: In every portrait the eyes are big glossy round eyes with a soft spiral iris, a dark pupil and two white sparkle highlights, but each tries a DIFFERENT COLOUR SCHEME for the fur, its contour-line pattern and the spiral: 1) butter-yellow fur (#FCEFA1 to #F5C842) with soft orange contour lines and light-blue spiral irises. 2) natural tan meerkat fur, no pattern, yellow-and-orange spiral irises. 3) warm cream fur with light-blue contour lines and sunflower-yellow spiral irises. 4) terracotta fur with butter-yellow contour lines and teal spiral irises. 5) soft lavender fur with yellow contour lines and mint spiral irises. 6) sunflower-yellow fur with fine black ink contour lines like a screen print, coral spiral irises. 7) light sky-blue fur with yellow contour lines and coral-and-yellow spiral irises. 8) peach fur with mint contour lines and soft pastel rainbow spiral irises.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_220250_d08069c6-9525-4c98-aa58-b924249742d2.png",
+    "status": "completed"
+  }
+]

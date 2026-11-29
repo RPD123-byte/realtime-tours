@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T23:39:24.016043Z",
+    "display_name": "GPT Image 2.6",
+    "id": "de091405-9bde-47c9-9536-8064c3ca6213",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_233924_de091405-9bde-47c9-9536-8064c3ca6213_min.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "height": 576,
+      "medias": [
+        {
+          "data": {
+            "id": "1a4d4c25-6c36-427d-977e-ffcf9681817d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/1a4d4c25-6c36-427d-977e-ffcf9681817d_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D character model sheet of EXACTLY the girl in the reference image, in the same flat riso-print style: flat shapes, no outlines, soft halftone dot shading, a little print grain, simple round face in profile with a dot eye, rosy cheek and small smile, black bob with straight bangs, the same pointed sunflower-yellow hood with a pale butter-yellow pom-pom on its tip, black tights and black boots, the same pale cream paper lantern on a short dark stick. CHANGE HER OUTFIT: NO long coat, NO cape, NO scarf. She now wears a short sunflower-yellow hoodie (#F5C842, golden-amber halftone shading) that ends at her hips, with a ribbed darker-yellow hem and a yellow roll neck. On her back she carries a HUGE tall brown canvas hiking backpack (warm brown #8C5A32 with darker brown lid, a lighter brown front pocket, dark brown straps and small golden buckles) that runs from her shoulders all the way down to her calves, much taller than her body; its shoulder strap crosses the front of her shoulder. Small dark binoculars hang on a thin brown strap around her neck, resting on her chest. Only yellow, brown, black, skin and cream: no blue, no orange except the lantern glow. Pure white background. No text, no labels, no numbers. SHOW FIVE VIEWS in one row, all the same scale, all exact side profile facing RIGHT: 1) standing still holding the lantern out in front, 2) walking mid-stride, the binoculars bouncing, 3) lifted up in the air, very happy, kicking her feet, arm raised, 4) dejected, head hung down, eyes closed, small frown, slouched, 5) riding a small simple black bicycle, hands on the handlebars, the lantern hanging from the handlebar; because she is sitting, the huge backpack rides up and sticks out well ABOVE the top of her head.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "1k",
+      "width": 1344
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_233924_de091405-9bde-47c9-9536-8064c3ca6213.png",
+    "status": "completed"
+  }
+]

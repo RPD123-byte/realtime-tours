@@ -1,48 +1,50 @@
 import Constants from "expo-constants";
 import { Newsreader_400Regular, Newsreader_600SemiBold, useFonts } from "@expo-google-fonts/newsreader";
+import { LibreCaslonText_400Regular } from "@expo-google-fonts/libre-caslon-text";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useMemo, useState } from "react";
-import { AppState, Animated, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import type { GuidePlace } from "./shared/types";
-import { Blocks } from "./src/components/Blocks";
+import { useEffect, useState } from "react";
+import { AppState, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { DevSheet, TOP_BAR, TopBar } from "./src/components/Chrome";
 import { SunPlayer } from "./src/components/SunPlayer";
-import { PlaceSheet } from "./src/components/PlaceSheet";
+import { Waiting } from "./src/reader/Waiting";
 import { onFix, onPace, paceRates, resetSim, startGps, startSim, stopGps, stopSim } from "./src/lib/location";
-import { appStateChanged, initNarrator, narrateFor, setLevel, setRouteRequester, storyShown } from "./src/lib/narrator";
+import { appStateChanged, initNarrator, narrateFor, setLevel, setRouteRequester } from "./src/lib/narrator";
 import { levelFix, startLevel, stopLevel } from "./src/lib/levelSensor";
 import { recordDiagnostic } from "./src/lib/diagnostics";
 
 import { connect, disconnect, getState, handleFix, requestRoute, setFixSendMs, useStore } from "./src/lib/store";
-import { PROVIDER_LABEL } from "./src/lib/mapSource";
-import { C, F, S } from "./src/theme";
+import { C } from "./src/theme";
 setRouteRequester(requestRoute);
 
 const START_SIM = !!(Constants.expoConfig?.extra as any)?.startSim;
 
 export default function App() {
-  useFonts({ Newsreader_400Regular, Newsreader_600SemiBold }); // text falls back to the system face until it loads
+  // Nothing is drawn until the faces are in. Text laid out in the fallback face kept that layout after the real one
+  // arrived: the reader's street views sat where the narrower system text had put them (over the words), and some
+  // paragraphs stayed in the system face. If the fonts fail, the whole app uses the system face from the start.
+  const [fontsLoaded, fontError] = useFonts({ Newsreader_400Regular, Newsreader_600SemiBold, LibreCaslonText_400Regular });
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
-    <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <Main />
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <StatusBar style="dark" />
+        <Main />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
 function Main() {
-  const insets = useSafeAreaInsets();
   const [simOn, setSimOn] = useState(START_SIM);
   const [speed, setSpeed] = useState(3);
   const [dev, setDev] = useState(false);
-  const [open, setOpen] = useState<GuidePlace | null>(null);
   const [gpsError, setGpsError] = useState<string | null>(null);
 
   // whether there is a fix, not the fix itself: the page doesn't re-render as you move (only the map's dot does)
   const hasFix = useStore((s) => !!s.fix);
   const conn = useStore((s) => s.conn);
-  const tileId = useStore((s) => s.tileId);
   const info = useStore((s) => (s.tileId ? s.tiles[s.tileId] : undefined));
   const guide = info?.guide;
 
@@ -97,50 +99,20 @@ function Main() {
     return () => clearTimeout(t);
   }, [hasFix, simOn, slowFix]);
 
-  // fade the page in whenever the block or its guide version changes
-  const [fade] = useState(() => new Animated.Value(1)); // made once; a ref read during render broke the React rules
-  const version = `${tileId}:${guide?.draft}`;
-  useEffect(() => {
-    fade.setValue(0);
-    Animated.timing(fade, { toValue: 1, duration: 320, useNativeDriver: true }).start();
-  }, [version, fade]);
-
-  // the sun player: up while a story starts, tucked into a bar once you scroll
-  const [playerUp, setPlayerUp] = useState(true);
-  const placeNames = useMemo(() => guide?.places.map((p) => p.name) ?? [], [guide]);
-
-  // no status line while things work; only say so when the phone has lost the server
+  // no story yet: the reader's page says what it's waiting for (a location, this block's guide, the first place)
   const gpsProblem = simOn ? null : gpsError; // the simulator needs no location, so an old GPS error isn't shown
-  const status = guide && conn !== "open" ? "Offline · saved guide" : null;
+  const offline = conn !== "open";
+  const [title, body] = gpsProblem ? ["Location is off.", gpsProblem]
+    : !hasFix ? ["Finding where you are…", roughAcc ? `Your location is only accurate to about ${roughAcc} m so far. Open sky helps.`
+      : slowFix ? "Still no location from the phone. If this lasts, check Location Services for Realtime Tours in Settings." : null]
+    : !guide ? ["Reading up on this block…", offline ? "Reconnecting to your Mac. Saved blocks still work offline." : "Usually a few seconds."]
+    : ["Ready when you are.", `Start walking. Lantern begins a story at the first place worth telling you about.${offline ? " Offline, using the saved guide." : ""}`];
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <ScrollView onScrollBeginDrag={() => { if (storyShown()) setPlayerUp(false); }} // scrolling tucks the sun into its bar; it never pre-collapses the next one
-        contentContainerStyle={{ paddingTop: insets.top + (TOP_BAR ? 64 : 16), paddingBottom: insets.bottom + 112 }}>
-        {status && (
-          <View style={st.statusRow}>
-            <Text style={st.status}>{status}</Text>
-          </View>
-        )}
-        {guide ? (
-          <Animated.View style={{ opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }}>
-            <Blocks guide={guide} onOpen={setOpen} />
-            <Text style={st.footer}>Places from {PROVIDER_LABEL}, facts from Wikipedia. Written by Claude.{guide.area ? " Areas © OpenStreetMap contributors." : ""}</Text>
-          </Animated.View>
-        ) : (
-          <View style={st.empty}>
-            <Text style={st.emptyTitle}>{gpsProblem ? "Location is off" : "Finding what's around you…"}</Text>
-            <Text style={st.emptyBody}>
-              {gpsProblem ?? (hasFix ? (conn === "open" ? "The guide for this block is on its way. Usually a few seconds." : "Reconnecting to your Mac. Saved guides remain available while offline.")
-                : roughAcc ? `Your location is only accurate to about ${roughAcc} m so far. Waiting for a better fix; moving to open sky helps.`
-                : slowFix ? "Still no location from the phone. Trying again… If this lasts, check Location Services for Realtime Tours in Settings." : "Waiting for your location.")}
-            </Text>
-          </View>
-        )}
-      </ScrollView>
+      <Waiting title={title} body={body} />
       <TopBar simOn={simOn} onSim={() => setSimOn((v) => !v)} onDev={() => setDev(true)} />
-      <SunPlayer names={placeNames} expanded={playerUp} setExpanded={setPlayerUp} />
-      <PlaceSheet place={open ? guide?.places.find((p) => p.id === open.id) ?? open : null} accent={guide?.theme.accent ?? C.accent} onClose={() => setOpen(null)} />
+      <SunPlayer onDev={TOP_BAR ? () => setDev(true) : undefined} />
       <DevSheet
         visible={dev}
         onClose={() => setDev(false)}
@@ -151,12 +123,3 @@ function Main() {
     </View>
   );
 }
-
-const st = StyleSheet.create({
-  statusRow: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: S.gutter, marginBottom: 14 },
-  status: { fontSize: 15, lineHeight: 20, color: C.gray }, // same face as the body text, just smaller
-  empty: { paddingHorizontal: S.gutter, marginTop: 40 },
-  emptyTitle: { fontFamily: F.regular, fontSize: 29, lineHeight: 36, color: C.ink, letterSpacing: -0.3 },
-  emptyBody: { fontFamily: F.regular, fontSize: 18, lineHeight: 26, color: C.gray, marginTop: 10 },
-  footer: { fontSize: 12, color: C.faint, paddingHorizontal: S.gutter, marginTop: 40 },
-});

@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>compare</title>
+<style>body{margin:0;background:#fff;display:flex;gap:0}.p{width:200px;height:300px;position:relative}.p img{height:100%;width:100%;object-fit:contain}.p svg{width:100%;height:100%}</style>
+<div class=p><img src="ref-s1-stand.png"></div><div class=p><svg id=a></svg></div>
+<div class=p><img src="ref-s1-bike.png"></div><div class=p><svg id=b></svg></div>
+<script src="boy.js"></script>
+<script>BoyRig.create(a,{mode:'stand',playing:false,viewBox:'200 -60 900 2060'});BoyRig.create(b,{mode:'bike',playing:false,phase:0.12,viewBox:'150 -60 1350 2060'});</script>

@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-11-28T19:10:03.182136Z",
+    "display_name": "GPT Image 2.6",
+    "id": "688e4935-f58d-4b3d-ae75-276a42946755",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_191003_688e4935-f58d-4b3d-ae75-276a42946755_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "height": 1024,
+      "medias": [
+        {
+          "data": {
+            "id": "6b6747a9-1543-46b1-bd10-e4cb9dca3b0b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/6b6747a9-1543-46b1-bd10-e4cb9dca3b0b_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "The same girl as in the reference sheet, drawn in exactly the same flat vector style, proportions and colours (ink bob with fringe, orange #F08A24 raincoat, butter yellow #FCEFA1 boots, ink tights, peach skin, rosy cheek, dot eye). Pure white background, no ground line, no shadow, no text, one figure only, side view facing right. She is sitting on the ground, legs stretched straight out in front of her side by side, leaning forward and holding the toes of her boots with both hands, calm content little smile. Her two straight legs read as two parallel bars. Centered with generous margin.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "1k",
+      "width": 1024
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_191003_688e4935-f58d-4b3d-ae75-276a42946755.png",
+    "status": "completed"
+  }
+]

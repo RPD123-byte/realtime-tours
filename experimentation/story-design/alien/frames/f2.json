@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T21:24:45.860029Z",
+    "display_name": "GPT Image 2.6",
+    "id": "f562bef2-a95e-4341-871b-6b813a4f0390",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_212445_f562bef2-a95e-4341-871b-6b813a4f0390_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "2D character design line-up sheet: EIGHT completely different original alien characters, described one by one below, arranged in a neat grid of 4 columns and 2 rows in the order given (top row 1 to 4, bottom row 5 to 8), each full body and fully inside its own cell, roughly the same height, generous spacing, on a pure white background. No text, no numbers. STYLE: 2D animated-feature character design: crisp bold black outlines with tapered line weight, flat saturated cel colours with one hard-edged shadow tone, simple graphic shapes, no gradients, no texture, no 3D rendering. The cast should be as varied as the students in Monsters University: wildly different body shapes, proportions, numbers of eyes, arms and legs, and features, so that no two share the same base frame. Every one is a curious alien tourist on Earth: nosy, playful, a little mischievous, leaning in, peering, poking at things. Friendly, never scary: no snarls, no rows of sharp teeth. Not babyish either. Each has at least two legs to walk on and hands to hold things. Original designs, nothing like Stitch, Mike or Sulley. THE EIGHT: (1) a wobbly lime-green slime blob that forms two little legs and two arms, with five small eyes scattered across it; (2) a huge poof of shaggy coral-pink fur with no visible body, two long skinny legs and two skinny arms poking out, eyes and a big round nose peeking through the fur; (3) a small round body with an extremely long periscope neck ending in a single big eye with a heavy eyelid, two legs, two arms, teal; (4) two stacked spheres like a snowman, a mouth on the upper sphere and an eye in the palm of each hand so it looks at things by holding its hands up, two legs, purple; (5) a stubby body under a wide ochre mushroom-cap head, six little eyes in a ring under the rim of the cap, two legs, teal spots on the cap; (6) ONE body with TWO small heads on two short necks, one head holding a map and one holding a camera, two legs and two arms, lavender on one side fading to green on the other; (7) a wide crab-like body that walks sideways on four legs, two big soft mitten hands, eyes on stalks, coral orange; (8) a lanky sloth-like creature with arms much longer than its body that knuckle-walks, a tiny head with huge round eyes and a snorkel-shaped nose, turquoise.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_212445_f562bef2-a95e-4341-871b-6b813a4f0390.png",
+    "status": "completed"
+  }
+]

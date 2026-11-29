@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-28T15:48:42.564032Z",
+    "display_name": "Nano Banana Pro",
+    "id": "f7fe6512-31ac-4969-a1f9-f519b2768395",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154842_f7fe6512-31ac-4969-a1f9-f519b2768395_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "f08fa81b-e962-4318-a50d-d45ae88d3a7e",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/f08fa81b-e962-4318-a50d-d45ae88d3a7e.jpg"
+        }
+      ],
+      "prompt": "Use the reference photo only for the real setting and architecture. Subject: the classical Discobolus discus-thrower statue on a stone plinth in a flowerbed. Two-colour risograph storybook illustration: fluorescent red and cobalt blue ink only on warm uncoated cream paper, fine confident ink linework with hatching, visible halftone grain and slight misregistration between the two inks, like a plate from a classic illustrated fairy-tale book. The subject alone, isolated as a vignette with soft irregular edges fading into plain paper, generous empty paper around it, no people, no text, no lettering, no border.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_154842_f7fe6512-31ac-4969-a1f9-f519b2768395.png",
+    "status": "completed"
+  }
+]

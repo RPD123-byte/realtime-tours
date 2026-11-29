@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T22:02:51.266487Z",
+    "display_name": "GPT Image 2.6",
+    "id": "9c47b3ca-ed39-4c65-a0fe-d8cf89ccfa97",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_220251_9c47b3ca-ed39-4c65-a0fe-d8cf89ccfa97_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Character design sheet: EIGHT head-and-shoulders portraits of the SAME original meerkat explorer character, in a neat grid of 4 columns and 2 rows in the order given, all the same size, facing slightly to the side in three-quarter view, on a pure white background. No text, no numbers, no labels. The meerkat: a real meerkat head shape (small rounded head, short pointed muzzle, small dark nose, small crescent ears set low on the sides), soft cream face, light dusting of whiskers. STYLE: hand-drawn 2D animated feature in the spirit of Studio Ghibli: soft confident ink linework, flat cel colours with one gentle shadow tone, painted fur edges. THE FEELING: it is so enchanted by the city it is exploring that it looks sweetly hypnotised: smitten, dreamy, dizzy with delight, like a cartoon character who has fallen in love with a place. ENDEARING AND HUGGABLE, warm and funny. Absolutely never creepy, never staring blankly, never zombie-like, no dark rings around the eyes, no wide hard target eyes. Soft rosy blush on the cheeks. Small gentle mouth. Each portrait is a clearly different take: (warm sunflower-yellow and tan fur with soft light-blue contour lines, cream face) 1) chubby round cheeks, big head, wide-set eyes with small yellow spirals and a sparkle, button nose, sweet. 2) yellow spiral eyes with little curved motion lines showing them spinning, flushed cheeks, small round mouth of awe. 3) one eye a soft yellow spiral and the other a normal sparkly eye winking, cheeky grin. 4) eyes like tiny swirling galaxies with a yellow star in the centre of each, dreamy. 5) spiral eyes with a tiny coral map pin at the centre of each, delighted. 6) soft concentric rings in butter yellow and light blue around a dark pupil with a big highlight, gentle smile. 7) irises made of tiny topographic contour lines like little hills, in yellow and blue, curious smile. 8) paws pressed to its blushing cheeks, swirly yellow eyes, swooning.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_220251_9c47b3ca-ed39-4c65-a0fe-d8cf89ccfa97.png",
+    "status": "completed"
+  }
+]

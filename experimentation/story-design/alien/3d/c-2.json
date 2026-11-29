@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-28T20:45:41.697516Z",
+    "display_name": "GPT Image 2.6",
+    "id": "d00ff540-aa8f-401f-bb77-b1aa73da4406",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_204541_d00ff540-aa8f-401f-bb77-b1aa73da4406_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "3D animated feature character design sheet, Pixar quality, at the level of the creature designs in Monsters, Inc.: a fully rendered 3D character with believable materials (soft fur, velvety skin, glossy eyes with real catchlights, subsurface scattering), appealing stylised proportions, a strong readable silhouette, crisp soft studio lighting, and a soft contact shadow under each pose, on a clean seamless warm off-white studio background. No text, no labels. The SAME original character is shown four times in one row, evenly spaced, same scale, full body: (1) a hero three-quarter pose, leaning in with wide-eyed curiosity at something just out of frame; (2) walking mid-stride on two legs, happy and bouncy; (3) riding a small bicycle, feet on the pedals and hands on the handlebars, grinning; (4) dressed as a tourist in a little bucket hat with a camera round its neck, holding a folded map and gasping in delight. The character is a small, very cute, happy, endlessly curious alien tourist visiting Earth. It walks on two legs and has two hands. It must read as an alien first, must be an original design, and must not resemble Stitch, Mike Wazowski, Sulley or any existing character. THE CHARACTER: \"Glim\": a small smooth gummy-jelly alien, translucent teal-turquoise (#2EC4B6) like a gummy sweet, with soft glowing bioluminescent freckles across its cheeks and shoulders that light up when it discovers something, three big glossy eyes in a gentle row, a tiny wobbly antenna with a glowing tip, a happy little mouth, chubby little arms and stubby legs.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CYP6kNh6DTxQhPcAmYujMn5G99/hf_20261128_204541_d00ff540-aa8f-401f-bb77-b1aa73da4406.png",
+    "status": "completed"
+  }
+]

@@ -24,6 +24,7 @@ export function standIn(json: string): string {
   } catch { return JSON.stringify({ ts: new Date().toISOString(), event: "diagnostic.unreadable", data: { chars: json.length } }); }
 }
 export function recordDiagnostic(event: string, data: unknown) {
+  if (typeof __DEV__ !== "undefined" && __DEV__ && /^playback\.(pause_toggle|seek|history|replay)/.test(event)) console.log(`[control] ${event} ${JSON.stringify(data, (k, v) => (k === "fix" ? undefined : v))}`);
   if (!kept(event, data)) return;
   try { appendDiagnostic(JSON.stringify({ ts: new Date().toISOString(), session, event, data })); }
   catch (error) { console.error("Diagnostic history write failed", error); }
