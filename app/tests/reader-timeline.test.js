@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { buildTimeline, elapsed, estimateSeconds, locate, minutesLeft, progressOf, remainingS, stepSentence } from "../src/lib/timeline";
-import { distanceLabel, inlinePlaces, nearbyPlaces } from "../src/reader/nearby";
+import { distanceLabel, inlinePlaces } from "../src/reader/nearby";
 
 const parts = ["One two three four. Five six seven eight.", "Nine ten. Eleven twelve thirteen fourteen fifteen."];
 const real = new Map([["One two three four.", 2], ["Five six seven eight.", 3]]);
@@ -30,14 +30,8 @@ test("a drag lands on the sentence playing at that point, across parts", () => {
 });
 
 const place = (id, name, lat, lng) => ({ id, name, lat, lng, category: "Museum", icon: "museum", tags: [], one_liner: "", description: "", images: [], sources: [], importance: 3 });
-test("places around you: every place on the block, nearby ones from other blocks, nearest first", () => {
-  const here = { lat: 55.68, lng: 12.57 };
-  const a = place("apple:AAAAAA", "Round Tower", 55.6802, 12.57), b = place("apple:BBBBBB", "Far Café", 55.69, 12.57);
-  const c = place("apple:CCCCCC", "Next Door Shop", 55.6801, 12.5701), d = place("apple:DDDDDD", "Too Far Hall", 55.7, 12.6);
-  const cur = { tile_id: "x", places: [a, b] }, other = { tile_id: "y", places: [c, d, a] };
-  const list = nearbyPlaces(here, cur, [cur, other]);
-  expect(list.map((x) => x.place.name)).toEqual(["Next Door Shop", "Round Tower", "Far Café"]); // Far Café is on this block
-  expect(distanceLabel(list[1].d)).toBe("20 m");
+test("distance labels", () => {
+  expect(distanceLabel(20)).toBe("20 m");
   expect(distanceLabel(1234)).toBe("1.2 km");
 });
 

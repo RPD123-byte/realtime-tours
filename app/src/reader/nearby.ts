@@ -1,30 +1,6 @@
-import { distanceM, type LatLng } from "../../shared/geo";
-import type { GuidePlace, TileGuide } from "../../shared/types";
+import { distanceM } from "../../shared/geo";
+import type { GuidePlace } from "../../shared/types";
 import { findMentions } from "../lib/inline";
-
-/** Places further than this from you in other blocks' guides aren't "around you". */
-export const NEARBY_M = 250;
-
-export type NearPlace = { place: GuidePlace; d: number | null };
-
-/**
- * Every place around you, nearest first: all of the current block's places (the story names only some of them) and
- * those of the other blocks the phone has guides for that are within NEARBY_M. Same place in two guides: once.
- */
-export function nearbyPlaces(fix: LatLng | null, current: TileGuide | undefined, others: TileGuide[]): NearPlace[] {
-  const seen = new Set<string>();
-  const out: NearPlace[] = [];
-  const add = (p: GuidePlace, always: boolean) => {
-    if (seen.has(p.id)) return;
-    const d = fix ? distanceM(fix, p) : null;
-    if (!always && (d == null || d > NEARBY_M)) return;
-    seen.add(p.id);
-    out.push({ place: p, d });
-  };
-  for (const p of current?.places ?? []) add(p, true);
-  for (const g of others) if (g !== current) for (const p of g.places) add(p, false);
-  return fix ? out.sort((a, b) => (a.d ?? 0) - (b.d ?? 0)) : out;
-}
 
 /** "40 m", "1.2 km". */
 export function distanceLabel(d: number | null | undefined): string | null {

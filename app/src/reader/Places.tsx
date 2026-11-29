@@ -1,14 +1,13 @@
 /**
- * Places around you, for the reader: a column down the right edge (every place nearby, nearest first, the ones the
- * story never names too), and the Look Around card a place opens: Apple's own street view of it, to drag around in.
+ * Places in the reader: a place's photo, and the Look Around card a street view opens (Apple's own street view of the
+ * place, to drag around in).
  */
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { FlatList, Pressable, StyleSheet, Text, View, type LayoutRectangle } from "react-native";
-import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
+import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, Text, View, type LayoutRectangle } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { LookAroundView, openInMaps, type LookAroundState } from "../../modules/look-around";
@@ -16,10 +15,8 @@ import type { GuidePlace } from "../../shared/types";
 import { stripMarkers } from "../../shared/icons";
 import { lookAroundUrl } from "../lib/store";
 import { C, F, ICON } from "../theme";
-import { appleId, distanceLabel, type NearPlace } from "./nearby";
+import { appleId, distanceLabel } from "./nearby";
 
-export const COLUMN_W = 128;
-const glide = Easing.bezier(0.32, 0.72, 0, 1);
 
 /** A real photo of the place: its Look Around snapshot (made by the Mac), else its first photo, else its icon. */
 export function PlacePhoto({ place, style, position }: { place: GuidePlace; style?: object; position?: string }) {
@@ -33,56 +30,6 @@ export function PlacePhoto({ place, style, position }: { place: GuidePlace; styl
     );
   }
   return <Image source={{ uri: url }} style={style} contentFit="cover" contentPosition={(position ?? "center") as never} transition={150} onError={() => setFailed(true)} recyclingKey={place.id} />;
-}
-
-export function PlacesColumn({ open, top, places, onOpen, onClose, reduce }: {
-  open: boolean; top: number; places: NearPlace[]; onOpen: (p: GuidePlace, from: LayoutRectangle) => void; onClose: () => void; reduce: boolean;
-}) {
-  const x = useSharedValue(open ? 0 : COLUMN_W * 1.05);
-  const drag = useSharedValue(0);
-  useEffect(() => {
-    drag.set(0);
-    x.set(reduce ? (open ? 0 : COLUMN_W * 1.05) : withTiming(open ? 0 : COLUMN_W * 1.05, { duration: 460, easing: glide }));
-  }, [open, reduce, x, drag]);
-  // swipe the column right to put it away
-  const swipe = usePanGesture({
-    activeOffsetX: [-1000, 8], failOffsetY: [-10, 10],
-    onUpdate: (e) => { "worklet"; drag.set(Math.max(0, e.translationX)); },
-    onDeactivate: (e) => {
-      "worklet";
-      if (e.translationX > 46 || e.velocityX > 450) scheduleOnRN(onClose);
-      else drag.set(withTiming(0, { duration: 200 }));
-    },
-  });
-  const style = useAnimatedStyle(() => ({ transform: [{ translateX: x.value + drag.value }] }));
-  const cells = useRef(new Map<string, ComponentRef<typeof View> | null>());
-  return (
-    <GestureDetector gesture={swipe}>
-      <Animated.View style={[st.column, { top }, style]} pointerEvents={open ? "auto" : "none"} accessibilityElementsHidden={!open}
-        importantForAccessibility={open ? "auto" : "no-hide-descendants"} accessibilityLabel="Places around you, nearest first">
-        <FlatList
-          data={places}
-          keyExtractor={(n) => n.place.id}
-          contentContainerStyle={st.columnIn}
-          showsVerticalScrollIndicator={false}
-          initialNumToRender={8}
-          windowSize={5}
-          ListEmptyComponent={<Text style={st.empty}>No places known around here yet.</Text>}
-          renderItem={({ item: { place, d } }) => (
-            <Pressable ref={(r) => { cells.current.set(place.id, r); }} style={({ pressed }) => [st.cell, pressed && { transform: [{ scale: 0.97 }] }]}
-              accessibilityRole="button" accessibilityLabel={`${place.name}${distanceLabel(d) ? `, ${distanceLabel(d)}` : ""}. Opens its street view.`}
-              onPress={() => cells.current.get(place.id)?.measureInWindow((x0, y0, w) => onOpen(place, { x: x0, y: y0, width: w, height: 86 }))}>
-              <View style={st.photo}>
-                <PlacePhoto place={place} style={StyleSheet.absoluteFill} />
-                {distanceLabel(d) && <Text style={st.chip}>{distanceLabel(d)}</Text>}
-              </View>
-              <Text style={st.name} numberOfLines={2}>{place.name}</Text>
-            </Pressable>
-          )}
-        />
-      </Animated.View>
-    </GestureDetector>
-  );
 }
 
 /** Apple Look Around of one place, in a card over the story. Opens out of what you tapped and folds back into it. */
@@ -165,14 +112,7 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
 }
 
 const st = StyleSheet.create({
-  column: { position: "absolute", right: 0, bottom: 0, width: COLUMN_W, backgroundColor: C.bg, borderLeftWidth: StyleSheet.hairlineWidth * 2, borderLeftColor: C.line, zIndex: 20 },
-  columnIn: { paddingTop: 8, paddingRight: 12, paddingBottom: 40, paddingLeft: 10 },
-  cell: { marginBottom: 20 },
-  photo: { width: "100%", height: 86, borderRadius: 14, overflow: "hidden", backgroundColor: "#D9D6CF" },
   noPhoto: { alignItems: "center", justifyContent: "center", backgroundColor: "#E4E1DA" },
-  chip: { position: "absolute", left: 6, bottom: 6, fontSize: 10.5, fontWeight: "700", color: C.ink, backgroundColor: "rgba(255,255,255,0.92)", paddingHorizontal: 5, paddingVertical: 3, borderRadius: 5, overflow: "hidden" },
-  name: { marginTop: 8, marginHorizontal: 1, fontFamily: F.reader, fontSize: 16, lineHeight: 19.2, color: C.ink },
-  empty: { fontSize: 13, color: C.gray, paddingTop: 12 },
   card: { position: "absolute", left: 14, backgroundColor: C.bg, borderRadius: 30, paddingTop: 10, paddingHorizontal: 10, paddingBottom: 18,
     shadowColor: "#281E14", shadowOpacity: 0.35, shadowRadius: 30, shadowOffset: { width: 0, height: 24 } },
   view: { height: 300, borderRadius: 22, overflow: "hidden", backgroundColor: "#D9D6CF" },

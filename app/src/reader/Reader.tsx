@@ -12,7 +12,7 @@ import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
-import { AppState, LayoutAnimation, Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutRectangle, ScrollView as RNScrollView } from "react-native";
+import { AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutRectangle, ScrollView as RNScrollView } from "react-native";
 import { GestureDetector, GestureStateManager, ScrollView, useManualGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -27,8 +27,8 @@ import { buildTimeline, type Pos } from "../lib/timeline";
 import { speechDuration, useVoiceStatus, loadVoice } from "../lib/voice";
 import { C, F, R } from "../theme";
 import { GroundLine } from "./GroundLine";
-import { COLUMN_W, LookAroundCard, PlacePhoto, PlacesColumn } from "./Places";
-import { distanceLabel, inlinePlaces, nearbyPlaces, type InlinePlace } from "./nearby";
+import { LookAroundCard, PlacePhoto } from "./Places";
+import { distanceLabel, inlinePlaces, type InlinePlace } from "./nearby";
 
 const glide = Easing.bezier(0.32, 0.72, 0, 1);
 const FOLLOW_AFTER_SCROLL_MS = 3500; // you scrolled: the page waits this long before following the voice again
@@ -89,17 +89,10 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   const waiting = !waitingVoice ? null : voice.state === "failed" ? "Voice could not load · Tap to retry"
     : voice.state === "downloading" ? `Downloading voice… ${Math.round(voice.progress * 100)}%` : "Preparing voice…";
 
-  // places: the story's own, and every place around you for the column
-  const places = useMemo(() => nearbyPlaces(fix, guide, Object.values(tiles).flatMap((t) => (t.guide ? [t.guide] : []))), [fix, guide, tiles]);
+  // the places the story names, each with a street view after its first mention
   const inline = useMemo(() => inlinePlaces(story?.parts ?? [], guide?.places ?? []), [story, guide]);
-  const [placesOpen, setPlacesOpen] = useState(false);
   const [card, setCard] = useState<{ place: GuidePlace; from: LayoutRectangle } | null>(null);
   const openCard = useCallback((place: GuidePlace, from: LayoutRectangle) => { void Haptics.selectionAsync(); setCard({ place, from }); }, []);
-  const togglePlaces = (o = !placesOpen) => {
-    if (!reduce) LayoutAnimation.configureNext(LayoutAnimation.create(460, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
-    setPlacesOpen(o);
-    anchor.current = true; // keep the line being read where it is on screen
-  };
 
   // ---------------------------------------------------------------- following the voice
   const scroll = useRef<ComponentRef<typeof RNScrollView>>(null);
@@ -219,85 +212,78 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   if (!story) return null;
   const top = insets.top;
   const base = Math.max(insets.bottom, 12) - 34; // the design is drawn for a 34 pt home indicator
-  const small = placesOpen;
-  const textRight = placesOpen ? COLUMN_W : 0;
   // the first line sits where it did when every paragraph had 8 (6) on top for a street view hanging out of its line
-  const pad = { paddingTop: top + (small ? 64 : 66), paddingBottom: 170 + base, paddingLeft: 24, paddingRight: placesOpen ? 14 : 24 };
+  const pad = { paddingTop: top + 66, paddingBottom: 170 + base, paddingLeft: 24, paddingRight: 24 };
   const dist = (p: GuidePlace) => (fix ? distanceM(fix, p) : null);
 
   return (
     <>
       {/* the story */}
       <GestureDetector gesture={swipe}>
-        <View style={[StyleSheet.absoluteFill, { right: textRight }]}>
+        <View style={StyleSheet.absoluteFill}>
           <Animated.View style={[StyleSheet.absoluteFill, textStyle]}>
             <ScrollView ref={scroll} scrollEnabled={!swiping} contentContainerStyle={pad} showsVerticalScrollIndicator={false}
               onScrollBeginDrag={() => { userScrolled.current = Date.now(); }} onMomentumScrollEnd={() => { userScrolled.current = Date.now(); }}
               accessibilityLabel="Story">
               {story.parts.map((text, i) => (
                 <View key={i} onLayout={(e) => { paraY.current[i] = e.nativeEvent.layout.y; onParaLayout(); }}>
-                  <Paragraph text={text} cur={i === pos.part && !(finished && !preview) ? pos.sentence : -1} read={i < pos.part} inline={inline[i] ?? []} small={small}
+                  <Paragraph text={text} cur={i === pos.part && !(finished && !preview) ? pos.sentence : -1} read={i < pos.part} inline={inline[i] ?? []}
                     dist={dist} onOpen={openCard}
                     onLines={(lines) => { paraLines.current[i] = lines; }} />
                 </View>
               ))}
-              {story.streaming && <Text style={[st.p, small && st.pSmall, st.more]}>The rest of this story is still being written…</Text>}
+              {story.streaming && <Text style={[st.p, st.more]}>The rest of this story is still being written…</Text>}
             </ScrollView>
           </Animated.View>
           {ghost && (
             <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }, ghostStyle]}>
               <View style={pad}>
-                {ghost.parts.map((text, i) => <Paragraph key={i} text={text} cur={i === 0 ? 0 : -1} read={false} inline={[]} small={small} dist={dist} />)}
+                {ghost.parts.map((text, i) => <Paragraph key={i} text={text} cur={i === 0 ? 0 : -1} read={false} inline={[]} dist={dist} />)}
               </View>
             </Animated.View>
           )}
         </View>
       </GestureDetector>
 
-      {/* top: fade, (dev builds) settings, places */}
+      {/* top: fade and (dev builds) the settings */}
       <LinearGradient pointerEvents="none" colors={[C.bg, C.bg, C.bg + "00"]} locations={[0, 0.56, 1]} style={[st.topFade, { height: top + 50 }]} />
       <View pointerEvents="box-none" style={[st.nav, { top: top + 2 }]}>
-        {onDev ? <Glass label="Walk and connection settings" onPress={onDev} icon="dots-horizontal" /> : <View />}
-        <Glass label={`Places around you, ${places.length}`} onPress={() => togglePlaces()} icon="map-marker-radius-outline" on={placesOpen} badge={places.length} expanded={placesOpen} />
+        {onDev && <Glass label="Walk and connection settings" onPress={onDev} icon="dots-horizontal" />}
       </View>
 
       {/* bottom: the ground line */}
-      <LinearGradient pointerEvents="none" colors={[C.bg + "00", C.bg, C.bg]} locations={[0, 0.46, 1]} style={[st.bottomFade, { right: textRight, height: 200 + Math.max(0, base) }]} />
+      <LinearGradient pointerEvents="none" colors={[C.bg + "00", C.bg, C.bg]} locations={[0, 0.46, 1]} style={[st.bottomFade, { height: 200 + Math.max(0, base) }]} />
       <GroundLine tl={tl} pos={pos} finished={finished && !preview} playing={playing} waiting={waiting}
         onRetry={voice.state === "failed" ? () => void loadVoice(false) : undefined}
         riding={move.riding} speedMps={move.speedMps} rate={n.rate} active={visible && appActive} reduce={reduce}
-        width={W - textRight} base={base} onPreview={setPreview} />
+        width={W} base={base} onPreview={setPreview} />
 
-      <PlacesColumn open={placesOpen} top={top + 50} places={places} onOpen={openCard} onClose={() => togglePlaces(false)} reduce={reduce} />
       <LookAroundCard place={card?.place ?? null} from={card?.from ?? null} distance={card ? dist(card.place) : null}
         top={top + 136} width={W} onClose={() => setCard(null)} reduce={reduce} />
     </>
   );
 }
 
-function Glass({ label, onPress, icon, on, badge, expanded }: { label: string; onPress: () => void; icon: string; on?: boolean; badge?: number; expanded?: boolean }) {
+function Glass({ label, onPress, icon }: { label: string; onPress: () => void; icon: string }) {
   return (
     <Pressable onPress={() => { void Haptics.selectionAsync(); onPress(); }} accessibilityRole="button" accessibilityLabel={label}
-      accessibilityState={expanded != null ? { expanded } : undefined} hitSlop={4} style={({ pressed }) => pressed && { transform: [{ scale: 0.94 }] }}>
-      <BlurView intensity={30} tint="light" style={[st.glass, on && { backgroundColor: C.ink }]}>
-        <MaterialCommunityIcons name={icon as never} size={21} color={on ? "#fff" : C.ink} />
+      hitSlop={4} style={({ pressed }) => pressed && { transform: [{ scale: 0.94 }] }}>
+      <BlurView intensity={30} tint="light" style={st.glass}>
+        <MaterialCommunityIcons name={icon as never} size={21} color={C.ink} />
       </BlurView>
-      {badge != null && badge > 0 && (
-        <View style={st.badge} pointerEvents="none"><Text style={st.badgeT} allowFontScaling={false}>{badge > 99 ? "99+" : badge}</Text></View>
-      )}
     </Pressable>
   );
 }
 
 /** One part of the story: its sentences, the one being said highlighted, a street view after each place's first mention. */
-const Paragraph = memo(function Paragraph({ text, cur, read, inline, small, dist, onOpen, onLines }: {
-  text: string; cur: number; read: boolean; inline: InlinePlace[]; small: boolean;
+const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpen, onLines }: {
+  text: string; cur: number; read: boolean; inline: InlinePlace[];
   dist: (p: GuidePlace) => number | null; onOpen?: (p: GuidePlace, from: LayoutRectangle) => void;
   onLines?: (lines: { end: number; y: number }[]) => void;
 }) {
   const ss = useMemo(() => sentences(text), [text]);
   return (
-    <Text style={[st.p, small && st.pSmall, read && st.read]}
+    <Text style={[st.p, read && st.read]}
       onTextLayout={onLines && ((e) => { let end = 0; onLines(e.nativeEvent.lines.map((l) => ({ end: (end += l.text.length), y: l.y }))); })}>
       {ss.map((s, j) => {
         const end = s.at + s.text.length, bits: React.ReactNode[] = [];
@@ -305,7 +291,7 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, small, dist
         for (const v of inline) {
           if (v.at <= s.at || v.at > end) continue;
           bits.push(text.slice(from, v.at), " ");
-          bits.push(<Thumb key={v.place.id} place={v.place} d={dist(v.place)} faded={read} small={small} onOpen={onOpen} />);
+          bits.push(<Thumb key={v.place.id} place={v.place} d={dist(v.place)} faded={read} onOpen={onOpen} />);
           from = v.at;
         }
         bits.push(text.slice(from, end));
@@ -321,13 +307,13 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, small, dist
 });
 
 /** A place's street view, in the line, right after its name: tap it to look around. */
-function Thumb({ place, d, faded, small, onOpen }: { place: GuidePlace; d: number | null; faded: boolean; small: boolean; onOpen?: (p: GuidePlace, from: LayoutRectangle) => void }) {
+function Thumb({ place, d, faded, onOpen }: { place: GuidePlace; d: number | null; faded: boolean; onOpen?: (p: GuidePlace, from: LayoutRectangle) => void }) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const label = distanceLabel(d);
   // A line here can't grow to fit it (the web one does). The box in the line is exactly one line tall, which iOS puts
   // on the line; the picture sits centred in it and shorter than the line, so pictures on lines one above the other
   // never touch.
-  const [h, lh] = small ? [36, 40] : [48, 52];
+  const [h, lh] = [48, 52];
   const w = Math.round(h * 124 / 66);
   return (
     <View style={{ width: w, height: lh, marginHorizontal: 3 }}>
@@ -345,9 +331,8 @@ function Thumb({ place, d, faded, small, onOpen }: { place: GuidePlace; d: numbe
 
 const st = StyleSheet.create({
   screen: { backgroundColor: C.bg, zIndex: 40 },
-  // a street view fits inside its line, so a paragraph needs no room above it; the gaps between paragraphs are 22, 16
+  // a street view fits inside its line, so a paragraph needs no room above it; paragraphs are 22 apart
   p: { fontFamily: F.reader, fontSize: 25, lineHeight: 52, letterSpacing: -0.08, color: C.ink, marginBottom: 22 },
-  pSmall: { fontSize: 19, lineHeight: 40, marginBottom: 16 },
   read: { color: R.read },
   hl: { backgroundColor: R.hl },
   more: { color: C.faint, fontStyle: "italic" },
@@ -355,12 +340,9 @@ const st = StyleSheet.create({
     shadowColor: "#281E14", shadowOpacity: 0.4, shadowRadius: 7, shadowOffset: { width: 0, height: 6 } },
   thumbD: { position: "absolute", left: 4, bottom: 4, fontSize: 10, lineHeight: 12, fontWeight: "700", color: C.ink, backgroundColor: "rgba(255,255,255,0.92)", paddingHorizontal: 4, paddingVertical: 2, borderRadius: 5, overflow: "hidden" },
   topFade: { position: "absolute", left: 0, right: 0, top: 0 },
-  bottomFade: { position: "absolute", left: 0, bottom: 0 },
+  bottomFade: { position: "absolute", left: 0, right: 0, bottom: 0 },
   nav: { position: "absolute", left: 16, right: 16, flexDirection: "row", justifyContent: "space-between", zIndex: 22 },
   glass: { width: 42, height: 42, borderRadius: 21, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.72)",
     borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(0,0,0,0.06)" },
   // the pill is a view: a bordered Text with a line taller than its inside pushed the digits down and clipped them
-  badge: { position: "absolute", top: -4, right: -5, minWidth: 20, height: 20, paddingHorizontal: 4, borderRadius: 10, backgroundColor: C.accent,
-    borderWidth: 2, borderColor: C.bg, alignItems: "center", justifyContent: "center" },
-  badgeT: { color: "#fff", fontSize: 10.5, lineHeight: 13, fontWeight: "700", textAlign: "center", fontVariant: ["tabular-nums"] },
 });
