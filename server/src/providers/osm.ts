@@ -1,7 +1,10 @@
-import { placesForTile } from "../places";
+import { placesForTile } from "../geo/places";
+import type { TourStore } from "../storage/db";
 import type { PlaceProvider } from "./types";
 
-export const osm: PlaceProvider = {
-  id: "osm",
-  discover: (gridId) => placesForTile(gridId),
-};
+export function createOsmProvider(store: TourStore): PlaceProvider {
+  return {
+    id: "osm",
+    discover: (gridId) => placesForTile(gridId, { store }),
+  };
+}

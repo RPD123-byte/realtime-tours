@@ -4,6 +4,7 @@ import { expect, mock, test } from 'bun:test';
 globalThis.__DEV__ = false;
 const events = [], synthesized = [], decoded = [], copied = [];
 const settings = new Map();
+mock.module('../modules/tailscale-dns', () => ({ resolveTailscaleHost: async () => null }));
 mock.module('../src/lib/cache', () => ({ getSetting: (k) => settings.get(k) ?? null, setSetting: (k, v) => { if (v == null) settings.delete(k); else settings.set(k, v); } }));
 mock.module('../src/lib/diagnostics', () => ({ recordDiagnostic: (event, data) => events.push({ event, data }) }));
 mock.module('expo-constants', () => ({ default: {}, ExecutionEnvironment: { StoreClient: 'storeClient' } }));
@@ -58,7 +59,7 @@ globalThis.fetch = async (url, init) => {
 
 const voice = await import('../src/lib/voice');
 const { SPEECH_VOICE } = await import('../shared/speech');
-await voice.loadVoice(false);
+await voice.loadVoice();
 const say = (text) => new Promise((done) => { const words = []; voice.speakKokoro(text, { onWord: (at) => words.push(at), onDone: () => done(words) }); });
 
 test('the voice is ready without loading a model; a sentence comes from the Mac, its lead-in cut off, never the system voice', async () => {

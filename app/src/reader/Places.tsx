@@ -12,7 +12,6 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "
 import { scheduleOnRN } from "react-native-worklets";
 import { LookAroundView, openInMaps, type LookAroundState } from "../../modules/look-around";
 import type { GuidePlace } from "../../shared/types";
-import { stripMarkers } from "../../shared/icons";
 import { lookAroundUrl } from "../lib/store";
 import { F, ICON, useStyles, useTheme, type Theme } from "../theme";
 import { appleId, distanceLabel } from "./nearby";
@@ -69,7 +68,7 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
   const dim = useAnimatedStyle(() => ({ opacity: t.value }));
   if (!shown) return null;
   const id = appleId(shown.id);
-  const line = stripMarkers(shown.one_liner || shown.description || "").split(/(?<=[.!?])\s/)[0] || shown.category;
+  const line = (shown.one_liner || shown.description || "").split(/(?<=[.!?])\s/)[0] || shown.category;
   const label = distanceLabel(distance);
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 30 }]} pointerEvents={place ? "auto" : "none"}>
@@ -96,7 +95,7 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
               </View>
             </View>
           )}
-          {state.state === "ready" && (state.away ?? 0) > 0 ? (
+          {state.state === "ready" && state.away > 0 ? (
             // no imagery at the place itself: say plainly this is the nearest street Apple has
             <Text pointerEvents="none" style={[st.pill, st.hint]}>{`Nearest street view · ${state.away} m away`}</Text>
           ) : state.state === "ready" && !touched && <Text pointerEvents="none" style={[st.pill, st.hint]}>Tap to look around</Text>}

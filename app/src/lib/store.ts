@@ -8,12 +8,12 @@ import { tilesWanted, TRIGGER, RESEARCH_TIME_S, researchTimeSeconds, type Fix } 
 import type { RouteStep, ServerMsg, TileGuide, TileState } from "../../shared/types";
 import { MAP_SOURCE } from "./mapSource";
 
-import { HTTP_BASE, SERVER_URL } from "./serverUrl";
-export { SERVER_URL };
+import { getHttpBase, getServerUrl, resolveServerUrl } from "./serverUrl";
+export { getServerUrl };
 /** Apple Look Around snapshot of an Apple Maps place, rendered by the Mac on first request. */
 export function lookAroundUrl(placeId: string): string | undefined {
   const m = placeId.match(/^apple:([A-Za-z0-9]{6,64})$/);
-  return m ? `${HTTP_BASE}/img/apple/${m[1]}.jpg` : undefined;
+  return m ? `${getHttpBase()}/img/apple/${m[1]}.jpg` : undefined;
 }
 let DEVICE_ID = "phone-" + Math.random().toString(36).slice(2, 12);
 let hydrated = false;
@@ -72,8 +72,10 @@ function send(o: object): boolean {
 
 let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
 let stopped = true;
+let connGen = 0;
 export function disconnect() {
   stopped = true;
+  connGen++;
   clearTimeout(reconnectTimer);
   clearTimeout(catalogTimer);
   clearTimeout(planRetryTimer); planRetryTimer = undefined;
@@ -84,8 +86,13 @@ export function disconnect() {
   set({ conn: "closed" });
 }
 
+export function reconnect() {
+  disconnect();
+  backoff = 1000;
+  connect();
+}
+
 export function connect() {
-  startDiagnostics(HTTP_BASE);
   if (!hydrated) {
     hydrated = true;
     try {
@@ -102,34 +109,39 @@ export function connect() {
   stopped = false;
   clearTimeout(reconnectTimer);
   set({ conn: "connecting" });
-  const sock = new WebSocket(SERVER_URL);
-  ws = sock;
-  sock.onopen = () => {
-    if (ws !== sock) return;
-    backoff = 1000;
-    set({ conn: "open" });
-    supportsPlans = false; catalogReady = false; lastPlan = [];
-    send({ t: "hello", tile_plan: true, device_id: DEVICE_ID, app_version: "0.1.0", map_source: MAP_SOURCE, tile_id: state.tileId ?? undefined });
-    sentAt.clear(); // re-ask for anything not final after a reconnect
-    if (state.fix) {
-      send({ t: "fix", ...state.fix });
-      requestFor(state.fix);
-    }
-  };
-  sock.onmessage = (ev) => {
-    if (ws !== sock) return;
-    try { onMessage(JSON.parse(String(ev.data)) as ServerMsg); }
-    catch { recordDiagnostic("socket.invalid_message", { chars: String(ev.data).length }); log("Ignored an invalid server message"); }
-  };
-  sock.onclose = (ev) => {
-    if (ws !== sock) return;
-    set({ conn: "closed" });
-    ws = null;
-    if (stopped || ev.code === 4001) return;
-    reconnectTimer = setTimeout(connect, backoff);
-    backoff = Math.min(backoff * 2, 15_000);
-  };
-  sock.onerror = () => {};
+  const gen = ++connGen;
+  void resolveServerUrl().then((url) => {
+    if (stopped || gen !== connGen) return;
+    startDiagnostics(getHttpBase());
+    const sock = new WebSocket(url);
+    ws = sock;
+    sock.onopen = () => {
+      if (ws !== sock) return;
+      backoff = 1000;
+      set({ conn: "open" });
+      supportsPlans = false; catalogReady = false; lastPlan = [];
+      send({ t: "hello", tile_plan: true, device_id: DEVICE_ID, app_version: "0.1.0", map_source: MAP_SOURCE, tile_id: state.tileId ?? undefined });
+      sentAt.clear(); // re-ask for anything not final after a reconnect
+      if (state.fix) {
+        send({ t: "fix", ...state.fix });
+        requestFor(state.fix);
+      }
+    };
+    sock.onmessage = (ev) => {
+      if (ws !== sock) return;
+      try { onMessage(JSON.parse(String(ev.data)) as ServerMsg); }
+      catch { recordDiagnostic("socket.invalid_message", { chars: String(ev.data).length }); log("Ignored an invalid server message"); }
+    };
+    sock.onclose = (ev) => {
+      if (ws !== sock) return;
+      set({ conn: "closed" });
+      ws = null;
+      if (stopped || ev.code === 4001) return;
+      reconnectTimer = setTimeout(connect, backoff);
+      backoff = Math.min(backoff * 2, 15_000);
+    };
+    sock.onerror = () => {};
+  });
 }
 
 // Walking routes come from Apple Maps on the server (the narrator asks for one when a narrative hands off to a nearby place).

@@ -28,7 +28,6 @@ opens it again. Everything in the reader comes from the narrator. The reader kee
 | Back | `Reader` back button → bar | — |
 | Reduced motion | `useReducedMotion()`: the rig is posed still, no glides or smooth scrolling | — |
 | Hidden or background: nothing runs | the reader unmounts when closed; the rig's frame callback runs only while it's visible and the app is active | — |
-| Demo speed switch | Dev sheet → Pace: From GPS / Walking / Cycling (testing only) | `setPaceOverride()` |
 
 ## Tests
 

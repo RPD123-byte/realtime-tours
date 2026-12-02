@@ -1,10 +1,11 @@
 import { recordDiagnostic } from "./diagnostics";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import { useSyncExternalStore } from "react";
-import type { AudioBuffer, AudioBufferSourceNode, AudioContext } from "react-native-audio-api";
+import type { AudioBuffer, AudioBufferSourceNode } from "react-native-audio-api";
 import type { KokoroTextToSpeech } from "react-native-executorch";
 import { sentences, SPEECH_BATCH, SPEECH_MAX_CHARS, SPEECH_SAMPLE_RATE, SPEECH_VOICE, type Speech } from "../../shared/speech";
-import { HTTP_BASE } from "./serverUrl";
+import { createNativeAudioOutput, type AudioOutput, type AudioOutputFactory } from "./audioOutput";
+import { getHttpBase } from "./serverUrl";
 
 /**
  * The narrator's voice: Kokoro, American English, rendered on the Mac (server/src/speech.ts) and sent as MP3 with the
@@ -19,12 +20,29 @@ import { HTTP_BASE } from "./serverUrl";
  * pitch-preserving time stretch (WSOLA, `pitchCorrection`) plays it faster. A playback rate changes at once, on audio
  * already made, and lands within 1% of the speed asked for.
  *
- * The native libraries are loaded on demand. Expo Go cannot narrate because it has no native audio engine.
+ * Hardware audio output is composed via `AudioOutput` (`audioOutput.ts`). Production uses the live native speaker
+ * output by default; tests can pass a wrapped `AudioOutputFactory` (e.g. a 0-gain sink or software output) so the full
+ * voice engine runs without emitting sound.
  */
 const VOICE = "af_heart"; // American, the best-rated Kokoro voice
 export const VOICE_LABEL = "Kokoro · Heart (American)";
 
 export type VoiceStatus = { state: "off" | "downloading" | "loading" | "ready" | "failed"; progress: number; error?: string };
+
+export interface VoiceEngine {
+  readonly label: string;
+  status(): VoiceStatus;
+  onStatus(fn: (s: VoiceStatus) => void): () => void;
+  onLost(fn: (why: string) => void): () => void;
+  load(createOutput?: AudioOutputFactory): Promise<void>;
+  speak(text: string, handlers: { onWord: (at: number) => void; onDone: () => void }): boolean;
+  stop(): void;
+  pause(): Promise<boolean>;
+  resume(): Promise<void>;
+  setRate(r: number): void;
+  prefetch(texts: string[]): void;
+  check(why: string): Promise<void>;
+}
 let status: VoiceStatus = { state: "off", progress: 0 };
 const watchers = new Set<(s: VoiceStatus) => void>();
 const setStatus = (s: VoiceStatus) => {
@@ -37,47 +55,35 @@ export function onVoiceStatus(f: (s: VoiceStatus) => void) { watchers.add(f); re
 export const useVoiceStatus = () => useSyncExternalStore(onVoiceStatus, voiceStatus);
 
 let tts: KokoroTextToSpeech<string> | null = null; // the phone's own Kokoro, once it was needed
-let audioLib: typeof import("react-native-audio-api") | null = null;
-let ctx: AudioContext | null = null;
-let manager: { setAudioSessionActivity?: (on: boolean) => Promise<void> } | null = null;
-let makeContext: (() => AudioContext) | null = null; // to rebuild the context when iOS leaves it dead
+let output: AudioOutput | null = null;
+let makeOutput: AudioOutputFactory | null = null; // to rebuild the output when iOS leaves it dead
 
-/** Get the audio output ready. `silent`: no audio output at all (the timeline still runs, on its own clock). */
-export async function loadVoice(silent: boolean) {
+/** Get the audio output ready. Defaults to the live native speaker output. */
+export async function loadVoice(createOutput: AudioOutputFactory = createNativeAudioOutput) {
   if (status.state !== "off" && status.state !== "failed") return;
-  muted = silent;
   if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) { // Expo Go: no native audio engine
     setStatus({ state: "failed", progress: 0, error: "Narration needs a development or TestFlight build." });
     return;
   }
   setStatus({ state: "loading", progress: 1 });
   try {
-    /* eslint-disable-next-line @typescript-eslint/no-require-imports -- native module, absent in Expo Go */
-    const audio: typeof import("react-native-audio-api") = require("react-native-audio-api");
-    audioLib = audio;
-    const { AudioContext, AudioManager } = audio;
-    manager = AudioManager;
-    if (!muted) {
-      AudioManager.setSystemOptions({ ios: { category: "playback", mode: "spokenAudio", options: ["duckOthers"] } });
-      makeContext = () => new AudioContext({ sampleRate: SPEECH_SAMPLE_RATE });
-      ctx = makeContext();
-      // Making the context starts the engine, which activates the audio session ("duck others"): other apps were held
-      // quieter from launch on, story or not. It's let go until there's something to say.
-      sessionOn = true;
-      setAudible(false, "loaded");
-      // calls, Siri, other apps' audio: logged, and checked when they end (the engine may not come back by itself)
-      try {
-        AudioManager.observeAudioInterruptions(true);
-        AudioManager.addSystemEventListener("interruption", (e) => {
-          recordDiagnostic("voice.interruption", { ...e, state: ctx?.state, wantPaused });
-          if (e.type === "ended") void checkVoice("interruption ended");
-        });
-        AudioManager.addSystemEventListener("routeChange", (e) => recordDiagnostic("voice.route", { ...e, state: ctx?.state }));
-      } catch { /* events are diagnostics only */ }
-    }
+    makeOutput = createOutput;
+    output = makeOutput();
+    // Making the context starts the engine, which activates the audio session ("duck others"): other apps were held
+    // quieter from launch on, story or not. It's let go until there's something to say.
+    sessionOn = true;
+    void setAudible(false, "loaded");
+    // calls, Siri, other apps' audio: logged, and checked when they end (the engine may not come back by itself)
+    output.onSystemEvent("interruption", (e) => {
+      recordDiagnostic("voice.interruption", { ...e, state: output?.state, wantPaused });
+      if (e.type === "ended") void checkVoice("interruption ended");
+    });
+    output.onSystemEvent("routeChange", (e) => recordDiagnostic("voice.route", { ...e, state: output?.state }));
+    reanchor();
     setStatus({ state: "ready", progress: 1 });
-    if (__DEV__) console.log(`[voice] ready${muted ? " (silent)" : ""}`);
+    if (__DEV__) console.log("[voice] ready");
   } catch (e) {
+    output = null;
     setStatus({ state: "failed", progress: 0, error: String(e).slice(0, 300) });
     if (__DEV__) console.log(`[voice] unavailable: ${String(e).slice(0, 120)}`);
   }
@@ -127,14 +133,14 @@ function setAudible(on: boolean, why: string) {
   return sessionWork;
 }
 async function applySession(why: string) {
-  if (!ctx) return;
+  if (!output) return;
   const on = wantAudio && !wantPaused;
   if (on) {
-    if (!sessionOn) { await manager?.setAudioSessionActivity?.(true); sessionOn = true; recordDiagnostic("voice.session", { active: true, why }); }
-    if (ctx.state === "suspended") await ctx.resume();
+    if (!sessionOn) { await output.setAudioSessionActivity(true); sessionOn = true; recordDiagnostic("voice.session", { active: true, why }); }
+    if (output.state === "suspended") await output.resume();
   } else {
-    if (ctx.state === "running") await ctx.suspend();
-    if (sessionOn) { await manager?.setAudioSessionActivity?.(false); sessionOn = false; recordDiagnostic("voice.session", { active: false, why }); }
+    if (output.state === "running") await output.suspend();
+    if (sessionOn) { await output.setAudioSessionActivity(false); sessionOn = false; recordDiagnostic("voice.session", { active: false, why }); }
   }
 }
 /** Nothing left to say: give the session back after a moment, unless more speech comes. */
@@ -147,14 +153,7 @@ export const audioSessionHeld = () => sessionOn;
 
 // ---------------------------------------------------------------- the timeline
 
-// Silent mode keeps its own clock (sped up), so the simulator runs the real synthesis and timing with no sound.
-let muted = false;
-const SILENT_SPEEDUP = 4;
-let virtualBase = 0, virtualAt = 0, virtualPaused = false;
-function clock(): number {
-  if (ctx) return ctx.currentTime;
-  return virtualPaused ? virtualAt : virtualAt + ((Date.now() - virtualBase) / 1000) * SILENT_SPEEDUP;
-}
+const clock = () => output?.currentTime ?? 0;
 
 let generation = 0;
 let work: Promise<unknown> = Promise.resolve(); // one synthesis at a time
@@ -174,11 +173,11 @@ let ticker: ReturnType<typeof setInterval> | null = null;
 function reanchor() { anchorClock = clock(); anchorContent = 0; endContent = 0; }
 
 function playSegment(seg: Segment, from: number) {
-  if (!ctx) return;
-  const src = ctx.createBufferSource({ pitchCorrection: true });
+  if (!output) return;
+  const src = output.createBufferSource({ pitchCorrection: true });
   src.buffer = seg.buffer;
   src.playbackRate.value = rate;
-  src.connect(ctx.destination);
+  src.connect(output.sink);
   const offset = Math.max(0, from - seg.c0);
   src.start(Math.max(clockAt(Math.max(seg.c0, from)), 0), offset);
   seg.src = src;
@@ -258,29 +257,29 @@ export function speakKokoro(text: string, o: { onWord: (at: number) => void; onD
 
 /** Queues a sentence made on the Mac. False if its audio couldn't be decoded (the phone says it instead). */
 async function playMade(s: Speech, base: number, gen: number, onWord: (at: number) => void): Promise<boolean> {
-  const buffer = ctx ? await decodeMade(s) : null;
-  if (ctx && !buffer) return false;
+  if (!output) return false;
+  const buffer = await decodeMade(s);
+  if (!buffer) return false;
   if (gen !== generation) return true;
   const c0 = Math.max(contentAt(clock() + 0.03), endContent);
-  if (ctx && buffer) {
-    const seg: Segment = { buffer, c0, d: s.duration, src: null };
-    segments.push(seg);
-    playSegment(seg, c0);
-  }
+  const seg: Segment = { buffer, c0, d: s.duration, src: null };
+  segments.push(seg);
+  playSegment(seg, c0);
   for (const w of s.words) cue(c0 + w.start, () => { if (gen === generation) onWord(base + w.offset); });
   endContent = c0 + s.duration;
   return true;
 }
 async function decodeMade(s: Speech): Promise<AudioBuffer | null> {
+  if (!output) return null;
   try {
     const bin = atob(s.mp3);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const decoded = await audioLib!.decodeAudioData(bytes.buffer, SPEECH_SAMPLE_RATE);
+    const decoded = await output.decodeAudioData(bytes.buffer, SPEECH_SAMPLE_RATE);
     // the decoder keeps the MP3 encoder's lead-in: the speech starts `skip` samples in
     const n = Math.min(Math.round(s.duration * SPEECH_SAMPLE_RATE), decoded.length - s.skip);
-    if (!ctx || n <= 0) return null;
-    const out = ctx.createBuffer(1, n, SPEECH_SAMPLE_RATE);
+    if (!output || n <= 0) return null;
+    const out = output.createBuffer(1, n, SPEECH_SAMPLE_RATE);
     out.copyToChannel(decoded.getChannelData(0).slice(s.skip, s.skip + n), 0);
     return out;
   } catch (e) {
@@ -310,8 +309,8 @@ async function sayOnDevice(text: string, base: number, gen: number, onWord: (at:
       if (gen !== generation) return;
       complete = !chunk.totalChunks || chunk.chunkIndex + 1 >= chunk.totalChunks; // the generator says how many it planned
       const c0 = Math.max(contentAt(clock() + 0.03), endContent);
-      if (ctx) {
-        const buffer = ctx.createBuffer(1, chunk.audio.length, chunk.sampleRate);
+      if (output) {
+        const buffer = output.createBuffer(1, chunk.audio.length, chunk.sampleRate);
         buffer.copyToChannel(chunk.audio as Float32Array<ArrayBuffer>, 0);
         const seg: Segment = { buffer, c0, d: chunk.duration, src: null };
         segments.push(seg);
@@ -376,7 +375,7 @@ async function fetchSpeech(texts: string[]): Promise<Map<string, Speech>> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_MS);
   try {
-    const r = await fetch(`${HTTP_BASE}/api/speech`, {
+    const r = await fetch(`${getHttpBase()}/api/speech`, {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
       body: JSON.stringify({ voice: SPEECH_VOICE, texts }),
     });
@@ -431,7 +430,6 @@ export function stopKokoro() {
   segments = [];
   cues = [];
   releaseSoon("stopped"); // the session goes back unless the next speech follows straight away
-  if (virtualPaused) { virtualBase = Date.now(); virtualPaused = false; }
   reanchor();
 }
 
@@ -444,25 +442,21 @@ function stopTicker() { if (ticker) clearInterval(ticker); ticker = null; }
 export async function pauseKokoro(): Promise<boolean> {
   wantPaused = true;
   stopTicker(); // a held clock reports nothing: no polling 25 times a second through a pause
-  if (ctx) {
-    try { await ctx.suspend(); } catch { return false; }
-    const held = ctx.state === "suspended";
-    if (held) void setAudible(wantAudio, "paused"); // paused: the other apps' audio comes back up
-    return held;
-  }
-  if (!virtualPaused) { virtualAt = clock(); virtualPaused = true; }
-  return true;
+  if (!output) return false;
+  try { await output.suspend(); } catch { return false; }
+  const held = output.state === "suspended";
+  if (held) void setAudible(wantAudio, "paused"); // paused: the other apps' audio comes back up
+  return held;
 }
 
 export async function resumeKokoro() {
   wantPaused = false;
   lastMoveAt = Date.now();
   startTicker();
-  if (ctx) {
+  if (output) {
     await setAudible(wantAudio, "resumed"); // takes the session again (if there's speech) and resumes the clock
-    if (wantAudio && (ctx.state as string) !== "running") recordDiagnostic("voice.resume_failed", { state: ctx.state });
+    if (wantAudio && (output.state as string) !== "running") recordDiagnostic("voice.resume_failed", { state: output.state });
   }
-  else if (virtualPaused) { virtualBase = Date.now(); virtualPaused = false; }
   void checkVoice("resume");
 }
 
@@ -500,12 +494,12 @@ function watchClock(now: number) {
  */
 export async function checkVoice(why: string): Promise<void> {
   if (repairing) return repairing;
-  if (!ctx || wantPaused || !wantAudio) return; // idle: the context is let go on purpose
-  recordDiagnostic("voice.check", { why, state: ctx.state, clock: ctx.currentTime, endContent, queued: cues.length });
-  if (ctx.state === "closed") return repair(`${why}: context closed`);
-  if (ctx.state === "suspended") {
-    await ctx.resume().catch(() => {});
-    if ((ctx.state as string) !== "running") return repair(`${why}: context would not resume`);
+  if (!output || wantPaused || !wantAudio) return; // idle: the context is let go on purpose
+  recordDiagnostic("voice.check", { why, state: output.state, clock: output.currentTime, endContent, queued: cues.length });
+  if (output.state === "closed") return repair(`${why}: context closed`);
+  if (output.state === "suspended") {
+    await output.resume().catch(() => {});
+    if ((output.state as string) !== "running") return repair(`${why}: context would not resume`);
   }
   if (endContent > contentAt(clock())) {
     // audio is due: give the clock a moment to move
@@ -517,7 +511,7 @@ export async function checkVoice(why: string): Promise<void> {
 
 function repair(why: string): Promise<void> {
   repairing ??= (async () => {
-    recordDiagnostic("voice.repair", { why, state: ctx?.state, wantPaused });
+    recordDiagnostic("voice.repair", { why, state: output?.state, wantPaused });
     if (__DEV__) console.warn(`[voice] repairing: ${why}`);
     generation++;
     speaking = 0;
@@ -526,20 +520,17 @@ function repair(why: string): Promise<void> {
     segments.forEach((x) => { try { x.src?.stop(); } catch { /* already ended */ } });
     segments = []; cues = [];
     work = Promise.resolve(); // a synthesis that never returned must not block the next one
-    if (ctx && makeContext) {
-      // always a fresh context: a dead engine can still report "running", so its state can't be trusted
-      const old = ctx;
+    if (output && makeOutput) {
+      // always a fresh output: a dead engine can still report "running", so its state can't be trusted
+      const old = output;
       try { await old.close(); } catch { /* already gone */ }
-      try { ctx = makeContext(); sessionOn = true; } catch (e) { recordDiagnostic("voice.repair_failed", { error: String(e).slice(0, 200) }); }
+      try { output = makeOutput(); sessionOn = true; } catch (e) { recordDiagnostic("voice.repair_failed", { error: String(e).slice(0, 200) }); }
       await applySession("repaired").catch(() => {}); // paused or idle: suspended and the session let go again
     }
     reanchor(); // a fresh context's clock starts again at 0
     lastMoveAt = Date.now(); lastClockAt = -1;
-    recordDiagnostic("voice.repaired", { why, state: ctx?.state });
+    recordDiagnostic("voice.repaired", { why, state: output?.state });
     lostWatchers.forEach((f) => f(why));
   })().finally(() => { repairing = null; });
   return repairing;
 }
-
-virtualBase = Date.now();
-

@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { tileBounds } from "../../app/shared/geo";
-import { buildDraft } from "../src/guide";
-import { NARRATIVE_PLACES, narrativePrompt, researchPrompt, writeNarrative } from "../src/story";
-import { placesInTile, query, type OsmPlace } from "../src/osm";
+import { buildDraft } from "../src/pipeline/guide";
+import { NARRATIVE_PLACES, narrativePrompt, researchPrompt, writeNarrative } from "../src/pipeline/story";
+import { placesInTile, query, type OsmPlace } from "../src/geo/osm";
 
 const tile = "3946:30991";
 const b = tileBounds(tile);
@@ -31,7 +31,7 @@ test("discovery includes ordinary shops and offices and retains distinct same-na
 });
 
 test("story text streamed in odd-sized chunks becomes parts the moment each one is complete", () => {
-  const { partStream } = require("../src/storyspec");
+  const { partStream } = require("../src/pipeline/storyspec");
   const seen: string[] = [];
   const parser = partStream(new Set(["osm:node/1"]), (part: any, i: number) => seen.push(`${i}:${part.place_id ?? "block"}:${part.text}`));
   const text = "@@ block\nThe tower has a ramp,\nnot stairs.\n@@ osm:node/1\nA king rode up it.\n@@ osm:node/999\nStray id.";

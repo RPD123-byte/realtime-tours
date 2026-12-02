@@ -4,27 +4,15 @@ import type { Pace } from "./pace";
 import { useStore } from "./store";
 
 /**
- * On foot or on a bike, and how fast, for the reader's Sprinter and speed label. Both come from the GPS: the pace
- * tracker (pace.ts) decides walking or cycling, the latest fix says the speed. The dev sheet can pin the pace for
- * testing; nothing else does.
+ * On foot or on a bike, and how fast, for the reader's Sprinter and speed label. Both come from the GPS:
+ * the pace tracker (`pace.ts`) decides still / walking / cycling, and the latest fix provides speed.
  */
-export type PaceOverride = "auto" | "walk" | "bike";
-let override: PaceOverride = "auto";
-const subs = new Set<() => void>();
-export function setPaceOverride(v: PaceOverride) { override = v; subs.forEach((f) => f()); }
-export const usePaceOverride = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => override);
-
-function usePace(): Pace {
-  return useSyncExternalStore(onPace, getPace);
-}
-
 export type Movement = { riding: boolean; speedMps: number | null; pace: Pace };
+
 export function useMovement(): Movement {
-  const pace = usePace();
-  const o = usePaceOverride();
+  const pace = useSyncExternalStore(onPace, getPace);
   const speed = useStore((s) => (s.fix?.speed != null && s.fix.speed >= 0 ? s.fix.speed : null));
-  const p: Pace = o === "auto" ? pace : o;
-  return { riding: p === "bike", speedMps: p === "still" ? 0 : speed, pace: p };
+  return { riding: pace === "bike", speedMps: pace === "still" ? 0 : speed, pace };
 }
 
 /** "4.8 km/h" (one decimal under 10). */

@@ -5,6 +5,7 @@ import { expect, mock, setSystemTime, test } from 'bun:test';
 globalThis.__DEV__ = false;
 const events = [];
 const settings = new Map();
+mock.module('../modules/tailscale-dns', () => ({ resolveTailscaleHost: async () => null }));
 mock.module('../src/lib/cache', () => ({ getSetting: (k) => settings.get(k) ?? null, setSetting: (k, v) => { if (v == null) settings.delete(k); else settings.set(k, v); } }));
 mock.module('../src/lib/diagnostics', () => ({ recordDiagnostic: (event, data) => events.push({ event, data }) }));
 mock.module('expo-constants', () => ({ default: {}, ExecutionEnvironment: { StoreClient: 'storeClient' } }));
@@ -78,7 +79,7 @@ globalThis.fetch = async (_url, init) => {
 };
 const voice = await import('../src/lib/voice');
 const narrator = await import('../src/lib/narrator');
-await voice.loadVoice(false);
+await voice.loadVoice();
 await narrator.initNarrator();
 
 const here = { lat: 47.0544, lng: 8.3094 };

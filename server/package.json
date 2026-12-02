@@ -1,11 +1,21 @@
 {
   "name": "realtime-tours-server",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "bun run src/server.ts",
-    "sim": "bun run src/sim.ts",
-    "tile": "bun run src/tile-cli.ts",
-    "prewarm": "bun run src/prewarm.ts"
+    "start": "bun run src/index.ts",
+    "build:native": "swift build --package-path native -c release",
+    "typecheck": "bun ../app/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "oxlint",
+    "test": "bun test",
+    "sim": "bun run cli/sim.ts",
+    "tile": "bun run cli/tile-cli.ts",
+    "prewarm": "bun run cli/prewarm.ts",
+    "compare": "bun run cli/compare-models.ts"
   },
-  "type": "module"
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009"
+  }
 }

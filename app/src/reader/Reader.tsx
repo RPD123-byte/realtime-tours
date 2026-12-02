@@ -260,7 +260,7 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
       {/* bottom: the ground line */}
       <LinearGradient pointerEvents="none" colors={[C.bg + "00", C.bg, C.bg]} locations={[0, 0.46, 1]} style={[st.bottomFade, { height: 200 + Math.max(0, base) }]} />
       <GroundLine tl={tl} pos={pos} finished={finished && !preview} playing={playing} waiting={waiting}
-        onRetry={voice.state === "failed" ? () => void loadVoice(false) : undefined}
+        onRetry={voice.state === "failed" ? () => void loadVoice() : undefined}
         riding={move.riding} speedMps={move.speedMps} rate={n.rate} active={visible && appActive} reduce={reduce}
         width={W} base={base} onPreview={setPreview} />
 

@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test';
-import {claudeControls} from '../src/claude-controls';
+import {claudeControls} from '../src/pipeline/claude-controls';
 test('explicit thinking-off applies to research as well as writing without changing parent settings',()=>{
  const env={NARRATIVE_THINKING:'off',NARRATIVE_EFFORT:'low',CLAUDE_CODE_DISABLE_THINKING:'1'};
  const result=claudeControls(env);

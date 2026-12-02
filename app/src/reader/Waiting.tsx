@@ -5,11 +5,12 @@
 import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ServerRow } from "../components/Chrome";
 import { LANTERN_H, LANTERN_W, LanternFigure } from "../lantern/Lantern";
 import { F, READER, useStyles, type Theme } from "../theme";
 import { LINE_INSET } from "./GroundLine";
 
-export function Waiting({ title, body }: { title: string; body?: string | null }) {
+export function Waiting({ title, body, showServerSetup = false }: { title: string; body?: string | null; showServerSetup?: boolean }) {
   const insets = useSafeAreaInsets();
   const { height: H } = useWindowDimensions();
   const reduce = useReducedMotion();
@@ -21,6 +22,7 @@ export function Waiting({ title, body }: { title: string; body?: string | null }
       <View style={{ paddingTop: insets.top + (small ? 64 : 66), paddingHorizontal: 24 }}>
         <Text style={[st.p, small && st.pSmall]}>{title}</Text>
         {body ? <Text style={[st.p, small && st.pSmall, st.read]}>{body}</Text> : null}
+        {showServerSetup ? <ServerRow /> : null}
       </View>
       <View pointerEvents="none" style={[st.track, { left: LINE_INSET, right: LINE_INSET, bottom: 62 + base }]} />
       <View pointerEvents="none" style={[st.at, { left: LINE_INSET - LANTERN_W / 2, bottom: 61.2 + base }]}>

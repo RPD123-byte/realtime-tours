@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { parseHandoff, type Nearby } from "../src/nearby";
-import { writeNarrative, narrativePrompt } from "../src/story";
-import type { OsmPlace } from "../src/osm";
+import { parseHandoff, type Nearby } from "../src/geo/nearby";
+import { writeNarrative, narrativePrompt } from "../src/pipeline/story";
+import type { OsmPlace } from "../src/geo/osm";
 
 const from = { lat: 55.6813, lng: 12.5759 };
 const nearby: Nearby[] = [

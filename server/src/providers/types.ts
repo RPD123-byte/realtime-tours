@@ -1,5 +1,5 @@
-import type { ProviderId } from "../../../shared/providers";
-import type { OsmPlace } from "../osm";
+import type { ProviderId } from "@shared/providers";
+import type { OsmPlace } from "../geo/osm";
 
 export type Discovery = { places: OsmPlace[]; areaCached: boolean; complete: boolean };
 

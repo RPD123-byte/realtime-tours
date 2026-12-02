@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { streetAreas, type StreetWay } from "../src/areas";
+import { streetAreas, type StreetWay } from "../src/geo/areas";
 import { activeAreaId, areaIdAt, containsArea, distanceToArea, registerAreas } from "../../app/shared/areas";
 import { tileBounds } from "../../app/shared/geo";
 
@@ -26,7 +26,7 @@ test("a cul-de-sac does not split its containing block, and a bridge does not cr
 });
 
 test("street geometry is loaded through the speed-based research horizon", async () => {
-  const {ensureStreetCorridor}=await import('../src/areas');
+  const {ensureStreetCorridor}=await import('../src/geo/areas');
   const {distanceM,prefetchDistanceM}=await import('../../app/shared/geo');
   const fix={lat:48.865,lng:2.357,heading:90,speed:7,acc:5,ts:0};
   const visits: {lat:number;lng:number}[]=[];

@@ -22,7 +22,7 @@ function database() {
 export function cachedGuides(): TileGuide[] {
   const d = database();
   d.runSync("DELETE FROM guides WHERE updated_at < ?", Date.now() - TTL);
-  return d.getAllSync<{ json: string }>("SELECT json FROM guides ORDER BY updated_at DESC LIMIT 300")
+  return d.getAllSync<{ json: string }>("SELECT json FROM guides ORDER BY updated_at DESC")
     .flatMap((row) => { try { const guide = JSON.parse(row.json) as TileGuide; return guide.content_version === GUIDE_VERSION && (guide.place_source ?? "osm") === MAP_SOURCE ? [guide] : []; } catch { return []; } });
 }
 
@@ -34,7 +34,6 @@ export function cacheGuide(guide: TileGuide) {
       OR (COALESCE(json_extract(guides.json, '$.content_version'), 0) = COALESCE(json_extract(excluded.json, '$.content_version'), 0)
         AND (COALESCE(json_extract(guides.json, '$.place_source'), 'osm') != COALESCE(json_extract(excluded.json, '$.place_source'), 'osm')
           OR guides.draft >= excluded.draft))`, guide.tile_id, Number(guide.draft), JSON.stringify(guide), Date.now());
-  d.runSync("DELETE FROM guides WHERE tile_id NOT IN (SELECT tile_id FROM guides ORDER BY updated_at DESC LIMIT 300)");
 }
 
 /** A small saved value (null removes it). Kept across launches, unlike everything held in memory. */

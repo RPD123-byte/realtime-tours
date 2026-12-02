@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mapBuildings, matchFootprint, registerBuildings, withFootprints } from "../src/buildings";
+import { mapBuildings, matchFootprint, registerBuildings, withFootprints } from "../src/geo/buildings";
 
 // A tiny OSM map.json: a large named hall, a small shop building inside the same street front, and a same-named
 // building next to its pin. Coordinates are synthetic (no real place) so the rules are tested, not one city.
@@ -49,7 +49,7 @@ test("guides sent to the phone get matched outlines; unmatched places keep only 
   const p = (dx: number, dy: number, name: string) => { const q = m(dx, dy); return { id: name, name, lat: q.lat, lng: q.lon } as any; };
   const guide = { tile_id: "t", places: [p(60, 40, "Grand Hall"), p(1000, 1000, "Nowhere")] } as any;
   const out = withFootprints(guide);
-  expect(out.places[0].footprint.length).toBe(4);
+  expect(out.places[0].footprint?.length).toBe(4);
   expect(out.places[1].footprint).toBeUndefined();
   expect(guide.places[0].footprint).toBeUndefined(); // the stored guide is not changed
 });

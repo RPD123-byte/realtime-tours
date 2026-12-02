@@ -4,11 +4,7 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "base": {
-      "env": {
-        "TOURS_URL": "wss://tours.vibecheck.feedback/ws"
-      }
-    },
+    "base": {},
     "preview": {
       "extends": "base",
       "distribution": "internal",

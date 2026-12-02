@@ -4,6 +4,6 @@
   "description": "Apple Look Around (MKLookAroundViewController) as a native view, for the reader's street views",
   "main": "index.ts",
   "license": "UNLICENSED",
-  "author": "Realtime Tours",
-  "homepage": "https://tours.vibecheck.feedback"
+  "homepage": "https://github.com/RPD123-byte/realtime-tours",
+  "author": "Realtime Tours"
 }

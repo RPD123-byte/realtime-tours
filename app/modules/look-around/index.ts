@@ -3,7 +3,9 @@ import { Linking } from "react-native";
 
 export { LookAroundView, type LookAroundState, type LookAroundViewProps } from "./src/LookAroundView";
 
-const native = requireNativeModule<{ openInMaps(placeId: string | null, latitude: number, longitude: number, name: string): Promise<boolean> }>("LookAround");
+const native = requireNativeModule<{
+  openInMaps(placeId: string | null, latitude: number, longitude: number, name: string): Promise<boolean>;
+}>("LookAround");
 
 /** Open a place in the Apple Maps app: its place card by Apple Maps id, or a pin with its name at its coordinate. */
 export async function openInMaps(place: { placeId?: string | null; lat: number; lng: number; name: string }): Promise<void> {

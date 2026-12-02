@@ -1,7 +1,6 @@
 // Narration audio made on the Mac. Each sentence is rendered once by Kokoro there, kept in the server's database by its
 // exact words, and sent to the phone as MP3 with the time each word starts. The phone's own Kokoro is only the fallback
 // (offline, or the server can't be reached), so the phone's CPU no longer runs the voice model during a walk.
-import { stripMarkers } from "./icons";
 import { HANDOFF_PREFIX } from "./types";
 
 /** Which renderer made the audio: a new model, voice or encoder gets a new id, and its audio is made again. */
@@ -70,7 +69,6 @@ export function withHandoffPhrase(body: string, prefix: string, i: number): stri
  * may pick. The phone says whole sentences, cutting the same way (`sentences`), so these are exactly what it asks for.
  */
 export function partSentences(body: string): string[] {
-  const written = stripMarkers(body);
-  const bodies = written.includes(HANDOFF_PREFIX) ? HANDOFF_PHRASES.map((_p, i) => withHandoffPhrase(written, HANDOFF_PREFIX, i)) : [written];
+  const bodies = body.includes(HANDOFF_PREFIX) ? HANDOFF_PHRASES.map((_p, i) => withHandoffPhrase(body, HANDOFF_PREFIX, i)) : [body];
   return [...new Set(bodies.flatMap((b) => sentences(b).map((s) => s.text)))];
 }

@@ -1,0 +1,9 @@
+{
+  "name": "tailscale-dns",
+  "version": "0.1.0",
+  "description": "Resolves Tailscale MagicDNS short hostnames to full .ts.net FQDNs on iOS",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/RPD123-byte/realtime-tours",
+  "author": "Realtime Tours"
+}

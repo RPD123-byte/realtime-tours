@@ -1,6 +1,8 @@
 import { expect, mock, test } from "bun:test";
+import { createTestAudioOutput, withMutedOutput } from "./audio-helpers";
 globalThis.__DEV__ = false;
 const events = [], synthesized = [];
+mock.module("../modules/tailscale-dns", () => ({ resolveTailscaleHost: async () => null }));
 mock.module("../src/lib/diagnostics", () => ({ recordDiagnostic: (event, data) => events.push({ event, data }), startDiagnostics() {} }));
 mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws", placeProvider: "apple" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
 mock.module("react", () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
@@ -45,7 +47,7 @@ class Socket {
 globalThis.WebSocket = Socket;
 const voice = await import("../src/lib/voice"), narrator = await import("../src/lib/narrator"), store = await import("../src/lib/store");
 const { tileIdAt } = await import("../shared/geo");
-await voice.loadVoice(true);
+await voice.loadVoice(withMutedOutput(createTestAudioOutput));
 async function until(fn) {
   const end = Date.now() + 2000;
   while (!fn()) {
@@ -55,13 +57,15 @@ async function until(fn) {
   }
 }
 let scenario = 0;
-function setup() {
+async function setup() {
   narrator.clearQueue();
   store.disconnect();
   events.length = 0;
   synthesized.length = 0;
+  Socket.current = undefined;
   const fix = { lat: 48.86 + scenario++ * 0.01, lng: 2.35, acc: 5, heading: 90, speed: 1.4, ts: Date.now() };
   store.connect();
+  await until(() => Socket.current);
   Socket.current.onopen?.();
   store.handleFix(fix);
   const id = tileIdAt(fix.lat, fix.lng);
@@ -80,7 +84,7 @@ function setup() {
 }
 const parts = [{ text: "This opening introduces the history of this block." }, { text: "The researched continuation explains how the workshops developed." }, { text: "The final story segment describes the surviving courtyard." }];
 test("Kokoro resumes after the opening ends and reads every late continuation exactly once", async () => {
-  const { id, guide, send, render, complete } = setup();
+  const { id, guide, send, render, complete } = await setup();
   send({ t: "story_part", tile_id: id, index: 0, part: parts[0] });
   await until(() => complete().length === 1);
   expect(narrator.useNarrator().now).toBeNull();
@@ -99,7 +103,7 @@ test("Kokoro resumes after the opening ends and reads every late continuation ex
   store.disconnect();
 });
 test("a full guide appends the entire continuation while its streamed opening is playing", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "story_part", tile_id: id, index: 0, part: parts[0] });
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story: parts } });
   await until(() => complete().length === 3);
@@ -107,7 +111,7 @@ test("a full guide appends the entire continuation while its streamed opening is
   store.disconnect();
 });
 test("entering a new block discards the previous queued remainder but lets its current part finish", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story: parts } });
   const fix = { ...store.getState().fix, lat: 49 };
   store.handleFix(fix);

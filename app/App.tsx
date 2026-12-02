@@ -109,12 +109,12 @@ function Main() {
   const [title, body] = gpsProblem ? ["Location is off.", gpsProblem]
     : !hasFix ? ["Finding where you are…", roughAcc ? `Your location is only accurate to about ${roughAcc} m so far. Open sky helps.`
       : slowFix ? "Still no location from the phone. If this lasts, check Location Services for Realtime Tours in Settings." : null]
-    : !guide ? ["Reading up on this block…", offline ? "Reconnecting to your Mac. Saved blocks still work offline." : "Usually a few seconds."]
+    : !guide ? (offline ? ["Reconnecting to Mac…", null] : ["Reading up on this block…", "Usually a few seconds."])
     : ["Ready when you are.", `Start walking. Lantern begins a story at the first place worth telling you about.${offline ? " Offline, using the saved guide." : ""}`];
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <Waiting title={title} body={body} />
+      <Waiting title={title} body={body} showServerSetup={hasFix && !guide && conn === "closed"} />
       <TopBar simOn={simOn} onSim={() => setSimOn((v) => !v)} onDev={() => setDev(true)} />
       <SunPlayer onDev={TOP_BAR ? () => setDev(true) : undefined} />
       <DevSheet

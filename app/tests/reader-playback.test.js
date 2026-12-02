@@ -1,6 +1,8 @@
 import { expect, mock, test } from "bun:test";
+import { createTestAudioOutput, withMutedOutput } from "./audio-helpers";
 globalThis.__DEV__ = false;
 const events = [], synthesized = [];
+mock.module("../modules/tailscale-dns", () => ({ resolveTailscaleHost: async () => null }));
 mock.module("../src/lib/diagnostics", () => ({ recordDiagnostic: (event, data) => events.push({ event, data }), startDiagnostics() {} }));
 mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws", placeProvider: "apple" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
 mock.module("react", () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
@@ -45,7 +47,7 @@ class Socket {
 globalThis.WebSocket = Socket;
 const voice = await import("../src/lib/voice"), narrator = await import("../src/lib/narrator"), store = await import("../src/lib/store");
 const { tileIdAt } = await import("../shared/geo");
-await voice.loadVoice(true);
+await voice.loadVoice(withMutedOutput(createTestAudioOutput));
 async function until(fn) {
   const end = Date.now() + 2000;
   while (!fn()) {
@@ -55,13 +57,15 @@ async function until(fn) {
   }
 }
 let scenario = 0;
-function setup() {
+async function setup() {
   narrator.clearQueue();
   store.disconnect();
   events.length = 0;
   synthesized.length = 0;
+  Socket.current = undefined;
   const fix = { lat: 48.86 + scenario++ * 0.01, lng: 2.35, acc: 5, heading: 90, speed: 1.4, ts: Date.now() };
   store.connect();
+  await until(() => Socket.current);
   Socket.current.onopen?.();
   store.handleFix(fix);
   const id = tileIdAt(fix.lat, fix.lng);
@@ -86,7 +90,7 @@ const story = [
 const said = () => synthesized.join(" ");
 
 test("a finished story replays from its start when the Sprinter is tapped", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   expect(narrator.useNarrator().now).toBeNull();
@@ -98,7 +102,7 @@ test("a finished story replays from its start when the Sprinter is tapped", asyn
 });
 
 test("a drag let go while paused stands on that sentence; play continues from there, then the later parts", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   synthesized.length = 0;
@@ -114,7 +118,7 @@ test("a drag let go while paused stands on that sentence; play continues from th
 });
 
 test("seeking into a later part skips the earlier ones and the position follows the voice", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   synthesized.length = 0;
@@ -126,7 +130,7 @@ test("seeking into a later part skips the earlier ones and the position follows 
 });
 
 test("holding the Sprinter without dragging never toggles: let go and it carries on as it was", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   narrator.seekTo({ part: 0, sentence: 0 }, false);
@@ -141,7 +145,7 @@ test("holding the Sprinter without dragging never toggles: let go and it carries
 });
 
 test("swiping back plays the story heard before from its start, even after walking away; forward comes back", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   // walk on into another block with its own story
@@ -172,7 +176,7 @@ test("swiping back plays the story heard before from its start, even after walki
 });
 
 test("a story you swiped back to is finished even if you walk into a new block meanwhile; that block's story follows", async () => {
-  const { id, guide, send, complete } = setup();
+  const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
   await until(() => complete().length === 2);
   let fix = { ...store.getState().fix, lat: store.getState().fix.lat + 0.004 };

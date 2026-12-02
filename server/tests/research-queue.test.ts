@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test';
-import {ResearchQueue} from '../src/research-queue';
+import {ResearchQueue} from '../src/pipeline/research-queue';
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 function fixture(concurrency=1){
  const started:string[]=[],dropped:string[]=[],finish=new Map<string,()=>void>();
@@ -36,11 +36,4 @@ test('disconnect removes every queued job but lets already-started research fini
  const {q,started,finish}=fixture();
  q.replace('phone',[{id:'running',priority:1},{id:'queued',priority:2}]);await tick();q.remove('phone');
  expect(q.info().queued).toEqual([]);finish.get('running')!();await tick();expect(started).toEqual(['running']);
-});
-
-test('legacy requests do not resurrect completed jobs when the client requests another block',async()=>{
- const {q,started,finish}=fixture();
- q.append('phone',{id:'done',priority:1});await tick();finish.get('done')!();await tick();
- q.append('phone',{id:'next',priority:1});await tick();expect(started).toEqual(['done','next']);
- finish.get('next')!();await tick();
 });

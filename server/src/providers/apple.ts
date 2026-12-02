@@ -1,18 +1,19 @@
-import { tileBounds } from "../../../shared/geo";
-import { applePlacesForTile, borrowOsmLinks, promoteApple } from "../apple-places";
-import { rawInBounds } from "../db";
-import { ensureArea } from "../places";
+import { tileBounds } from "@shared/geo";
+import { ensureArea } from "../geo/places";
+import type { TourStore } from "../storage/db";
+import { applePlacesForTile, borrowOsmLinks, promoteApple } from "./apple-places";
 import type { PlaceProvider } from "./types";
 
-// Apple Maps via MapKit on this Mac (scripts/apple-places.swift). MapKit gives names, categories, addresses and
-// Look Around imagery, but no Wikipedia links, descriptions, photos or building heights — those come from the shared
-// enrichment step, matched through cached OpenStreetMap data.
-export const apple: PlaceProvider = {
-  id: "apple",
-  discover: (gridId, high) => applePlacesForTile(gridId, high),
-  promote: promoteApple,
-  supplement(gridId, places) {
-    borrowOsmLinks(places, rawInBounds(tileBounds(gridId), 0.0015));
-    void ensureArea(gridId).catch(() => {}); // fills the OSM cache used for links next time
-  },
-};
+// Apple Maps via native MapKit helper (`server/native/`). MapKit gives names, categories, addresses and
+// Look Around imagery, while Wikipedia links, descriptions, photos and heights come from shared enrichment.
+export function createAppleProvider(store: TourStore): PlaceProvider {
+  return {
+    id: "apple",
+    discover: (gridId, high) => applePlacesForTile(gridId, high),
+    promote: promoteApple,
+    supplement(gridId, places) {
+      borrowOsmLinks(places, store.rawInBounds(tileBounds(gridId), 0.0015));
+      void ensureArea(gridId, { store }).catch(() => {});
+    },
+  };
+}
