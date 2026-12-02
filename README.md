@@ -299,7 +299,7 @@ narrative: research can establish depth, with 600–900 words for rich areas and
 are available, without padding. Version 9 refreshes older short guides. Long player titles shrink and
 can use two lines inside the sun's curved bounds.
 
-Measured experiments and limitations: [experimentation/README.md](experimentation/README.md).
+Measured experiments and limitations are kept in `experimentation/`, which is local only (not in git).
 These changes require the updated phone JavaScript bundle for street areas and the title layout.
 
 

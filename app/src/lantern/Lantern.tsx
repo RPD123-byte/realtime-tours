@@ -1,32 +1,43 @@
 /**
  * Lantern, the reader's guide: the rig from the "Lantern, Rigged" artifact (src/lantern/lanternSource.ts, copied from
- * experimentation/story-design/lantern-rig/lantern.js by scripts/lantern-source.ts), drawn in a transparent web view so
- * she looks exactly as designed: traced robe and hood, halftone shading, IK legs, swinging lantern, scarf in the wind.
- * Paused she sits on the ground holding her feet, the lantern set down beside her (the bike lying behind her if you
- * were cycling). No touch handling here: the reader's ground line wraps her.
+ * app/lantern/lantern.js by scripts/lantern-source.ts), drawn in a transparent web view so
+ * she looks exactly as designed. In light mode she wears the explorer outfit (the rig's default): bucket hat,
+ * periwinkle shirt, yellow capris and binoculars. Walking or cycling she looks through them with both hands; dragged
+ * she holds them up in her right hand; paused she sits holding her feet with them on the strap round her neck (the bike
+ * lying behind her if you were cycling). In dark mode she wears her robe instead, recoloured mauve (#987284), with the
+ * scarf in the app's yellow and her lantern lit while she goes, throwing a pool of light on the line under her.
+ * No touch handling here: the reader's ground line wraps her.
  */
 import { useEffect, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";
-import type { Mode } from "../sprinter/rig";
+import { useTheme } from "../theme";
 import { LANTERN_JS } from "./lanternSource";
 
 /** The rig's pose for each of the reader's states. */
+/** What the reader asks her to do; each is drawn as one of the rig's poses below. */
+export type Mode = "stand" | "sprint" | "bike" | "bikeStill" | "held" | "back";
 const POSE: Record<Mode, string> = { stand: "sit", sprint: "walk", bike: "bike", bikeStill: "sitBike", held: "held", back: "back" };
 
-// The rig's units: her hips stand at x 272, the ground is y 660 and she is ~630 tall to the top of the pom-pom.
-// The web view shows x -120..580, y -60..668: room for the bike lying behind her, the lantern's glow and the scarf.
-const VB = { x: -120, y: -60, w: 700, h: 728 }, CENTRE_X = 272, GROUND_Y = 660;
+// The rig's units: her hips stand at x 272, the ground is y 660 and she is ~600 tall to the top of her hat.
+// The web view shows x -120..580, y -60..708: room for the bike lying behind her, the binoculars held up and, at
+// night, the pool of light under her.
+const VB = { x: -120, y: -60, w: 700, h: 768 }, CENTRE_X = 272, GROUND_Y = 660;
 /** Her touch box on the line: she stands this tall (points), centred, her feet on its bottom edge. */
 export const LANTERN_H = 76;
-const K = LANTERN_H / 630;
+const K = LANTERN_H / 600;
 export const LANTERN_W = 60;
 
-function page(mode: string) {
+// Dark mode: the robe in mauve, its edge, shade and halftone dots worked down from it (as in the design page).
+// Set before she is made: the rig builds its dot patterns once.
+const NIGHT_ROBE = { robe: "#987284", robeEdge: "#866272", robeTint: "#6C4B5B", dotA: "#3A2030" };
+
+function page(mode: string, dark: boolean) {
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-user-select:none}svg{position:absolute;inset:0;width:100%;height:100%}</style></head>
 <body><svg id="s"></svg><script>${LANTERN_JS.replace(/<\/script/gi, "<\\/script")}
-var rig = LanternRig.create(document.getElementById('s'), { mode: ${JSON.stringify(mode)} });
+${dark ? `Object.assign(LanternRig.colors, ${JSON.stringify(NIGHT_ROBE)});` : ""}
+var rig = LanternRig.create(document.getElementById('s'), { mode: ${JSON.stringify(mode)}${dark ? ", outfit: 'robe', pool: true" : ""} });
 document.getElementById('s').setAttribute('viewBox', '${VB.x} ${VB.y} ${VB.w} ${VB.h}');
 window.lanternApply = function (o) {
   rig.set({ mode: o.mode });
@@ -37,14 +48,16 @@ window.lanternApply = function (o) {
 
 export type LanternProps = { mode: Mode; active: boolean; still?: boolean };
 
-/** The figure, LANTERN_W × LANTERN_H points; her drawing reaches past that box (bike, scarf, glow) without clipping. */
+/** The figure, LANTERN_W × LANTERN_H points; her drawing reaches past that box (bike, hat brim, binoculars) without clipping. */
 export function LanternFigure({ mode, active, still = false }: LanternProps) {
   const web = useRef<WebView<object>>(null);
   const loaded = useRef(false);
   const pose = POSE[mode];
   const running = active && !still;
-  // the page is built once, in the first pose; later changes are sent to it
-  const html = useMemo(() => page(pose), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const { dark } = useTheme();
+  // the page is built once per outfit (light: explorer, dark: robe), in the pose of that moment; later poses are sent to it
+  const html = useMemo(() => page(pose, dark), [dark]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { loaded.current = false; }, [dark]); // a new outfit is a new page: wait for it to load
   const latest = useRef({ mode: pose, running });
   const send = () => { if (loaded.current) web.current?.injectJavaScript(`window.lanternApply(${JSON.stringify(latest.current)});true;`); };
   useEffect(() => { latest.current = { mode: pose, running }; send(); }, [pose, running]);

@@ -14,7 +14,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutRectangle, ScrollView as RNScrollView } from "react-native";
 import { GestureDetector, GestureStateManager, ScrollView, useManualGesture } from "react-native-gesture-handler";
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { distanceM } from "../../shared/geo";
@@ -25,7 +25,8 @@ import { useMovement } from "../lib/movement";
 import { useStore } from "../lib/store";
 import { buildTimeline, type Pos } from "../lib/timeline";
 import { speechDuration, useVoiceStatus, loadVoice } from "../lib/voice";
-import { C, F, R } from "../theme";
+import { chooseAppearance, followPhoneAppearance } from "../lib/appearance";
+import { F, READER, useStyles, useTheme, type Theme } from "../theme";
 import { GroundLine } from "./GroundLine";
 import { LookAroundCard, PlacePhoto } from "./Places";
 import { distanceLabel, inlinePlaces, type InlinePlace } from "./nearby";
@@ -44,6 +45,7 @@ export function Reader({ visible, onDev }: { visible: boolean; onDev?: () => voi
   const [mounted, setMounted] = useState(visible);
   const { height: H } = useWindowDimensions();
   const reduce = useReducedMotion();
+  const st = useStyles(make);
   if (visible && !mounted) setMounted(true);
   if (!visible && mounted && reduce) setMounted(false);
   const y = useSharedValue(visible ? 0 : H);
@@ -62,6 +64,8 @@ export function Reader({ visible, onDev }: { visible: boolean; onDev?: () => voi
 
 function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void; reduce: boolean }) {
   const insets = useSafeAreaInsets();
+  const st = useStyles(make);
+  const { C, dark } = useTheme();
   const { width: W, height: H } = useWindowDimensions();
   const appActive = useAppActive();
   const n = useNarrator();
@@ -232,7 +236,6 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
                     onLines={(lines) => { paraLines.current[i] = lines; }} />
                 </View>
               ))}
-              {story.streaming && <Text style={[st.p, st.more]}>The rest of this story is still being written…</Text>}
             </ScrollView>
           </Animated.View>
           {ghost && (
@@ -245,9 +248,12 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
         </View>
       </GestureDetector>
 
-      {/* top: fade and (dev builds) the settings */}
+      {/* top: fade, light or dark, and (dev builds) the settings */}
       <LinearGradient pointerEvents="none" colors={[C.bg, C.bg, C.bg + "00"]} locations={[0, 0.56, 1]} style={[st.topFade, { height: top + 50 }]} />
       <View pointerEvents="box-none" style={[st.nav, { top: top + 2 }]}>
+        <Glass label={dark ? "Switch to light mode" : "Switch to dark mode"} hint="Long press to follow the phone's setting again"
+          icon={dark ? "white-balance-sunny" : "weather-night"}
+          onPress={() => chooseAppearance(dark ? "light" : "dark")} onLongPress={followPhoneAppearance} />
         {onDev && <Glass label="Walk and connection settings" onPress={onDev} icon="dots-horizontal" />}
       </View>
 
@@ -264,16 +270,33 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   );
 }
 
-function Glass({ label, onPress, icon }: { label: string; onPress: () => void; icon: string }) {
+function Glass({ label, hint, onPress, onLongPress, icon }: { label: string; hint?: string; onPress: () => void; onLongPress?: () => void; icon: string }) {
+  const st = useStyles(make);
+  const { C, blur } = useTheme();
   return (
     <Pressable onPress={() => { void Haptics.selectionAsync(); onPress(); }} accessibilityRole="button" accessibilityLabel={label}
+      accessibilityHint={hint} onLongPress={onLongPress && (() => { void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); onLongPress(); })}
       hitSlop={4} style={({ pressed }) => pressed && { transform: [{ scale: 0.94 }] }}>
-      <BlurView intensity={30} tint="light" style={st.glass}>
+      <BlurView intensity={30} tint={blur} style={st.glass}>
         <MaterialCommunityIcons name={icon as never} size={21} color={C.ink} />
       </BlurView>
     </Pressable>
   );
 }
+
+// The reader's vertical rhythm (theme.ts, READER): lines 56 apart; a line with a street view is a row of its own, as
+// tall as the picture plus one gap between lines, so the picture has the same room above and below it as a line of text
+// has from the next. Text can't give one line more room than another, so the paragraph is laid out once unseen to find
+// its line breaks, then drawn line by line, each line its own row.
+const { size: SIZE, line: LINE, thumbRow: THUMB_ROW, thumbH: THUMB_H, thumbW: THUMB_W } = READER;
+// The sentence being said gets a box that hugs its words, as in the reader design: as tall as the face (Libre Caslon's
+// ascent + descent) plus 3 above and below, 2 either side, round corners.
+const FACE_H = SIZE * (970 + 260) / 1000, PAD_Y = 3, PAD_X = 2, SPACE_W = SIZE * 0.272 - 0.08;
+type LineBox = { x: number; y: number; width: number; height: number; text?: string };
+type Ends = { n: number; w: number };
+const ends = (lines: LineBox[]): Ends => { const l = lines.at(-1); return l ? { n: lines.length - 1, w: l.x + l.width } : { n: 0, w: 0 }; };
+type Piece = { at: number; s: string } | { at: number; v: InlinePlace };
+type Row = { y: number; h: number; x: number; width: number; text: string; bits: Piece[] };
 
 /** One part of the story: its sentences, the one being said highlighted, a street view after each place's first mention. */
 const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpen, onLines }: {
@@ -282,67 +305,159 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpe
   onLines?: (lines: { end: number; y: number }[]) => void;
 }) {
   const ss = useMemo(() => sentences(text), [text]);
+  const st = useStyles(make);
+  const { R } = useTheme();
+  // the street views that are drawn: in a sentence, after its first character
+  const thumbs = useMemo(() => inline.filter((v) => ss.some((s) => v.at > s.at && v.at <= s.at + s.text.length)).sort((a, b) => a.at - b.at), [inline, ss]);
+  // the paragraph as iOS lays it out: the text with a space and the street view after each place's first mention
+  const pieces = useMemo(() => {
+    const out: Piece[] = [];
+    let from = 0, at = 0;
+    for (const v of thumbs) {
+      const s = text.slice(from, v.at) + " ";
+      out.push({ at, s }); at += s.length;
+      out.push({ at, v }); at += 1;
+      from = v.at;
+    }
+    out.push({ at, s: text.slice(from) });
+    return out;
+  }, [text, thumbs]);
+  const total = pieces.reduce((n, p) => n + ("s" in p ? p.s.length : 1), 0);
+
+  // its lines, measured unseen, become rows: their pieces, and where each row sits
+  const [rows, setRows] = useState<{ total: number; rows: Row[] } | null>(null);
+  const laidOut = (lines: LineBox[]) => {
+    let a = 0, y = 0;
+    const out: Row[] = [];
+    for (const l of lines) {
+      // a street view counts as one character in iOS's line texts
+      const b = a + l.text!.length, bits: Piece[] = [];
+      for (const p of pieces) {
+        if ("v" in p) { if (p.at >= a && p.at < b) bits.push(p); continue; }
+        const lo = Math.max(a, p.at), hi = Math.min(b, p.at + p.s.length);
+        if (hi > lo) bits.push({ at: lo, s: p.s.slice(lo - p.at, hi - p.at) });
+      }
+      const h = bits.some((p) => "v" in p) ? THUMB_ROW : LINE;
+      out.push({ y, h, x: l.x, width: l.width, text: l.text!, bits });
+      a = b; y += h;
+    }
+    if (a !== total) { if (__DEV__) console.log(`[reader] line texts (${a}) don't add up to the paragraph (${total}): drawn as one block`); setRows(null); return; }
+    const sig = JSON.stringify(out);
+    setRows((o) => (o && o.total === total && JSON.stringify(o.rows) === sig ? o : { total, rows: out }));
+    update("lines", out.map((r) => ({ x: r.x, width: r.width, y: r.y, height: r.h, text: r.text })));
+    if (onLines) { let end = 0; onLines(out.map((r) => ({ end: (end += r.text.length), y: r.y }))); }
+  };
+  const ready = rows && rows.total === total ? rows.rows : null;
+
+  // where the sentence being said starts and ends: its first word alone, the text up to the end of that word and up to
+  // the sentence's end, each laid out unseen at the same width; the last line of each says which line and how far along
+  const s = cur >= 0 ? ss[cur] : undefined;
+  const cuts = useMemo(() => {
+    if (!s) return null;
+    const sp = s.text.search(/\s/);
+    return [s.at, s.at + (sp < 0 ? s.text.length : sp), s.at + s.text.length];
+  }, [s]);
+  // the measurements so far for these cuts, the paragraph's rows, and the boxes last drawn (kept until the next
+  // sentence's are all measured, so nothing flickers)
+  const key = cuts ? `${text.length}:${cuts.join(",")}` : "";
+  const [hl, setHl] = useState<{ key: string; e: (Ends | null)[]; lines: LineBox[] | null; boxes: LineBox[]; shown: string }>(
+    { key: "", e: [], lines: null, boxes: [], shown: "" });
+  const update = (k: number | "lines", v: Ends | LineBox[]) => setHl((o) => {
+    const n = { ...o, e: o.key === key ? [...o.e] : [null, null, null], key };
+    if (k === "lines") n.lines = v as LineBox[]; else n.e[k] = v as Ends;
+    if (!cuts || !n.lines || n.e.some((x) => !x)) return n;
+    const [lead, word, end] = n.e as Ends[];
+    const first = word.n, last = end.n;
+    // the box starts where the first word starts: the end of that word less the word's own width
+    const x0 = Math.max(0, word.w - lead.w);
+    const r: LineBox[] = [];
+    for (let L = first; L <= last && L < n.lines.length; L++) {
+      const ln = n.lines[L];
+      // a line that wraps inside the sentence counts the space it broke at; the box stops at the word
+      const a = L === first ? x0 : ln.x, b = L === last ? end.w : ln.x + ln.width - ((ln.text ?? "").length - (ln.text ?? "").trimEnd().length) * SPACE_W;
+      if (b > a) r.push({ x: a - PAD_X, width: b - a + 2 * PAD_X, y: ln.y + (ln.height - FACE_H) / 2 - PAD_Y, height: FACE_H + 2 * PAD_Y });
+    }
+    return { ...n, boxes: r, shown: key };
+  });
+  const measured = (k: number) => (e: { nativeEvent: { lines: LineBox[] } }) => update(k, ends(e.nativeEvent.lines));
+
+  const upTo = (n: number) => {
+    const out: React.ReactNode[] = [];
+    let from = 0;
+    for (const v of thumbs) {
+      if (v.at > n) break;
+      out.push(text.slice(from, v.at), " ");
+      out.push(<View key={v.place.id} style={st.thumbSlot} />);
+      from = v.at;
+    }
+    out.push(text.slice(from, n));
+    return out;
+  };
+  const thumb = (v: InlinePlace, slot: number) =>
+    <Thumb key={v.place.id} place={v.place} d={dist(v.place)} faded={read} onOpen={onOpen} slot={slot} />;
+
   return (
-    <Text style={[st.p, read && st.read]}
-      onTextLayout={onLines && ((e) => { let end = 0; onLines(e.nativeEvent.lines.map((l) => ({ end: (end += l.text.length), y: l.y }))); })}>
-      {ss.map((s, j) => {
-        const end = s.at + s.text.length, bits: React.ReactNode[] = [];
-        let from = s.at;
-        for (const v of inline) {
-          if (v.at <= s.at || v.at > end) continue;
-          bits.push(text.slice(from, v.at), " ");
-          bits.push(<Thumb key={v.place.id} place={v.place} d={dist(v.place)} faded={read} onOpen={onOpen} />);
-          from = v.at;
-        }
-        bits.push(text.slice(from, end));
-        return (
-          <Fragment key={j}>
-            <Text style={j === cur ? st.hl : undefined}>{bits}</Text>
-            {j < ss.length - 1 ? " " : ""}
-          </Fragment>
-        );
-      })}
-    </Text>
+    <View style={st.para}>
+      {cuts && hl.boxes.map((b, k) => (
+        <Animated.View key={`${hl.shown}.${k}`} entering={FadeIn.duration(350)} exiting={FadeOut.duration(350)} pointerEvents="none"
+          style={[st.hlBox, { left: b.x, top: b.y, width: b.width, height: b.height, backgroundColor: R.hl }]} />
+      ))}
+      <Text style={[st.p, st.measure]} pointerEvents="none" aria-hidden onTextLayout={(e) => laidOut(e.nativeEvent.lines)}>{upTo(text.length)}</Text>
+      {cuts && cuts.map((n, k) => (
+        <Text key={k} style={[st.p, st.measure]} pointerEvents="none" aria-hidden onTextLayout={measured(k)}>{k === 0 ? text.slice(cuts[0], cuts[1]) : upTo(n)}</Text>
+      ))}
+      {ready ? ready.map((r, i) => (
+        <View key={i} style={[st.row, { height: r.h }]}>
+          {r.bits.map((p, j) => "v" in p ? thumb(p.v, THUMB_H)
+            : <Text key={j} style={[st.p, st.piece, read && st.read]} numberOfLines={1}>{j === r.bits.length - 1 ? p.s.trimEnd() : p.s}</Text>)}
+        </View>
+      )) : (
+        // not laid out yet (or iOS counted the line differently): the paragraph as one block, street views in its lines
+        <Text style={[st.p, read && st.read]}>
+          {pieces.map((p, j) => "v" in p ? thumb(p.v, LINE) : <Fragment key={j}>{p.s}</Fragment>)}
+        </Text>
+      )}
+    </View>
   );
 });
 
 /** A place's street view, in the line, right after its name: tap it to look around. */
-function Thumb({ place, d, faded, onOpen }: { place: GuidePlace; d: number | null; faded: boolean; onOpen?: (p: GuidePlace, from: LayoutRectangle) => void }) {
+function Thumb({ place, d, faded, onOpen, slot }: { place: GuidePlace; d: number | null; faded: boolean; onOpen?: (p: GuidePlace, from: LayoutRectangle) => void; slot: number }) {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const label = distanceLabel(d);
-  // A line here can't grow to fit it (the web one does). The box in the line is exactly one line tall, which iOS puts
-  // on the line; the picture sits centred in it and shorter than the line, so pictures on lines one above the other
-  // never touch.
-  const [h, lh] = [48, 52];
-  const w = Math.round(h * 124 / 66);
+  const st = useStyles(make);
+  // The reader design's size. In its own row it fills the slot; in a plain line (before the paragraph is laid out
+  // line by line) the slot is one line tall and the picture sits centred on it.
   return (
-    <View style={{ width: w, height: lh, marginHorizontal: 3 }}>
-      <View ref={ref} style={[st.thumb, { top: (lh - h) / 2, height: h }, faded && { opacity: 0.6 }]}>
+    <View style={{ width: THUMB_W, height: slot, marginHorizontal: 3 }}>
+      <View ref={ref} style={[st.thumb, { top: (slot - THUMB_H) / 2, height: THUMB_H }, faded && { opacity: 0.6 }]}>
         <Pressable style={StyleSheet.absoluteFill} disabled={!onOpen} accessibilityRole="button"
           accessibilityLabel={`Street view of ${place.name}${label ? `, ${label}` : ""}. Opens Look Around.`}
           onPress={() => ref.current?.measureInWindow((x, y, width, height) => onOpen?.(place, { x, y, width, height }))}>
           <PlacePhoto place={place} style={[StyleSheet.absoluteFill, { borderRadius: 14 }]} />
-          {label && <Text style={st.thumbD}>{label}</Text>}
         </Pressable>
       </View>
     </View>
   );
 }
 
-const st = StyleSheet.create({
+const make = ({ C, R }: Theme) => StyleSheet.create({
   screen: { backgroundColor: C.bg, zIndex: 40 },
-  // a street view fits inside its line, so a paragraph needs no room above it; paragraphs are 22 apart
-  p: { fontFamily: F.reader, fontSize: 25, lineHeight: 52, letterSpacing: -0.08, color: C.ink, marginBottom: 22 },
+  p: { fontFamily: F.reader, fontSize: SIZE, lineHeight: LINE, letterSpacing: -0.08, color: C.ink },
+  para: { marginBottom: READER.para },
+  row: { flexDirection: "row", alignItems: "center", overflow: "visible" },
+  piece: { flexShrink: 0 },
   read: { color: R.read },
-  hl: { backgroundColor: R.hl },
-  more: { color: C.faint, fontStyle: "italic" },
-  thumb: { position: "absolute", left: 0, right: 0, borderRadius: 14, backgroundColor: "#D9D6CF",
+  hlBox: { position: "absolute", borderRadius: 7 },
+  // laid out unseen, only to find where the sentence being said sits
+  measure: { position: "absolute", left: 0, right: 0, top: 0, opacity: 0 },
+  thumbSlot: { width: THUMB_W, height: LINE, marginHorizontal: 3 },
+  thumb: { position: "absolute", left: 0, right: 0, borderRadius: 14, backgroundColor: C.photo,
     shadowColor: "#281E14", shadowOpacity: 0.4, shadowRadius: 7, shadowOffset: { width: 0, height: 6 } },
-  thumbD: { position: "absolute", left: 4, bottom: 4, fontSize: 10, lineHeight: 12, fontWeight: "700", color: C.ink, backgroundColor: "rgba(255,255,255,0.92)", paddingHorizontal: 4, paddingVertical: 2, borderRadius: 5, overflow: "hidden" },
   topFade: { position: "absolute", left: 0, right: 0, top: 0 },
   bottomFade: { position: "absolute", left: 0, right: 0, bottom: 0 },
   nav: { position: "absolute", left: 16, right: 16, flexDirection: "row", justifyContent: "space-between", zIndex: 22 },
-  glass: { width: 42, height: 42, borderRadius: 21, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.72)",
-    borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(0,0,0,0.06)" },
+  glass: { width: 42, height: 42, borderRadius: 21, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: C.glass,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: C.hair },
   // the pill is a view: a bordered Text with a line taller than its inside pushed the digits down and clipped them
 });

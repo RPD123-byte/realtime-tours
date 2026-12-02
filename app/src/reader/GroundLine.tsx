@@ -14,9 +14,8 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withT
 import { replayStory, scrubBegin, scrubCancel, scrubCommit, seekTo, togglePause } from "../lib/narrator";
 import { locate, minutesLeft, progressOf, remainingS, stepSentence, type Pos, type Timeline } from "../lib/timeline";
 import { speedLabel } from "../lib/movement";
-import { LANTERN_H, LANTERN_W, LanternFigure } from "../lantern/Lantern";
-import type { Mode } from "../sprinter/rig";
-import { C, R } from "../theme";
+import { LANTERN_H, LANTERN_W, LanternFigure, type Mode } from "../lantern/Lantern";
+import { useStyles, useTheme, type Theme } from "../theme";
 
 export const LINE_INSET = 38; // her bike and her streaming scarf reach ~30 pt either side of her centre
 const TAP_MS = 450;
@@ -39,12 +38,23 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
   const [sad, setSad] = useState(false);
   const dragging = useRef(false);
 
-  // the line follows the voice word by word; a jump (a seek, another story) glides there
+  // While the voice plays she walks at its pace, steadily, to the end of the sentence it's saying: each word report
+  // only re-aims her (same place, same pace) instead of starting a little dash of its own, so there are no lurches and
+  // stops. Paused, a seek or another story: she glides to where the story is.
   useEffect(() => {
     if (dragging.current) return;
-    const jump = Math.abs(target - prog.get()) > 0.05;
-    prog.set(reduce ? target : withTiming(target, { duration: jump ? 600 : 420, easing: jump ? glide : Easing.linear }));
-  }, [target, reduce, prog]);
+    if (reduce || tl.total <= 0) { prog.set(target); return; }
+    const off = Math.abs(target - prog.get()) * tl.total; // seconds of story between her and the voice
+    const s = tl.parts[pos.part]?.sentences[pos.sentence];
+    if (!playing || finished || !s || off > 4) {
+      prog.set(withTiming(target, { duration: off > 4 ? 600 : 300, easing: glide }));
+      return;
+    }
+    const end = Math.min(1, (s.start + s.dur) / tl.total);
+    // she reaches the sentence's end when the voice does: the time left is the voice's, not her distance
+    const secs = Math.max(0.15, ((end - target) * tl.total) / Math.max(0.1, rate));
+    prog.set(end > prog.get() ? withTiming(end, { duration: secs * 1000, easing: Easing.linear }) : prog.get());
+  }, [target, playing, finished, rate, tl, pos.part, pos.sentence, reduce, prog]);
 
   const mode: Mode = held ? (back ? "back" : "held") : sad ? "back" : !playing ? (riding ? "bikeStill" : "stand") : riding ? "bike" : "sprint";
 
@@ -99,7 +109,9 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
     },
     onTouchesUp: (e) => {
       const s = g.current;
-      const tap = !s.moved && Date.now() - s.down < TAP_MS;
+      // a press that never moved is a tap however long it took: timed on a busy JS thread, a quick tap could come out
+      // longer than TAP_MS, count as a hold, and the story carried on when she was put down
+      const tap = !s.moved;
       const wasHolding = s.holding, preview = s.preview;
       reset();
       GestureStateManager.deactivate(e.handlerTag);
@@ -138,6 +150,9 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
     return { opacity: 1 - 0.45 * u, transform: [{ scale: 1 - 0.45 * u }] };
   });
   const fill = useAnimatedStyle(() => ({ width: prog.value * tw }));
+
+  const { C } = useTheme();
+  const st = useStyles(make);
 
   const left = remainingS(tl, pos, rate);
   const label = `Lantern, ${riding ? "on her bike" : "on foot"}. ${finished ? "Play the story again" : playing ? "Pause the story" : "Play the story"}; drag her to move through it.`;
@@ -183,7 +198,7 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
   );
 }
 
-const st = StyleSheet.create({
+const make = ({ C, R }: Theme) => StyleSheet.create({
   bar: { position: "absolute", left: 0, bottom: 0, height: 200 },
   track: { position: "absolute", height: 2, borderRadius: 2, backgroundColor: C.line },
   fill: { position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 2, backgroundColor: C.ink },

@@ -1,7 +1,8 @@
 import { requireNativeView } from "expo";
 import type { ViewProps } from "react-native";
 
-export type LookAroundState = { state: "loading" | "ready" | "unavailable" | "error"; message?: string };
+/** `away`: metres from the place to the street view shown (0 at the place; up to 300 when Apple has none closer) */
+export type LookAroundState = { state: "loading" | "ready" | "unavailable" | "error"; message?: string; away?: number };
 export type LookAroundViewProps = ViewProps & {
   /** the place's Apple Maps id (without the "apple:" prefix), when it has one */
   placeId?: string | null;

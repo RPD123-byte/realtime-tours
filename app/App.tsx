@@ -15,7 +15,9 @@ import { levelFix, startLevel, stopLevel } from "./src/lib/levelSensor";
 import { recordDiagnostic } from "./src/lib/diagnostics";
 
 import { connect, disconnect, getState, handleFix, requestRoute, setFixSendMs, useStore } from "./src/lib/store";
-import { C } from "./src/theme";
+import { useTheme } from "./src/theme";
+import { applySavedAppearance } from "./src/lib/appearance";
+applySavedAppearance();
 setRouteRequester(requestRoute);
 
 const START_SIM = !!(Constants.expoConfig?.extra as any)?.startSim;
@@ -25,11 +27,12 @@ export default function App() {
   // arrived: the reader's street views sat where the narrower system text had put them (over the words), and some
   // paragraphs stayed in the system face. If the fonts fail, the whole app uses the system face from the start.
   const [fontsLoaded, fontError] = useFonts({ Newsreader_400Regular, Newsreader_600SemiBold, LibreCaslonText_400Regular });
+  const { C } = useTheme();
   if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="dark" />
+        <StatusBar style="auto" />
         <Main />
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -41,6 +44,7 @@ function Main() {
   const [speed, setSpeed] = useState(3);
   const [dev, setDev] = useState(false);
   const [gpsError, setGpsError] = useState<string | null>(null);
+  const { C } = useTheme();
 
   // whether there is a fix, not the fix itself: the page doesn't re-render as you move (only the map's dot does)
   const hasFix = useStore((s) => !!s.fix);

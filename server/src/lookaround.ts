@@ -25,7 +25,8 @@ export function lookAround(appleId: string): Promise<string | null> {
   if (!/^[A-Za-z0-9]{6,64}$/.test(appleId)) return Promise.resolve(null);
   const file = `${dir}${appleId}.jpg`, none = `${dir}${appleId}.none`;
   if (existsSync(file)) return Promise.resolve(file);
-  if (existsSync(none) && Date.now() - statSync(none).mtimeMs < 7 * 86400_000) return Promise.resolve(null);
+  // "none" is kept a day, and forgotten when the helper changes (it now looks up to 300 m from the place)
+  if (existsSync(none) && Date.now() - statSync(none).mtimeMs < 86400_000 && statSync(none).mtimeMs > statSync(source).mtimeMs) return Promise.resolve(null);
   if (!pending.has(appleId)) {
     pending.set(appleId, (async () => {
       await (built ??= build().catch((e) => { built = undefined; throw e; }));
@@ -33,7 +34,7 @@ export function lookAround(appleId: string): Promise<string | null> {
       running++;
       try {
         const p = Bun.spawn([binary, appleId, file], { stdout: "ignore", stderr: "pipe" });
-        const timer = setTimeout(() => p.kill(), 20_000);
+        const timer = setTimeout(() => p.kill(), 45_000); // the ring search can take a few dozen requests
         const code = await p.exited;
         clearTimeout(timer);
         if (code === 0 && existsSync(file)) return file;

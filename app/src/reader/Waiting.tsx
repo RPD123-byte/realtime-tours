@@ -6,7 +6,7 @@ import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LANTERN_H, LANTERN_W, LanternFigure } from "../lantern/Lantern";
-import { C, F, R } from "../theme";
+import { F, READER, useStyles, type Theme } from "../theme";
 import { LINE_INSET } from "./GroundLine";
 
 export function Waiting({ title, body }: { title: string; body?: string | null }) {
@@ -14,9 +14,10 @@ export function Waiting({ title, body }: { title: string; body?: string | null }
   const { height: H } = useWindowDimensions();
   const reduce = useReducedMotion();
   const small = H < 750;
+  const st = useStyles(make);
   const base = Math.max(insets.bottom, 12) - 34; // same geometry as the reader's ground line
   return (
-    <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]} accessibilityLiveRegion="polite">
+    <View style={[StyleSheet.absoluteFill, st.page]} accessibilityLiveRegion="polite">
       <View style={{ paddingTop: insets.top + (small ? 64 : 66), paddingHorizontal: 24 }}>
         <Text style={[st.p, small && st.pSmall]}>{title}</Text>
         {body ? <Text style={[st.p, small && st.pSmall, st.read]}>{body}</Text> : null}
@@ -30,8 +31,9 @@ export function Waiting({ title, body }: { title: string; body?: string | null }
   );
 }
 
-const st = StyleSheet.create({
-  p: { fontFamily: F.reader, fontSize: 25, lineHeight: 52, letterSpacing: -0.08, color: C.ink, marginBottom: 22 },
+const make = ({ C, R }: Theme) => StyleSheet.create({
+  page: { backgroundColor: C.bg },
+  p: { fontFamily: F.reader, fontSize: READER.size, lineHeight: READER.line, letterSpacing: -0.08, color: C.ink, marginBottom: READER.para },
   pSmall: { fontSize: 19, lineHeight: 40, marginBottom: 16 },
   read: { color: R.read },
   track: { position: "absolute", height: 2, borderRadius: 2, backgroundColor: C.line },

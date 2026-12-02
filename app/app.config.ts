@@ -18,7 +18,7 @@ const config: ExpoConfig = {
   version: "0.1.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
-  userInterfaceStyle: "light",
+  userInterfaceStyle: "automatic", // light and dark mode follow the phone
   ios: {
     bundleIdentifier: "com.realtimetours.app",
     supportsTablet: false,

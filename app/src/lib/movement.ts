@@ -12,7 +12,6 @@ export type PaceOverride = "auto" | "walk" | "bike";
 let override: PaceOverride = "auto";
 const subs = new Set<() => void>();
 export function setPaceOverride(v: PaceOverride) { override = v; subs.forEach((f) => f()); }
-export const paceOverride = () => override;
 export const usePaceOverride = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => override);
 
 function usePace(): Pace {

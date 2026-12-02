@@ -90,12 +90,6 @@ type NState = {
   scrubbing: boolean;
 };
 
-/** A block story's parts as written (markers removed), for the player to show the whole story. */
-export function storyParts(tileId?: string): string[] {
-  const g = tileId ? guides.get(tileId) : undefined;
-  return (g?.story ?? []).map((p) => stripMarkers(p.text));
-}
-
 let s: NState = { now: null, queue: [], paused: false, voiceName: VOICE_LABEL, voiceQuality: "Kokoro", line: null, rate: 1, last: null, plays: 0, pos: null, history: [], histAt: -1, scrubbing: false };
 const subs = new Set<() => void>();
 // The player re-renders the transcript on every word. Off screen nobody sees it, so word-by-word updates (only `line`
@@ -143,9 +137,6 @@ let silent = false;
 function onSimulator(): boolean {
   try { return require("expo-device").isDevice === false; } catch { return false; } // older builds lack expo-device
 }
-/** A story is on screen in the player (playing, paused or just finished). */
-export const storyShown = () => !!(s.now ?? s.last);
-
 export async function initNarrator() {
   loadPause();
   if (__DEV__ && onSimulator()) { silent = true; console.log("[narrate] simulator: silent mode (no audio)"); }
@@ -338,9 +329,13 @@ function loadPause() {
 function notePause() {
   const item = s.now;
   const tile = item?.tileId ?? lastGuide?.tile_id ?? null;
-  const g = (tile && guides.get(tile)) || lastGuide;
-  const area = isBlock(tile) ? tile : lastFix ? activeAreaId(lastFix, confirmedArea) : null;
-  savePause({ area: isBlock(area) ? area : null, summary: summaryOf(g), lat: lastFix?.lat ?? 0, lng: lastFix?.lng ?? 0, at: Date.now() });
+  // the block you're standing in, not the one the story is about: walking on, a story often still plays from the block
+  // behind you, and scoping the pause to that one let the next two fixes lift it a second after you paused
+  const here = lastFix ? activeAreaId(lastFix, confirmedArea) : null;
+  const area = isBlock(here) ? here : isBlock(tile) ? tile : null;
+  const g = (area && guides.get(area)) || lastGuide;
+  confirmedArea = area; // your side of the street, kept through GPS jitter from here on
+  savePause({ area, summary: summaryOf(g), lat: lastFix?.lat ?? 0, lng: lastFix?.lng ?? 0, at: Date.now() });
   recordDiagnostic("playback.user_pause", { scope: userPause, key: item?.key });
 }
 /** Lifts your pause once you're confirmed in another block with another summary. Returns true if it was lifted. */
@@ -673,7 +668,7 @@ function storyItems(guide: TileGuide): Item[] {
     };
   });
 }
-// A narrative still being written streams in part by part; each new part is queued as it arrives.
+// A narrative is queued whole, once written (see narrateFor); parts already queued aren't queued again.
 const queuedParts = new Map<string, number>(); // tile -> parts queued so far
 const storyStarted = (tileId: string) => queuedParts.has(tileId);
 const enteredAt = new Map<string, number>();
@@ -738,11 +733,14 @@ export function narrateFor(fix: Fix | null, guide: TileGuide | undefined) {
     }
   }
 
-  // 2a) the block's story, queued part by part as it streams in
-  if (guide.story?.length) {
+  // 2a) the block's story, once all of it is written: parts arrive as the server writes them (the opening in seconds,
+  // the rest after its research, a minute or more later), and a story started early ran dry halfway and showed itself
+  // being written. Until it's whole, the wait below covers the block with its places.
+  const whole = !!guide.story?.length && !guide.draft && !guide.streaming;
+  if (whole) {
     if (!storyStarted(guide.tile_id) && fellBack.has(guide.tile_id)) set({ queue: s.queue.filter((i) => i.story || !i.place) });
     queueNewParts(guide);
-  } else if (!fellBack.has(guide.tile_id) && (!guide.draft || Date.now() - (enteredAt.get(guide.tile_id) ?? 0) > FALLBACK_MS)) {
+  } else if (!fellBack.has(guide.tile_id) && ((!guide.draft && !guide.streaming) || Date.now() - (enteredAt.get(guide.tile_id) ?? 0) > FALLBACK_MS)) {
     // no story (an old guide, or the story call failed): a short intro and the most notable places
     fellBack.add(guide.tile_id);
     if (!guide.draft && guide.tile_narration) {
@@ -773,7 +771,7 @@ export function narrateFor(fix: Fix | null, guide: TileGuide | undefined) {
   const head = s.queue[0];
   const left = now?.place && distanceM(fix, now.place) > SNAP_M
     && ((now.startDist ?? Infinity) <= SNAP_M || distanceM(fix, now.place) >= (now.startDist ?? 0) + 20);
-  if (left && now?.place && head?.place && distanceM(fix, head.place) <= SNAP_M) {
+  if (!s.paused && left && now?.place && head?.place && distanceM(fix, head.place) <= SNAP_M) {
     if (__DEV__) console.log(`[narrate] switch ${now.title} → ${head.title}`);
     stopSpeech();
     set({ now: null, line: null, paused: false });
@@ -959,6 +957,7 @@ export function seekTo(to: { part: number; sentence: number }, resume = !!s.now 
   if (resume) { savePause(null); play(target, true, to.sentence); return; }
   target.startFrom = to.sentence;
   set({ now: target, last: target, line: null, paused: true, pos: { part: i, sentence: to.sentence, frac: 0 } });
+  notePause(); // left paused at the new place: a pause like any other, nothing starts it but you
 }
 
 /** The story is over and you tap: the whole story again from its start. */

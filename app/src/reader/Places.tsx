@@ -14,7 +14,7 @@ import { LookAroundView, openInMaps, type LookAroundState } from "../../modules/
 import type { GuidePlace } from "../../shared/types";
 import { stripMarkers } from "../../shared/icons";
 import { lookAroundUrl } from "../lib/store";
-import { C, F, ICON } from "../theme";
+import { F, ICON, useStyles, useTheme, type Theme } from "../theme";
 import { appleId, distanceLabel } from "./nearby";
 
 
@@ -22,6 +22,8 @@ import { appleId, distanceLabel } from "./nearby";
 export function PlacePhoto({ place, style, position }: { place: GuidePlace; style?: object; position?: string }) {
   const url = lookAroundUrl(place.id) ?? place.images[0]?.url;
   const [failed, setFailed] = useState(false);
+  const st = useStyles(make);
+  const { C } = useTheme();
   if (!url || failed) {
     return (
       <View style={[style, st.noPhoto]}>
@@ -40,6 +42,8 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
   const [state, setState] = useState<LookAroundState>({ state: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [touched, setTouched] = useState(false);
+  const st = useStyles(make);
+  const { C, blur } = useTheme();
   const t = useSharedValue(0); // 0: at the thumbnail, 1: open
   const fromSV = useSharedValue<LayoutRectangle | null>(from);
   useEffect(() => { if (from) fromSV.set(from); }, [from, fromSV]);
@@ -83,7 +87,7 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
               <PlacePhoto place={shown} style={StyleSheet.absoluteFill} />
               <View style={st.stateWrap}>
                 {state.state === "loading" && <Text style={st.pill}>Loading Look Around…</Text>}
-                {state.state === "unavailable" && <Text style={st.pill}>No Look Around here</Text>}
+                {state.state === "unavailable" && <Text style={st.pill}>No Look Around within 300 m</Text>}
                 {state.state === "error" && (
                   <Pressable accessibilityRole="button" onPress={() => { setState({ state: "loading" }); setAttempt((n) => n + 1); }}>
                     <Text style={st.pill}>{"Couldn't load Look Around · Try again"}</Text>
@@ -92,7 +96,10 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
               </View>
             </View>
           )}
-          {state.state === "ready" && !touched && <Text pointerEvents="none" style={[st.pill, st.hint]}>Tap to look around</Text>}
+          {state.state === "ready" && (state.away ?? 0) > 0 ? (
+            // no imagery at the place itself: say plainly this is the nearest street Apple has
+            <Text pointerEvents="none" style={[st.pill, st.hint]}>{`Nearest street view · ${state.away} m away`}</Text>
+          ) : state.state === "ready" && !touched && <Text pointerEvents="none" style={[st.pill, st.hint]}>Tap to look around</Text>}
         </View>
         <Text style={st.title}>{shown.name}</Text>
         <Text style={st.meta}>{label && <Text style={st.metaB}>{label}  </Text>}{line}</Text>
@@ -104,18 +111,18 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
           <MaterialCommunityIcons name="arrow-top-right" size={15} color={C.gray} />
         </Pressable>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close street view" style={st.close} hitSlop={6}>
-          <BlurView intensity={30} tint="light" style={st.glass}><MaterialCommunityIcons name="close" size={20} color={C.ink} /></BlurView>
+          <BlurView intensity={30} tint={blur} style={st.glass}><MaterialCommunityIcons name="close" size={20} color={C.ink} /></BlurView>
         </Pressable>
       </Animated.View>
     </View>
   );
 }
 
-const st = StyleSheet.create({
-  noPhoto: { alignItems: "center", justifyContent: "center", backgroundColor: "#E4E1DA" },
+const make = ({ C }: Theme) => StyleSheet.create({
+  noPhoto: { alignItems: "center", justifyContent: "center", backgroundColor: C.photo },
   card: { position: "absolute", left: 14, backgroundColor: C.bg, borderRadius: 30, paddingTop: 10, paddingHorizontal: 10, paddingBottom: 18,
     shadowColor: "#281E14", shadowOpacity: 0.35, shadowRadius: 30, shadowOffset: { width: 0, height: 24 } },
-  view: { height: 300, borderRadius: 22, overflow: "hidden", backgroundColor: "#D9D6CF" },
+  view: { height: 300, borderRadius: 22, overflow: "hidden", backgroundColor: C.photo },
   stateWrap: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "flex-end", paddingBottom: 12 },
   pill: { fontSize: 12, fontWeight: "600", color: "#fff", backgroundColor: "rgba(0,0,0,0.42)", paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, overflow: "hidden" },
   hint: { position: "absolute", top: 12, alignSelf: "center" }, // Apple's Maps and Look Around marks sit along the bottom
@@ -123,8 +130,8 @@ const st = StyleSheet.create({
   meta: { marginTop: 4, marginHorizontal: 10, fontSize: 15, lineHeight: 20, color: C.gray },
   metaB: { color: C.ink, fontWeight: "600" },
   maps: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 7, marginTop: 14, marginHorizontal: 10, paddingVertical: 9,
-    paddingHorizontal: 14, borderRadius: 999, backgroundColor: "rgba(28,27,25,0.06)" },
+    paddingHorizontal: 14, borderRadius: 999, backgroundColor: C.chip },
   mapsT: { fontSize: 15, fontWeight: "600", color: C.ink },
   close: { position: "absolute", top: 20, right: 20, zIndex: 2 },
-  glass: { width: 42, height: 42, borderRadius: 21, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.72)" },
+  glass: { width: 42, height: 42, borderRadius: 21, overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: C.glass },
 });

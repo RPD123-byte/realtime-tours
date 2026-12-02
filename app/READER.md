@@ -1,6 +1,6 @@
 # Reader: artifact → app map
 
-The Reader artifact (`experimentation/story-design/fairytale/web/reader.html`, published v12) is in the app as the
+The Reader artifact (`reader.html`, published v12; its working files are in the local, untracked `experimentation/`) is in the app as the
 expanded player. When a story starts the reader opens over the guide. Back tucks it into the bar, and tapping the bar
 opens it again. Everything in the reader comes from the narrator. The reader keeps no clock or demo data of its own.
 
@@ -13,11 +13,11 @@ opens it again. Everything in the reader comes from the narrator. The reader kee
 | Ground line, fill, inset 38 pt each side | `src/reader/GroundLine.tsx` | `timeline.ts`: `progressOf(pos)` over real sentence durations (Mac audio), estimated at 165 wpm until they arrive |
 | "N min left" | `GroundLine` meta | `remainingS(tl, pos, rate)`: the sentences still to be said, at the current speed |
 | Speed label with a walk or bike icon | `GroundLine` meta | `useMovement()` in `movement.ts`: the pace tracker (walk/bike) and the fix's speed |
-| The Sprinter: cut-out rig, 73.1 pt frame, 60 pt figure | `src/sprinter/rig.ts` (line-for-line port of `boy.js`) and `Sprinter.tsx` (Reanimated, UI thread) | `assets/sprinter/*` baked from `ghibli/v1-rig/parts` by `scripts/sprinter-assets.py` (far-limb filter, eye glow and streaks baked in) |
+| Lantern, the guide on the line (explorer by day, robe and lantern by night) | `src/lantern/Lantern.tsx`: the SVG rig in a transparent web view | `app/lantern/lantern.js`, written into `lanternSource.ts` by `scripts/lantern-source.ts`. The old Sprinter rig was retired to `experimentation/old-app/sprinter` |
 | Poses: walk+play → sprint, walk+paused → stand, bike+play → bike, bike+paused → bikeStill, held → held, dragged back → back | `GroundLine` `mode` | narrator `playing` / `paused` / `scrubbing`, real pace |
 | Lift on press, drop with a squash, ground shadow | `GroundLine` `up()` / `land()` | — |
 | Tap toggles playback; tap when finished replays | `GroundLine` touch up → `togglePause()` / `replayStory()` | narrator |
-| Hold lifts him without toggling, and the audio waits | hold > 450 ms → `scrubBegin()`; release → `scrubCancel()` | narrator `wantHeld()` / `audioFollow()` |
+| Hold lifts her without toggling, and the audio waits | hold > 450 ms → `scrubBegin()`; release → `scrubCancel()` | narrator `wantHeld()` / `audioFollow()` |
 | Drag seeks forwards or backwards across parts | drag → `locate()` preview; release → `scrubCommit()` → `seekTo()` | narrator plays the part from that sentence, with the later parts queued after it |
 | A cancelled gesture restores everything | `onTouchesCancel` / `onFinalize(canceled)` → `scrubCancel()`, preview cleared | — |
 | Swipe right for the previous story, left to come forward; each starts from its start | `Reader` manual pan (10 pt, `|dx| > 1.3·|dy|`), ghost preview, commit past a third or on a fling | `history` / `histAt` / `goHistory()` / `historyStory()`: stories that actually played, newest last; pinned, so walking away doesn't stop them |
@@ -47,8 +47,8 @@ In the iOS Simulator (iPhone 17 Pro, iOS 26), with real touch input, real guides
 Copenhagen. Audio was silent: in the simulator the narrator runs on its own clock, logged to Metro.
 
 - Reading view: text, sentence highlight and follow-scroll, inline street views with live distances.
-- Sprinter: a tap pauses and plays, and replays a finished story. A hold lifts him without toggling: the audio waits,
-  then carries on. Dragging him while paused leaves him standing on that sentence, and play goes on from it.
+- Lantern: a tap pauses and plays, and replays a finished story. A hold lifts her without toggling: the audio waits,
+  then carries on. Dragging her while paused leaves her standing on that sentence, and play goes on from it.
 - History swipe: back (Løvstræde → Amagertorv) and forward (→ Løvstræde) both start from part 1.
 - Places column: unmentioned places are listed nearest first.
 - Look Around: real imagery loads, and the full-screen view pans.

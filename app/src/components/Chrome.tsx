@@ -8,12 +8,14 @@ import { useVoiceStatus, VOICE_LABEL } from "../lib/voice";
 import { pinLevel, pinnedLevel } from "../lib/levelSensor";
 import { SERVER_URL, useStore } from "../lib/store";
 import { setPaceOverride, usePaceOverride } from "../lib/movement";
-import { C, S } from "../theme";
+import { S, useStyles, useTheme, type Theme } from "../theme";
 
 export function GlassButton({ icon, onPress, label, tint }: { icon: string; onPress: () => void; label: string; tint?: string }) {
+  const st = useStyles(make);
+  const { C, blur } = useTheme();
   return (
     <Pressable accessibilityLabel={label} onPress={() => { Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [st.glassBtn, pressed && { transform: [{ scale: 0.94 }] }]}>
-      <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
+      <BlurView intensity={40} tint={blur} style={StyleSheet.absoluteFill} />
       <MaterialCommunityIcons name={icon as any} size={20} color={tint ?? C.ink} />
     </Pressable>
   );
@@ -23,11 +25,13 @@ export function GlassButton({ icon, onPress, label, tint }: { icon: string; onPr
 export const TOP_BAR = __DEV__;
 export function TopBar({ simOn, onSim, onDev }: { simOn: boolean; onSim: () => void; onDev: () => void }) {
   const insets = useSafeAreaInsets();
+  const st = useStyles(make);
+  const { C, blur } = useTheme();
   return (
     <>
     <View pointerEvents="none" style={[st.topFade, { height: insets.top + (TOP_BAR ? 58 : 0) }]}>
-      <BlurView intensity={24} tint="light" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(250,248,244,0.72)" }]} />
+      <BlurView intensity={24} tint={blur} style={StyleSheet.absoluteFill} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.topTint }]} />
     </View>
     {TOP_BAR && (
       <View pointerEvents="box-none" style={[st.top, { top: insets.top + 6 }]}>
@@ -47,6 +51,8 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
   const tileId = useStore((s) => s.tileId);
   const tiles = useStore((s) => s.tiles);
   const known = Object.entries(tiles);
+  const st = useStyles(make);
+  const { C } = useTheme();
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: C.bg, padding: S.gutter }}>
@@ -64,7 +70,7 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
         <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
           {[1, 3, 10].map((x) => (
             <Pressable key={x} onPress={() => setSpeed(x)} style={[st.chip, speed === x && { backgroundColor: C.ink }]}>
-              <Text style={{ color: speed === x ? "#fff" : C.ink, fontWeight: "600" }}>{x}×</Text>
+              <Text style={{ color: speed === x ? C.onInk : C.ink, fontWeight: "600" }}>{x}×</Text>
             </Pressable>
           ))}
           <Pressable onPress={onRestart} style={st.chip}><Text style={{ color: C.ink, fontWeight: "600" }}>Restart route</Text></Pressable>
@@ -87,12 +93,14 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
 /** Testing only: pin the reader's Sprinter to walking or cycling instead of the GPS pace. */
 function PaceRow() {
   const pace = usePaceOverride();
+  const st = useStyles(make);
+  const { C } = useTheme();
   return (
     <View style={{ flexDirection: "row", gap: 8, marginTop: 12, alignItems: "center" }}>
       <Text style={[st.devRow, { marginTop: 0, fontWeight: "600", color: C.ink }]}>Pace</Text>
       {(["auto", "walk", "bike"] as const).map((v) => (
         <Pressable key={v} onPress={() => setPaceOverride(v)} style={[st.chip, pace === v && { backgroundColor: C.ink }]}>
-          <Text style={{ color: pace === v ? "#fff" : C.ink, fontWeight: "600" }}>{v === "auto" ? "From GPS" : v === "walk" ? "Walking" : "Cycling"}</Text>
+          <Text style={{ color: pace === v ? C.onInk : C.ink, fontWeight: "600" }}>{v === "auto" ? "From GPS" : v === "walk" ? "Walking" : "Cycling"}</Text>
         </Pressable>
       ))}
     </View>
@@ -103,12 +111,14 @@ function PaceRow() {
 function LevelRow() {
   const [pin, setPin] = useState(pinnedLevel()?.level ?? "sensors");
   const choose = (v: "sensors" | "up") => { setPin(v); pinLevel(v === "up" ? { level: "up", rise: 7 } : null); };
+  const st = useStyles(make);
+  const { C } = useTheme();
   return (
     <View style={{ flexDirection: "row", gap: 8, marginTop: 12, alignItems: "center" }}>
       <Text style={[st.devRow, { marginTop: 0, fontWeight: "600", color: C.ink }]}>Level</Text>
       {(["sensors", "up"] as const).map((v) => (
         <Pressable key={v} onPress={() => choose(v)} style={[st.chip, pin === v && { backgroundColor: C.ink }]}>
-          <Text style={{ color: pin === v ? "#fff" : C.ink, fontWeight: "600" }}>{v === "up" ? "Pretend upstairs" : "Sensors"}</Text>
+          <Text style={{ color: pin === v ? C.onInk : C.ink, fontWeight: "600" }}>{v === "up" ? "Pretend upstairs" : "Sensors"}</Text>
         </Pressable>
       ))}
     </View>
@@ -117,6 +127,7 @@ function LevelRow() {
 
 function VoiceRow() {
   const v = useVoiceStatus();
+  const st = useStyles(make);
   const label = v.state === "ready" ? VOICE_LABEL
     : v.state === "downloading" ? `Downloading Kokoro voice… ${Math.round(v.progress * 100)}% — narration waiting`
     : v.state === "loading" ? "Loading Kokoro voice… — narration waiting"
@@ -124,12 +135,12 @@ function VoiceRow() {
   return <Text style={st.devRow}>Voice: {label}</Text>;
 }
 
-const st = StyleSheet.create({
+const make = ({ C }: Theme) => StyleSheet.create({
   topFade: { position: "absolute", top: 0, left: 0, right: 0, zIndex: 9 },
   top: { position: "absolute", left: S.gutter, right: S.gutter, flexDirection: "row", alignItems: "center", zIndex: 10 },
   glassBtn: {
     width: 40, height: 40, borderRadius: 20, overflow: "hidden", alignItems: "center", justifyContent: "center",
-    backgroundColor: C.glass, borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(0,0,0,0.06)",
+    backgroundColor: C.glass, borderWidth: StyleSheet.hairlineWidth, borderColor: C.hair,
   },
   devH: { fontSize: 22, fontWeight: "700", color: C.ink },
   devRow: { fontSize: 15, color: C.gray, marginTop: 8 },

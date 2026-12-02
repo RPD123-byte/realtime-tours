@@ -2,8 +2,9 @@ import ExpoModulesCore
 import MapKit
 
 /// Apple Look Around for one place, as a native view you can pan and walk through (MKLookAroundViewController).
-/// The scene is looked up by the place's Apple Maps id (iOS 18+), or at its coordinate when that finds none.
-/// It reports what happened through onLookAroundState: loading, ready, unavailable (no imagery there) or error.
+/// The scene is looked up by the place's Apple Maps id (iOS 18+), at its coordinate, then at the nearest street with
+/// imagery up to 300 m away. It reports what happened through onLookAroundState: loading, ready (with `away`, metres
+/// from the place), unavailable (no imagery anywhere near) or error.
 public final class LookAroundModule: Module {
   public func definition() -> ModuleDefinition {
     Name("LookAround")
@@ -95,12 +96,12 @@ final class LookAroundView: ExpoView {
     let id = placeId, coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     task = Task { [weak self] in
       do {
-        let scene = try await LookAroundView.scene(placeId: id, coordinate: coordinate)
+        let found = try await LookAroundView.scene(placeId: id, coordinate: coordinate)
         guard let self, !Task.isCancelled else { return }
-        if let scene {
+        if let (scene, away) = found {
           self.controller.scene = scene
           self.controller.view.isHidden = false
-          self.onLookAroundState(["state": "ready"])
+          self.onLookAroundState(["state": "ready", "away": away])
         } else {
           self.onLookAroundState(["state": "unavailable"])
         }
@@ -111,12 +112,50 @@ final class LookAroundView: ExpoView {
     }
   }
 
-  static func scene(placeId: String?, coordinate: CLLocationCoordinate2D) async throws -> MKLookAroundScene? {
+  /// Rings searched around the place when Apple has no imagery at it: a shop set back from the road, or a street Apple
+  /// drove only at its ends, still gets the nearest street view there is (the page says how far away it is).
+  static let rings: [Double] = [40, 100, 200, 300]
+
+  /// The place's own scene (by its Apple Maps id, then at its coordinate), else the nearest one in the rings, with how far
+  /// from the place it is. Nil only when Apple answered and had nothing; when every request failed (offline,
+  /// throttled) it throws, so the page offers to try again instead of saying there's no Look Around.
+  static func scene(placeId: String?, coordinate: CLLocationCoordinate2D) async throws -> (MKLookAroundScene, Double)? {
     if #available(iOS 18.0, *), let raw = placeId, let id = MKMapItem.Identifier(rawValue: raw),
        let item = try? await MKMapItemRequest(mapItemIdentifier: id).mapItem,
        let scene = try? await MKLookAroundSceneRequest(mapItem: item).scene {
-      return scene
+      return (scene, 0)
     }
-    return try await MKLookAroundSceneRequest(coordinate: coordinate).scene
+    var failure: Error?
+    var answered = false
+    do {
+      if let scene = try await MKLookAroundSceneRequest(coordinate: coordinate).scene { return (scene, 0) }
+      answered = true
+    } catch { failure = error }
+    for r in rings {
+      try Task.checkCancellation()
+      let results = await withTaskGroup(of: (Int, MKLookAroundScene?, Error?).self) { group in
+        for k in 0..<8 {
+          let point = offset(coordinate, metres: r, bearing: Double(k) * 45)
+          group.addTask {
+            do { return (k, try await MKLookAroundSceneRequest(coordinate: point).scene, nil) } catch { return (k, nil, error) }
+          }
+        }
+        var all: [(Int, MKLookAroundScene?, Error?)] = []
+        for await x in group { all.append(x) }
+        return all
+      }
+      for (_, scene, error) in results {
+        if let error { failure = error } else if scene == nil { answered = true }
+      }
+      if let hit = results.filter({ $0.1 != nil }).min(by: { $0.0 < $1.0 }), let scene = hit.1 { return (scene, r) }
+    }
+    if !answered, let failure { throw failure }
+    return nil
+  }
+
+  static func offset(_ c: CLLocationCoordinate2D, metres r: Double, bearing deg: Double) -> CLLocationCoordinate2D {
+    let b = deg * .pi / 180
+    return CLLocationCoordinate2D(latitude: c.latitude + r * cos(b) / 111_320,
+                                  longitude: c.longitude + r * sin(b) / (111_320 * cos(c.latitude * .pi / 180)))
   }
 }
