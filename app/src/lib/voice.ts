@@ -58,8 +58,8 @@ let tts: KokoroTextToSpeech<string> | null = null; // the phone's own Kokoro, on
 let output: AudioOutput | null = null;
 let makeOutput: AudioOutputFactory | null = null; // to rebuild the output when iOS leaves it dead
 
-/** Get the audio output ready. Defaults to the live native speaker output. */
-export async function loadVoice(createOutput: AudioOutputFactory = createNativeAudioOutput) {
+/** Get the audio output ready. Reuses any previously configured factory on retry, else defaults to live native output. */
+export async function loadVoice(createOutput?: AudioOutputFactory) {
   if (status.state !== "off" && status.state !== "failed") return;
   if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) { // Expo Go: no native audio engine
     setStatus({ state: "failed", progress: 0, error: "Narration needs a development or TestFlight build." });
@@ -67,7 +67,7 @@ export async function loadVoice(createOutput: AudioOutputFactory = createNativeA
   }
   setStatus({ state: "loading", progress: 1 });
   try {
-    makeOutput = createOutput;
+    makeOutput = createOutput ?? makeOutput ?? createNativeAudioOutput;
     output = makeOutput();
     // Making the context starts the engine, which activates the audio session ("duck others"): other apps were held
     // quieter from launch on, story or not. It's let go until there's something to say.
@@ -473,9 +473,12 @@ const CLOCK_STALL_MS = 4000; // audio due but the clock hasn't moved for this lo
 const SYNTH_STALL_MS = 25_000; // no new chunk from a running synthesis for this long
 let synthTimer: ReturnType<typeof setTimeout> | null = null;
 let repairing: Promise<void> | null = null;
-const lostWatchers = new Set<(why: string) => void>();
+let lostWatcher: ((why: string) => void) | null = null;
 /** Called after the voice was repaired: whatever was being said was dropped and should be said again. */
-export function onVoiceLost(f: (why: string) => void) { lostWatchers.add(f); return () => { lostWatchers.delete(f); }; }
+export function onVoiceLost(f: (why: string) => void) {
+  lostWatcher = f;
+  return () => { if (lostWatcher === f) lostWatcher = null; };
+}
 
 function synthAlive() {
   if (synthTimer) clearTimeout(synthTimer);
@@ -530,7 +533,7 @@ function repair(why: string): Promise<void> {
     reanchor(); // a fresh context's clock starts again at 0
     lastMoveAt = Date.now(); lastClockAt = -1;
     recordDiagnostic("voice.repaired", { why, state: output?.state });
-    lostWatchers.forEach((f) => f(why));
+    lostWatcher?.(why);
   })().finally(() => { repairing = null; });
   return repairing;
 }

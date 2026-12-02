@@ -11,10 +11,10 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentRef } from "react";
 import { AppState, Pressable, StyleSheet, Text, View, useWindowDimensions, type LayoutRectangle, ScrollView as RNScrollView } from "react-native";
 import { GestureDetector, GestureStateManager, ScrollView, useManualGesture } from "react-native-gesture-handler";
-import Animated, { Easing, FadeIn, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { cancelAnimation, Easing, FadeIn, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { distanceM } from "../../shared/geo";
@@ -35,10 +35,13 @@ const glide = Easing.bezier(0.32, 0.72, 0, 1);
 const FOLLOW_AFTER_SCROLL_MS = 3500; // you scrolled: the page waits this long before following the voice again
 const scrolledLately = (at: number) => Date.now() - at < FOLLOW_AFTER_SCROLL_MS;
 
+const subscribeAppState = (cb: () => void) => {
+  const s = AppState.addEventListener("change", cb);
+  return () => s.remove();
+};
+const isAppActive = () => AppState.currentState === "active";
 function useAppActive() {
-  const [active, setActive] = useState(AppState.currentState !== "background");
-  useEffect(() => { const s = AppState.addEventListener("change", (st) => setActive(st === "active")); return () => s.remove(); }, []);
-  return active;
+  return useSyncExternalStore(subscribeAppState, isAppActive);
 }
 
 export function Reader({ visible, onDev }: { visible: boolean; onDev?: () => void }) {
@@ -49,9 +52,14 @@ export function Reader({ visible, onDev }: { visible: boolean; onDev?: () => voi
   if (visible && !mounted) setMounted(true);
   if (!visible && mounted && reduce) setMounted(false);
   const y = useSharedValue(visible ? 0 : H);
+  const visibleRef = useRef(visible);
+  useEffect(() => { visibleRef.current = visible; }, [visible]);
   useEffect(() => {
+    let cancelled = false;
+    const finishHide = () => { if (!cancelled && !visibleRef.current) setMounted(false); };
     if (visible) y.set(reduce ? 0 : withTiming(0, { duration: 420, easing: glide }));
-    else y.set(reduce ? H : withTiming(H, { duration: 280, easing: Easing.in(Easing.cubic) }, (ok) => { if (ok) scheduleOnRN(setMounted, false); }));
+    else y.set(reduce ? H : withTiming(H, { duration: 280, easing: Easing.in(Easing.cubic) }, (ok) => { if (ok) scheduleOnRN(finishHide); }));
+    return () => { cancelled = true; cancelAnimation(y); };
   }, [visible, reduce, H, y]);
   const style = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   if (!mounted) return null;
@@ -103,7 +111,6 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   const paraY = useRef<number[]>([]);
   const paraLines = useRef<{ end: number; y: number }[][]>([]);
   const userScrolled = useRef(0);
-  const anchor = useRef(false);
   const viewH = H - (insets.top + 58) - 0;
   const sentenceY = (p: Pos) => {
     const lines = paraLines.current[p.part], y0 = paraY.current[p.part];
@@ -128,11 +135,17 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   }, [shownKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // a new story: start at the voice, without scrolling through the old one
   const storyId = story?.id;
-  useEffect(() => { userScrolled.current = 0; requestAnimationFrame(() => follow(live, false)); }, [storyId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    userScrolled.current = 0;
+    paraY.current = [];
+    paraLines.current = [];
+    const id = requestAnimationFrame(() => follow(live, false));
+    return () => cancelAnimationFrame(id);
+  }, [storyId]); // eslint-disable-line react-hooks/exhaustive-deps
   // a paragraph changed height (the text shifted for the column, or a part's spoken words changed): keep the voice in place
   const relayout = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(relayout.current), []);
   const onParaLayout = () => {
-    if (anchor.current) { anchor.current = false; follow(pos, false); return; }
     if (swiping || scrolledLately(userScrolled.current)) return;
     cancelAnimationFrame(relayout.current);
     relayout.current = requestAnimationFrame(() => follow(pos, false));
@@ -145,63 +158,84 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
   const [ghost, setGhost] = useState<ReaderStory | null>(null);
   const [swiping, setSwiping] = useState(false);
   const sw = useRef<{ x: number; y: number; t: number; on: boolean; dir: -1 | 1; dx: number; v: number } | null>(null);
-  const settle = (to: number, dir: -1 | 1, commit: boolean) => {
-    const done = () => {
-      setSwiping(false);
-      if (commit) {
-        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        goHistory(dir);
-        setTimeout(() => setGhost(null), 320);
-        swP.set(0);
-        fadeIn.set(0);
-        fadeIn.set(withTiming(1, { duration: reduce ? 0 : 280 }));
-      } else setGhost(null);
+  const ghostTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const alive = useRef(true);
+  const swipeEnv = useRef({ W, reduce });
+  useEffect(() => { swipeEnv.current = { W, reduce }; }, [W, reduce]);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      if (ghostTimer.current) { clearTimeout(ghostTimer.current); ghostTimer.current = null; }
+      cancelAnimation(swP);
+      cancelAnimation(fadeIn);
     };
-    if (reduce) { swP.set(to); done(); return; }
-    const d = Math.max(220, 520 * Math.sqrt(Math.abs(to - swP.value)));
-    swP.set(withTiming(to, { duration: d, easing: Easing.out(Easing.poly(4)) }, (ok) => { if (ok) scheduleOnRN(done); }));
-  };
-  const swipe = useManualGesture({
-    runOnJS: true,
-    onTouchesDown: (e) => {
-      const t = e.allTouches[0];
-      sw.current = t && e.allTouches.length === 1 ? { x: t.absoluteX, y: t.absoluteY, t: Date.now(), on: false, dir: 1, dx: 0, v: 0 } : null;
-    },
-    onTouchesMove: (e) => {
-      const s = sw.current, t = e.allTouches[0];
-      if (!s || !t) return;
-      const dx = t.absoluteX - s.x, dy = t.absoluteY - s.y;
-      if (!s.on) {
-        // scrolling is vertical: it never scrubs or swipes
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw.current = null; GestureStateManager.fail(e.handlerTag); return; }
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-        s.on = true;
-        s.dir = dx > 0 ? -1 : 1;
-        GestureStateManager.activate(e.handlerTag);
-        const target = historyStory(s.dir);
-        swHas.set(target ? 1 : 0);
-        setGhost(target);
-        setSwiping(true);
-      }
-      const p = Math.max(-1, Math.min(1, dx / W));
-      swP.set(s.dir < 0 ? Math.max(0, p) : Math.min(0, p));
-      const now = Date.now();
-      s.v = (dx - s.dx) / Math.max(1, now - s.t); s.dx = dx; s.t = now;
-    },
-    onTouchesUp: (e) => {
-      const s = sw.current; sw.current = null;
-      if (!s?.on) { GestureStateManager.fail(e.handlerTag); return; }
-      const p = swP.value;
-      const commit = swHas.value === 1 && (Math.abs(p) > 0.33 || Math.abs(s.v) > 0.9);
-      settle(commit ? -s.dir : 0, s.dir, commit);
-      GestureStateManager.deactivate(e.handlerTag);
-    },
-    onTouchesCancel: (e) => {
-      const s = sw.current; sw.current = null;
-      if (s?.on) settle(0, s.dir, false);
-      GestureStateManager.fail(e.handlerTag);
-    },
-  });
+  }, [fadeIn, swP]);
+
+  const swipeConfig = useMemo(() => {
+    const settle = (to: number, dir: -1 | 1, commit: boolean) => {
+      const done = () => {
+        if (!alive.current) return;
+        setSwiping(false);
+        if (commit) {
+          void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          goHistory(dir);
+          if (ghostTimer.current) clearTimeout(ghostTimer.current);
+          ghostTimer.current = setTimeout(() => { ghostTimer.current = null; if (alive.current) setGhost(null); }, 320);
+          swP.set(0);
+          fadeIn.set(0);
+          fadeIn.set(withTiming(1, { duration: swipeEnv.current.reduce ? 0 : 280 }));
+        } else setGhost(null);
+      };
+      if (swipeEnv.current.reduce) { swP.set(to); done(); return; }
+      const d = Math.max(220, 520 * Math.sqrt(Math.abs(to - swP.get())));
+      swP.set(withTiming(to, { duration: d, easing: Easing.out(Easing.poly(4)) }, (ok) => { if (ok) scheduleOnRN(done); }));
+    };
+    return {
+      runOnJS: true,
+      onTouchesDown: (e: { allTouches: { absoluteX: number; absoluteY: number }[] }) => {
+        if (sw.current?.on) return; // ignore extra fingers mid-swipe so scroll never locks
+        const t = e.allTouches[0];
+        sw.current = t && e.allTouches.length === 1 ? { x: t.absoluteX, y: t.absoluteY, t: Date.now(), on: false, dir: 1, dx: 0, v: 0 } : null;
+      },
+      onTouchesMove: (e: { allTouches: { absoluteX: number; absoluteY: number }[]; handlerTag: number }) => {
+        const s = sw.current, t = e.allTouches[0];
+        if (!s || !t) return;
+        const dx = t.absoluteX - s.x, dy = t.absoluteY - s.y;
+        if (!s.on) {
+          // scrolling is vertical: it never scrubs or swipes
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw.current = null; GestureStateManager.fail(e.handlerTag); return; }
+          if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+          s.on = true;
+          s.dir = dx > 0 ? -1 : 1;
+          GestureStateManager.activate(e.handlerTag);
+          if (ghostTimer.current) { clearTimeout(ghostTimer.current); ghostTimer.current = null; }
+          const target = historyStory(s.dir);
+          swHas.set(target ? 1 : 0);
+          setGhost(target);
+          setSwiping(true);
+        }
+        const p = Math.max(-1, Math.min(1, dx / swipeEnv.current.W));
+        swP.set(s.dir < 0 ? Math.max(0, p) : Math.min(0, p));
+        const now = Date.now();
+        s.v = (dx - s.dx) / Math.max(1, now - s.t); s.dx = dx; s.t = now;
+      },
+      onTouchesUp: (e: { handlerTag: number }) => {
+        const s = sw.current; sw.current = null;
+        if (!s?.on) { GestureStateManager.fail(e.handlerTag); return; }
+        const p = swP.get();
+        const commit = swHas.get() === 1 && (Math.abs(p) > 0.33 || Math.abs(s.v) > 0.9);
+        settle(commit ? -s.dir : 0, s.dir, commit);
+        GestureStateManager.deactivate(e.handlerTag);
+      },
+      onTouchesCancel: (e: { handlerTag: number }) => {
+        const s = sw.current; sw.current = null;
+        if (s?.on) settle(0, s.dir, false);
+        GestureStateManager.fail(e.handlerTag);
+      },
+    };
+  }, [fadeIn, swHas, swP]);
+  const swipe = useManualGesture(swipeConfig);
   const textStyle = useAnimatedStyle(() => {
     const p = swP.value, a = Math.abs(p);
     if (!swHas.value) return { opacity: fadeIn.value, transform: [{ translateX: Math.sign(p) * Math.min(a, 1) * 0.08 * W }] };
@@ -230,7 +264,7 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
               onScrollBeginDrag={() => { userScrolled.current = Date.now(); }} onMomentumScrollEnd={() => { userScrolled.current = Date.now(); }}
               accessibilityLabel="Story">
               {story.parts.map((text, i) => (
-                <View key={i} onLayout={(e) => { paraY.current[i] = e.nativeEvent.layout.y; onParaLayout(); }}>
+                <View key={`${story.id}:${i}`} onLayout={(e) => { paraY.current[i] = e.nativeEvent.layout.y; onParaLayout(); }}>
                   <Paragraph text={text} cur={i === pos.part && !(finished && !preview) ? pos.sentence : -1} read={i < pos.part} inline={inline[i] ?? []}
                     dist={dist} onOpen={openCard}
                     onLines={(lines) => { paraLines.current[i] = lines; }} />
@@ -241,7 +275,7 @@ function Page({ visible, onDev, reduce }: { visible: boolean; onDev?: () => void
           {ghost && (
             <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }, ghostStyle]}>
               <View style={pad}>
-                {ghost.parts.map((text, i) => <Paragraph key={i} text={text} cur={i === 0 ? 0 : -1} read={false} inline={[]} dist={dist} />)}
+                {ghost.parts.map((text, i) => <Paragraph key={`${ghost.id}:${i}`} text={text} cur={i === 0 ? 0 : -1} read={false} inline={[]} dist={dist} />)}
               </View>
             </Animated.View>
           )}
@@ -360,9 +394,12 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpe
   // the measurements so far for these cuts, the paragraph's rows, and the boxes last drawn (kept until the next
   // sentence's are all measured, so nothing flickers)
   const key = cuts ? `${text.length}:${cuts.join(",")}` : "";
+  const latestKey = useRef(key);
+  useEffect(() => { latestKey.current = key; }, [key]);
   const [hl, setHl] = useState<{ key: string; e: (Ends | null)[]; lines: LineBox[] | null; boxes: LineBox[]; shown: string }>(
     { key: "", e: [], lines: null, boxes: [], shown: "" });
-  const update = (k: number | "lines", v: Ends | LineBox[]) => setHl((o) => {
+  const update = (k: number | "lines", v: Ends | LineBox[], forKey = key) => setHl((o) => {
+    if (k !== "lines" && forKey !== latestKey.current) return o;
     const n = { ...o, e: o.key === key ? [...o.e] : [null, null, null], key };
     if (k === "lines") n.lines = v as LineBox[]; else n.e[k] = v as Ends;
     if (!cuts || !n.lines || n.e.some((x) => !x)) return n;
@@ -379,7 +416,7 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpe
     }
     return { ...n, boxes: r, shown: key };
   });
-  const measured = (k: number) => (e: { nativeEvent: { lines: LineBox[] } }) => update(k, ends(e.nativeEvent.lines));
+  const measured = (k: number) => (e: { nativeEvent: { lines: LineBox[] } }) => update(k, ends(e.nativeEvent.lines), key);
 
   const upTo = (n: number) => {
     const out: React.ReactNode[] = [];
@@ -404,7 +441,7 @@ const Paragraph = memo(function Paragraph({ text, cur, read, inline, dist, onOpe
       ))}
       <Text style={[st.p, st.measure]} pointerEvents="none" aria-hidden onTextLayout={(e) => laidOut(e.nativeEvent.lines)}>{upTo(text.length)}</Text>
       {cuts && cuts.map((n, k) => (
-        <Text key={k} style={[st.p, st.measure]} pointerEvents="none" aria-hidden onTextLayout={measured(k)}>{k === 0 ? text.slice(cuts[0], cuts[1]) : upTo(n)}</Text>
+        <Text key={`${key}:${k}`} style={[st.p, st.measure]} pointerEvents="none" aria-hidden onTextLayout={measured(k)}>{k === 0 ? text.slice(cuts[0], cuts[1]) : upTo(n)}</Text>
       ))}
       {ready ? ready.map((r, i) => (
         <View key={i} style={[st.row, { height: r.h }]}>

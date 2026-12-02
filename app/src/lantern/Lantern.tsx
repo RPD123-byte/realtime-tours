@@ -51,22 +51,30 @@ export type LanternProps = { mode: Mode; active: boolean; still?: boolean };
 /** The figure, LANTERN_W × LANTERN_H points; her drawing reaches past that box (bike, hat brim, binoculars) without clipping. */
 export function LanternFigure({ mode, active, still = false }: LanternProps) {
   const web = useRef<WebView<object>>(null);
-  const loaded = useRef(false);
+  const loadedDark = useRef<boolean | null>(null);
   const pose = POSE[mode];
   const running = active && !still;
   const { dark } = useTheme();
-  // the page is built once per outfit (light: explorer, dark: robe), in the pose of that moment; later poses are sent to it
-  const html = useMemo(() => page(pose, dark), [dark]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { loaded.current = false; }, [dark]); // a new outfit is a new page: wait for it to load
-  const latest = useRef({ mode: pose, running });
-  const send = () => { if (loaded.current) web.current?.injectJavaScript(`window.lanternApply(${JSON.stringify(latest.current)});true;`); };
-  useEffect(() => { latest.current = { mode: pose, running }; send(); }, [pose, running]);
+  // One static HTML page per outfit; live pose/running are applied on load and on every subsequent change.
+  const source = useMemo(() => ({ html: page("sit", dark) }), [dark]);
+  const latest = useRef({ mode: pose, running, dark });
+  const send = () => {
+    const cur = latest.current;
+    if (loadedDark.current === cur.dark) {
+      web.current?.injectJavaScript(`window.lanternApply(${JSON.stringify({ mode: cur.mode, running: cur.running })});true;`);
+    }
+  };
+  useEffect(() => {
+    latest.current = { mode: pose, running, dark };
+    send();
+  }, [pose, running, dark]);
 
   const w = VB.w * K, h = VB.h * K;
   return (
     <View pointerEvents="none" style={{ width: LANTERN_W, height: LANTERN_H, overflow: "visible" }}>
       <View style={{ position: "absolute", left: LANTERN_W / 2 - (CENTRE_X - VB.x) * K, top: LANTERN_H - (GROUND_Y - VB.y) * K, width: w, height: h }}>
-        <WebView<object> ref={web} source={{ html }} originWhitelist={["*"]} onLoadEnd={() => { loaded.current = true; send(); }}
+        <WebView<object> key={dark ? "dark" : "light"} ref={web} source={source} originWhitelist={["*"]}
+          onLoadEnd={() => { loadedDark.current = dark; send(); }}
           style={{ flex: 1, backgroundColor: "transparent" }} containerStyle={{ backgroundColor: "transparent" }}
           scrollEnabled={false} bounces={false} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}
           automaticallyAdjustContentInsets={false} contentInsetAdjustmentBehavior="never" javaScriptEnabled

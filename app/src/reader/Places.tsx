@@ -6,9 +6,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View, type LayoutRectangle } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { LookAroundView, openInMaps, type LookAroundState } from "../../modules/look-around";
 import type { GuidePlace } from "../../shared/types";
@@ -20,17 +20,18 @@ import { appleId, distanceLabel } from "./nearby";
 /** A real photo of the place: its Look Around snapshot (made by the Mac), else its first photo, else its icon. */
 export function PlacePhoto({ place, style, position }: { place: GuidePlace; style?: object; position?: string }) {
   const url = lookAroundUrl(place.id) ?? place.images[0]?.url;
-  const [failed, setFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const failed = !url || failedUrl === url;
   const st = useStyles(make);
   const { C } = useTheme();
-  if (!url || failed) {
+  if (failed) {
     return (
       <View style={[style, st.noPhoto]}>
         <MaterialCommunityIcons name={(ICON[place.icon] ?? "map-marker") as never} size={22} color={C.faint} />
       </View>
     );
   }
-  return <Image source={{ uri: url }} style={style} contentFit="cover" contentPosition={(position ?? "center") as never} transition={150} onError={() => setFailed(true)} recyclingKey={place.id} />;
+  return <Image source={{ uri: url }} style={style} contentFit="cover" contentPosition={(position ?? "center") as never} transition={150} onError={() => setFailedUrl(url)} recyclingKey={place.id} />;
 }
 
 /** Apple Look Around of one place, in a card over the story. Opens out of what you tapped and folds back into it. */
@@ -45,18 +46,22 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
   const { C, blur } = useTheme();
   const t = useSharedValue(0); // 0: at the thumbnail, 1: open
   const fromSV = useSharedValue<LayoutRectangle | null>(from);
+  const placeRef = useRef(place);
+  useEffect(() => { placeRef.current = place; }, [place]);
   useEffect(() => { if (from) fromSV.set(from); }, [from, fromSV]);
   const cardW = width - 28;
-  if (place && place !== shown) { setShown(place); setState({ state: "loading" }); setTouched(false); }
+  if (place && place.id !== shown?.id) { setShown(place); setState({ state: "loading" }); setTouched(false); setAttempt(0); }
   useEffect(() => {
+    let cancelled = false;
     if (place) {
       t.set(0);
       t.set(reduce ? 1 : withTiming(1, { duration: 460, easing: Easing.bezier(0.2, 0.8, 0.2, 1) }));
     } else if (shown) {
-      const done = () => setShown(null);
+      const done = () => { if (!cancelled && !placeRef.current) setShown(null); };
       if (reduce) { t.set(0); done(); return; }
       t.set(withTiming(0, { duration: 360, easing: Easing.bezier(0.4, 0, 0.2, 1) }, (ok) => { if (ok) scheduleOnRN(done); }));
     }
+    return () => { cancelled = true; cancelAnimation(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place]);
   const card = useAnimatedStyle(() => {
@@ -79,7 +84,7 @@ export function LookAroundCard({ place, distance, from, top, width, onClose, red
       </Animated.View>
       <Animated.View style={[st.card, { top, width: cardW, transformOrigin: "0% 0%" }, card]} accessibilityViewIsModal>
         <View style={st.view} onTouchStart={() => setTouched(true)}>
-          <LookAroundView style={StyleSheet.absoluteFill} placeId={id} latitude={shown.lat} longitude={shown.lng} attempt={attempt}
+          <LookAroundView key={shown.id} style={StyleSheet.absoluteFill} placeId={id} latitude={shown.lat} longitude={shown.lng} attempt={attempt}
             onLookAroundState={(e) => setState(e.nativeEvent)} accessibilityLabel={`Look Around at ${shown.name}. Tap to look around in full screen.`} />
           {state.state !== "ready" && (
             <View style={StyleSheet.absoluteFill} pointerEvents={state.state === "error" ? "auto" : "none"}>

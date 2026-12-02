@@ -1,6 +1,7 @@
 import { expect, mock, setSystemTime, test } from 'bun:test';
 globalThis.__DEV__ = false;
 mock.module('expo-constants', () => ({ default: { expoConfig: { extra: { serverUrl: 'ws://test/ws', token: 'test' } } }, ExecutionEnvironment: { StoreClient: 'storeClient' } }));
+mock.module('../modules/tailscale-dns', () => ({ resolveTailscaleHost: async () => null }));
 let foregroundFix;
 const watchPosition = mock(async (_options, cb) => { foregroundFix = cb; return { remove() {} }; });
 const startBackground = mock(async () => { throw new Error('Background location unavailable'); });
@@ -348,15 +349,6 @@ test('streamed parts play as they arrive; the quick per-place fallback waits for
   narrator.clearQueue();
   narrator.narrateFor(fix, guide('no-story', [tiered('Old Wall', 70, 'notable', 'monument')]));
   expect(narrator.useNarrator().now?.title).toBe('Old Wall');
-});
-
-test('accelerated simulation reports actual travel speed so cycling prefetch can be exercised', () => {
-  let received;
-  const unsubscribe=location.onFix(f=>{received=f;});
-  location.startSim(5);
-  location.stopSim();
-  unsubscribe();
-  expect(received.speed).toBe(7);
 });
 
 test('walking clearly away from what a part is about stops it at once, drops later parts about it, and ignores its stale audio', async () => {

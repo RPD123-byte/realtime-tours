@@ -7,7 +7,7 @@
  */
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { GestureDetector, GestureStateManager, useManualGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming, cancelAnimation } from "react-native-reanimated";
@@ -60,88 +60,107 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
 
   // lifted when pressed, a little squash when he lands
   const y = useSharedValue(0), sx = useSharedValue(1), sy = useSharedValue(1);
-  const up = () => { cancelAnimation(y); y.set(reduce ? -18 : withTiming(-18, { duration: 320, easing: lift })); sx.set(1); sy.set(1); };
-  const land = () => {
-    if (reduce) { y.set(0); return; }
-    y.set(withSequence(withTiming(0, { duration: 184, easing: Easing.bezier(0.55, 0, 1, 0.45) }), withTiming(0, { duration: 83 }),
-      withTiming(-2, { duration: 92 }), withTiming(0, { duration: 101 })));
-    sx.set(withSequence(withTiming(1, { duration: 184 }), withTiming(1.08, { duration: 83 }), withTiming(0.98, { duration: 92 }), withTiming(1, { duration: 101 })));
-    sy.set(withSequence(withTiming(1, { duration: 184 }), withTiming(0.9, { duration: 83 }), withTiming(1.03, { duration: 92 }), withTiming(1, { duration: 101 })));
-  };
-
   const g = useRef({ x0: 0, lastX: 0, p0: 0, moved: false, down: 0, holding: false, preview: null as Pos | null, timer: null as ReturnType<typeof setTimeout> | null });
+  const sadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tlRef = useRef(tl);
   useEffect(() => { tlRef.current = tl; }, [tl]);
-  const state = useRef({ finished, tw });
-  useEffect(() => { state.current = { finished, tw }; }, [finished, tw]);
-  const reset = () => {
+  const state = useRef({ finished, tw, reduce, onPreview });
+  useEffect(() => { state.current = { finished, tw, reduce, onPreview }; }, [finished, tw, reduce, onPreview]);
+
+  useEffect(() => () => {
     const s = g.current;
-    if (s.timer) clearTimeout(s.timer);
-    s.timer = null;
-    dragging.current = false;
-    setHeld(false); setBack(false);
-    land();
-  };
-  const gesture = useManualGesture({
-    runOnJS: true,
-    onTouchesDown: (e) => {
-      const t = e.allTouches[0], s = g.current;
-      if (!t || e.allTouches.length > 1) return;
-      GestureStateManager.activate(e.handlerTag);
-      Object.assign(s, { x0: t.absoluteX, lastX: t.absoluteX, p0: prog.get(), moved: false, down: Date.now(), holding: false, preview: null });
-      setHeld(true); setBack(false); up();
-      void Haptics.selectionAsync();
-      // held past a tap: the audio waits while he's up (nothing is paused)
-      s.timer = setTimeout(() => { s.timer = null; s.holding = true; scrubBegin(); }, TAP_MS);
-    },
-    onTouchesMove: (e) => {
-      const t = e.allTouches[0], s = g.current;
-      if (!t) return;
-      const dx = t.absoluteX - s.x0;
-      if (!s.moved && Math.abs(dx) < DRAG_PX) return;
-      if (!s.moved) { s.moved = true; dragging.current = true; if (!s.holding) { s.holding = true; scrubBegin(); } if (s.timer) { clearTimeout(s.timer); s.timer = null; } }
-      const step = t.absoluteX - s.lastX;
-      if (Math.abs(step) > 2) { setBack(step < 0); s.lastX = t.absoluteX; }
-      const f = Math.max(0, Math.min(1, s.p0 + dx / state.current.tw));
-      prog.set(f);
-      s.preview = locate(tlRef.current, f);
-      onPreview(s.preview);
-    },
-    onTouchesUp: (e) => {
-      const s = g.current;
-      // a press that never moved is a tap however long it took: timed on a busy JS thread, a quick tap could come out
-      // longer than TAP_MS, count as a hold, and the story carried on when she was put down
-      const tap = !s.moved;
-      const wasHolding = s.holding, preview = s.preview;
-      reset();
-      GestureStateManager.deactivate(e.handlerTag);
-      if (tap) {
-        if (wasHolding) scrubCancel(); // the hold began a moment before the finger lifted
-        if (state.current.finished) replayStory(); else void togglePause();
-      } else if (s.moved && preview) {
-        scrubCommit(preview);
-        onPreview(null);
-      } else if (wasHolding) scrubCancel();
-    },
-    onTouchesCancel: (e) => {
-      // a cancelled gesture undoes itself: no toggle, and a cancelled drag goes back to where the press began
-      const s = g.current;
-      const moved = s.moved;
-      reset();
-      if (moved) { onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
+    if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+    if (sadTimer.current) { clearTimeout(sadTimer.current); sadTimer.current = null; }
+    if (dragging.current || s.holding) {
+      dragging.current = false;
+      s.holding = false;
       scrubCancel();
-      GestureStateManager.fail(e.handlerTag);
-    },
-    onFinalize: (e) => {
-      if (!e.canceled) return;
+    }
+  }, []);
+
+  const gestureConfig = useMemo(() => {
+    const up = () => { cancelAnimation(y); y.set(state.current.reduce ? -18 : withTiming(-18, { duration: 320, easing: lift })); sx.set(1); sy.set(1); };
+    const land = () => {
+      if (state.current.reduce) { y.set(0); sx.set(1); sy.set(1); return; }
+      y.set(withSequence(withTiming(0, { duration: 184, easing: Easing.bezier(0.55, 0, 1, 0.45) }), withTiming(0, { duration: 83 }),
+        withTiming(-2, { duration: 92 }), withTiming(0, { duration: 101 })));
+      sx.set(withSequence(withTiming(1, { duration: 184 }), withTiming(1.08, { duration: 83 }), withTiming(0.98, { duration: 92 }), withTiming(1, { duration: 101 })));
+      sy.set(withSequence(withTiming(1, { duration: 184 }), withTiming(0.9, { duration: 83 }), withTiming(1.03, { duration: 92 }), withTiming(1, { duration: 101 })));
+    };
+    const reset = () => {
       const s = g.current;
-      if (!dragging.current && !s.holding) return;
-      const moved = s.moved;
-      reset();
-      if (moved) { onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
-      scrubCancel();
-    },
-  });
+      if (s.timer) clearTimeout(s.timer);
+      s.timer = null;
+      dragging.current = false;
+      s.holding = false;
+      setHeld(false); setBack(false);
+      land();
+    };
+    return {
+      runOnJS: true,
+      onTouchesDown: (e: { allTouches: { absoluteX: number }[]; handlerTag: number }) => {
+        const t = e.allTouches[0], s = g.current;
+        if (!t || e.allTouches.length > 1) return;
+        GestureStateManager.activate(e.handlerTag);
+        if (s.timer) clearTimeout(s.timer);
+        Object.assign(s, { x0: t.absoluteX, lastX: t.absoluteX, p0: prog.get(), moved: false, down: Date.now(), holding: false, preview: null, timer: null });
+        setHeld(true); setBack(false); up();
+        void Haptics.selectionAsync();
+        // held past a tap: the audio waits while he's up (nothing is paused)
+        s.timer = setTimeout(() => { s.timer = null; s.holding = true; scrubBegin(); }, TAP_MS);
+      },
+      onTouchesMove: (e: { allTouches: { absoluteX: number }[] }) => {
+        const t = e.allTouches[0], s = g.current;
+        if (!t) return;
+        const dx = t.absoluteX - s.x0;
+        if (!s.moved && Math.abs(dx) < DRAG_PX) return;
+        if (!s.moved) { s.moved = true; dragging.current = true; if (!s.holding) { s.holding = true; scrubBegin(); } if (s.timer) { clearTimeout(s.timer); s.timer = null; } }
+        const step = t.absoluteX - s.lastX;
+        if (Math.abs(step) > 2) { setBack(step < 0); s.lastX = t.absoluteX; }
+        const f = Math.max(0, Math.min(1, s.p0 + dx / state.current.tw));
+        prog.set(f);
+        const prev = s.preview;
+        const next = locate(tlRef.current, f);
+        s.preview = next;
+        if (!prev || prev.part !== next.part || prev.sentence !== next.sentence) state.current.onPreview(next);
+      },
+      onTouchesUp: (e: { handlerTag: number }) => {
+        const s = g.current;
+        // a press that never moved is a tap however long it took: timed on a busy JS thread, a quick tap could come out
+        // longer than TAP_MS, count as a hold, and the story carried on when she was put down
+        const tap = !s.moved;
+        const wasHolding = s.holding, preview = s.preview;
+        reset();
+        GestureStateManager.deactivate(e.handlerTag);
+        if (tap) {
+          if (wasHolding) scrubCancel(); // the hold began a moment before the finger lifted
+          if (state.current.finished) replayStory(); else void togglePause();
+        } else if (s.moved && preview) {
+          scrubCommit(preview);
+          state.current.onPreview(null);
+        } else if (wasHolding) scrubCancel();
+      },
+      onTouchesCancel: (e: { handlerTag: number }) => {
+        // a cancelled gesture undoes itself: no toggle, and a cancelled drag goes back to where the press began
+        const s = g.current;
+        const moved = s.moved;
+        reset();
+        if (moved) { state.current.onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
+        scrubCancel();
+        GestureStateManager.fail(e.handlerTag);
+      },
+      onFinalize: (e: { canceled: boolean }) => {
+        if (!e.canceled) return;
+        const s = g.current;
+        if (!dragging.current && !s.holding) return;
+        const moved = s.moved;
+        reset();
+        if (moved) { state.current.onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
+        scrubCancel();
+      },
+    };
+  }, [prog, sx, sy, y]);
+  const gesture = useManualGesture(gestureConfig);
 
   const boy = useAnimatedStyle(() => ({ transform: [{ translateX: LINE_INSET + prog.value * tw - LANTERN_W / 2 }] }));
   const lifted = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }, { scaleX: sx.value }, { scaleY: sy.value }] }));
@@ -159,7 +178,11 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
   const a11y = (name: string) => {
     if (name === "activate") { if (finished) replayStory(); else void togglePause(); return; }
     const to = stepSentence(tl, pos, name === "increment" ? 1 : -1);
-    if (name === "decrement") { setSad(true); setTimeout(() => setSad(false), 900); }
+    if (name === "decrement") {
+      setSad(true);
+      if (sadTimer.current) clearTimeout(sadTimer.current);
+      sadTimer.current = setTimeout(() => { sadTimer.current = null; setSad(false); }, 900);
+    }
     seekTo(to);
   };
   const speed = speedLabel(speedMps);

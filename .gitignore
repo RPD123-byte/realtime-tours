@@ -40,3 +40,5 @@ model-comparison.md
 for late.md
 .claude/
 scripts/dev/
+app/eslint-rules/
+app/tests/eslint-rules.test.js

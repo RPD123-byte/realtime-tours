@@ -12,6 +12,7 @@ let tracker = createLevelTracker();
 let smoothed: number | null = null;
 let hasBarometer = false;
 let running = false;
+let gen = 0;
 let sub: { remove(): void } | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let unPace: (() => void) | null = null;
@@ -39,17 +40,20 @@ function readOnce() {
 }
 
 export async function startLevel(onChange: (s: LevelState) => void) {
+  stopLevel();
+  const myGen = ++gen;
   notify = onChange;
   tracker = createLevelTracker((x) => { if (!pinned) onChange(x); });
   smoothed = null;
   hasBarometer = await Barometer.isAvailableAsync().catch(() => false);
-  if (!hasBarometer) return;
+  if (!hasBarometer || myGen !== gen) return;
   running = true;
   readOnce();
   // a faster pace takes effect at once, not after the old, longer wait
   unPace = onPace(() => { if (timer) { clearTimeout(timer); timer = setTimeout(readOnce, paceRates().barometerMs); } });
 }
 export function stopLevel() {
+  ++gen;
   running = false;
   sub?.remove(); sub = null;
   if (timer) clearTimeout(timer);

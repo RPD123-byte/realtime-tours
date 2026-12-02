@@ -1,35 +1,8 @@
 /**
- * Test-only audio output helpers. Production code (`voice.ts`, `audioOutput.ts`, `narrator.ts`)
- * never knows about muted test playback.
+ * Test-only audio output helpers. Re-exports `withMutedOutput` from `audioOutput.ts`
+ * alongside an in-memory `AudioOutput` for Bun tests where iOS CoreAudio isn't present.
  */
-
-/**
- * Wraps any `AudioOutputFactory` (including the real native `createNativeAudioOutput`) so
- * audio routes through a 0-gain `GainNode` into the real sink. Wired once on output creation:
- * zero per-narration checks, full real decoding + playback + hardware clock, zero speaker sound.
- */
-export function withMutedOutput(createOutput) {
-  return () => {
-    const base = createOutput();
-    const gain = base.createGain();
-    gain.gain.value = 0;
-    gain.connect(base.sink);
-    return {
-      get state() { return base.state; },
-      get currentTime() { return base.currentTime; },
-      sink: gain,
-      decodeAudioData: (bytes, sampleRate) => base.decodeAudioData(bytes, sampleRate),
-      createBuffer: (channels, length, sampleRate) => base.createBuffer(channels, length, sampleRate),
-      createBufferSource: (options) => base.createBufferSource(options),
-      createGain: () => base.createGain(),
-      suspend: () => base.suspend(),
-      resume: () => base.resume(),
-      close: () => base.close(),
-      setAudioSessionActivity: (on) => base.setAudioSessionActivity(on),
-      onSystemEvent: (name, cb) => base.onSystemEvent(name, cb),
-    };
-  };
-}
+export { withMutedOutput } from "../src/lib/audioOutput";
 
 /** In-memory `AudioOutput` with a real-time clock for Bun tests (where iOS CoreAudio isn't present). */
 export function createTestAudioOutput() {

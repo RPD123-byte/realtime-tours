@@ -4,7 +4,7 @@ import * as TaskManager from "expo-task-manager";
 import { Pedometer } from "expo-sensors";
 import { recordDiagnostic } from "./diagnostics";
 import { createPaceTracker, RATES, type Pace } from "./pace";
-import { COPENHAGEN_ROUTE, pointAlong, type Fix } from "../../shared/geo";
+import type { Fix } from "../../shared/geo";
 
 type FixListener = (f: Fix) => void;
 const listeners = new Set<FixListener>();
@@ -31,7 +31,7 @@ export function onFix(l: FixListener) {
 }
 
 // ---------------------------------------------------------------- pace: still, walking or cycling (see pace.ts)
-let gpsOn = false; // real GPS is running (not the simulated walk)
+let gpsOn = false;
 let lastFixAt = 0, lastRaw: Fix | null = null;
 let quietTimer: ReturnType<typeof setTimeout> | null = null;
 const paceListeners = new Set<(p: Pace) => void>();
@@ -171,7 +171,7 @@ export function startGps(): Promise<string | null> {
     const fg = await Location.requestForegroundPermissionsAsync();
     if (generation !== gpsGeneration) return null;
     recordDiagnostic("gps.start", { foreground: fg.status });
-    if (fg.status !== "granted") { recordDiagnostic("gps.permission_denied", { foreground: fg.status }); return "Location permission was denied. Turn it on in Settings, or use the simulated walk."; }
+    if (fg.status !== "granted") { recordDiagnostic("gps.permission_denied", { foreground: fg.status }); return "Location permission was denied. Turn it on in Settings."; }
     gpsStartedAt = Date.now(); firstFixAt = 0;
     gpsOn = true;
     pace.wake("gps started"); // a start (or restart) wants a precise fix
@@ -229,31 +229,4 @@ export function stopGps() {
   });
   gpsWork = work.catch(() => {});
   return work;
-}
-
-// ---------------------------------------------------------------- simulated walk (stub event stream)
-let simTimer: ReturnType<typeof setInterval> | null = null;
-let simWalked = 0;
-export const WALK_MPS = 1.4;
-
-export function startSim(speed: number, onDone?: () => void) {
-  stopSim();
-  const tickMs = 1000;
-  const step = () => {
-    const { pos, heading, done } = pointAlong(COPENHAGEN_ROUTE, simWalked);
-    emit({ ...pos, acc: 6, heading, speed: WALK_MPS * speed, ts: Date.now() });
-    simWalked += WALK_MPS * speed * (tickMs / 1000);
-    if (done) { stopSim(); onDone?.(); }
-  };
-  simTimer = setInterval(step, tickMs);
-  step();
-}
-
-export function stopSim() {
-  if (simTimer) clearInterval(simTimer);
-  simTimer = null;
-}
-
-export function resetSim() {
-  simWalked = 0;
 }

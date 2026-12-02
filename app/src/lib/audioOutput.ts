@@ -27,6 +27,38 @@ export interface AudioOutput {
 
 export type AudioOutputFactory = () => AudioOutput;
 
+/**
+ * Wraps any `AudioOutputFactory` so audio routes through a 0-gain `GainNode` into the
+ * underlying sink. The full decode, playback, and hardware clock pipeline runs unchanged
+ * with zero speaker output (used for iOS Simulator and tests).
+ */
+export function withMutedOutput(createOutput: AudioOutputFactory): AudioOutputFactory {
+  return () => {
+    const base = createOutput();
+    const gain = base.createGain();
+    gain.gain.value = 0;
+    gain.connect(base.sink);
+    return {
+      get state() {
+        return base.state;
+      },
+      get currentTime() {
+        return base.currentTime;
+      },
+      sink: gain,
+      decodeAudioData: (bytes, sampleRate) => base.decodeAudioData(bytes, sampleRate),
+      createBuffer: (channels, length, sampleRate) => base.createBuffer(channels, length, sampleRate),
+      createBufferSource: (options) => base.createBufferSource(options),
+      createGain: () => base.createGain(),
+      suspend: () => base.suspend(),
+      resume: () => base.resume(),
+      close: () => base.close(),
+      setAudioSessionActivity: (on) => base.setAudioSessionActivity(on),
+      onSystemEvent: (name, cb) => base.onSystemEvent(name, cb),
+    };
+  };
+}
+
 let configuredSystem = false;
 
 /** Creates a live native `AudioOutput` backed by `react-native-audio-api`. */

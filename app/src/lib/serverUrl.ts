@@ -35,7 +35,8 @@ export function isShortHost(raw: string): boolean {
 
 export const getServerUrl = () => currentUrl;
 export const getHttpBase = () => currentUrl.replace(/^ws(s?):/i, "http$1:").replace(/\/ws\/?$/, "");
-export const useServerUrl = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, getServerUrl);
+const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };
+export const useServerUrl = () => useSyncExternalStore(subscribe, getServerUrl);
 
 /** What the user saved in Settings (a short Tailscale Mac name like "macbook-pro-5", or a full URL). */
 export function getSavedServerHost(): string | null {

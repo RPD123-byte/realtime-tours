@@ -60,7 +60,6 @@ const config: ExpoConfig = {
   ],
   extra: {
     serverUrl: process.env.TOURS_URL || tailscaleWsUrl() || `ws://localhost:${env.PORT || 8787}/ws`,
-    startSim: process.env.START_SIM === "1",
     placeProvider: process.env.PLACE_PROVIDER || "apple", // places adapter: "apple" | "osm" (shared/providers.ts)
     eas: { projectId: "eac235c8-2fd8-487e-9aa9-a80f6001bf49" },
   },

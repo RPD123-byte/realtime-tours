@@ -54,8 +54,9 @@ function log(line: string) {
   set({ log: [`${t} ${line}`, ...state.log].slice(0, 60) });
 }
 
+const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };
 export function useStore<T>(sel: (s: State) => T): T {
-  return useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => sel(state));
+  return useSyncExternalStore(subscribe, () => sel(state));
 }
 export const getState = () => state;
 

@@ -34,6 +34,7 @@ import {
 import type { LevelState } from "./level";
 import { createPauseScope } from "./pauseScope";
 import { startPieceSpeaker, type PieceSpeakerHandle, type TranscriptLine } from "./pieceSpeaker";
+import type { AudioOutputFactory } from "./audioOutput";
 import * as voiceModule from "./voice";
 import type { VoiceEngine } from "./voice";
 
@@ -135,7 +136,8 @@ const set = (p: Partial<NState>) => {
   s = { ...s, ...p };
   if (onScreen || Object.keys(p).some((k) => k !== "line" && k !== "pos")) notify();
 };
-export const useNarrator = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => s);
+const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };
+export const useNarrator = () => useSyncExternalStore(subscribe, () => s);
 
 const pauseScope = createPauseScope();
 const spoken = new Map<string, number>();
@@ -176,22 +178,32 @@ function stopSpeech() {
   voice.stop();
 }
 
-export async function initNarrator() {
+let stopVoiceListeners: (() => void) | null = null;
+
+export function initNarrator(createOutput?: AudioOutputFactory): () => void {
+  stopVoiceListeners?.();
   pauseScope.load();
-  voice.onStatus((v) => {
+  const offStatus = voice.onStatus((v) => {
     if (v.state !== "ready") return;
     set({ voiceName: voice.label, voiceQuality: "Kokoro" });
     if (s.now && !s.line && !s.paused) play(s.now);
     voice.prefetch(BANKED_CUES);
   });
-  voice.onLost((why) => {
+  const offLost = voice.onLost((why) => {
     recordDiagnostic("playback.voice_lost", { key: s.now?.key, why, paused: s.paused, at: s.line?.at });
     if (!s.now || !s.line) return;
     if (s.paused) { heldByStop = true; audioHeld = true; return; }
     activeSpeaker?.respeak();
   });
-  void voice.load();
-  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "duckOthers" }).catch(() => {});
+  const cleanup = () => {
+    offStatus();
+    offLost();
+    if (stopVoiceListeners === cleanup) stopVoiceListeners = null;
+  };
+  stopVoiceListeners = cleanup;
+  void voice.load(createOutput);
+  void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "duckOthers" }).catch(() => {});
+  return cleanup;
 }
 
 // ---------------------------------------------------------------- helpers

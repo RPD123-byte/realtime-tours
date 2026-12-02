@@ -93,9 +93,9 @@ tailscale serve --bg --yes 8787                   # keep Tailscale HTTPS proxy a
 cd server && bun --env-file=.env run src/index.ts
 ```
 
-And for the iOS Simulator (starts in simulated walk mode):
+And for the iOS Simulator (muted audio output; simulate locations via Xcode Simulator → Features → Location):
 ```bash
-cd app && START_SIM=1 bunx expo run:ios
+cd app && bunx expo run:ios
 ```
 
 Useful dev tools:
@@ -104,7 +104,7 @@ Useful dev tools:
 - `bun --env-file=.env run cli/tile-cli.ts 55.6858 12.5773` — run one block end-to-end and print Claude's guide.
 - `curl localhost:8787/api/status` — queue state, recent tiles, and connected devices (loopback-only; returns `404` over Tailscale Serve).
 
-In dev builds (`__DEV__`), the top-left button opens **Walk & connection** (live Tailscale server switcher, 1×/3×/10× simulated walk speed, upstairs/barometer test toggle, block states, and event log).
+In dev builds (`__DEV__`), the top-left button opens **Connection & diagnostics** (live Tailscale server switcher, upstairs/barometer test toggle, block states, and event log).
 
 ---
 

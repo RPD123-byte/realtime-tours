@@ -58,3 +58,20 @@ test("withMutedOutput runs the real voice decode + playback pipeline through a 0
   expect(lastBase.sink.connected).toHaveLength(1);
   expect(words).toEqual([0, 6, 12]);
 });
+
+test("retrying loadVoice() without arguments preserves the previously configured muted factory", async () => {
+  let failOnce = true;
+  const flakyFactory = () => {
+    if (failOnce) { failOnce = false; throw new Error("audio session busy"); }
+    return baseFactory();
+  };
+  // Force reload via a fresh module instance query so status starts at "off"
+  const freshVoice = await import("../src/lib/voice?retry-test");
+  await freshVoice.loadVoice(withMutedOutput(flakyFactory));
+  expect(freshVoice.voiceStatus().state).toBe("failed");
+
+  await freshVoice.loadVoice();
+  expect(freshVoice.voiceStatus().state).toBe("ready");
+  expect(lastBase.sink.connected).toHaveLength(1);
+  expect(lastBase.sink.connected[0].gain.value).toBe(0);
+});

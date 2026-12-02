@@ -3,9 +3,10 @@
 //   bun run sim                 # 1.4 m/s real time
 //   bun run sim --speed 10      # 10x faster
 //   bun run sim --url wss://<host>/ws
-import { COPENHAGEN_ROUTE, pointAlong, researchTimeSeconds, RESEARCH_TIME_S, routeLength, tileIdAt, tilesWanted } from "@shared/geo";
+import { researchTimeSeconds, RESEARCH_TIME_S, tileIdAt, tilesWanted } from "@shared/geo";
 import { researchPlan } from "@shared/researchPlan";
 import type { ServerMsg } from "@shared/types";
+import { COPENHAGEN_ROUTE, pointAlong, routeLength } from "./route";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce<string[][]>((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), []),

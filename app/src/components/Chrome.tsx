@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useVoiceStatus, VOICE_LABEL } from "../lib/voice";
@@ -21,9 +21,9 @@ export function GlassButton({ icon, onPress, label, tint }: { icon: string; onPr
   );
 }
 
-/** Top bar: only the status-bar fade in release builds. Dev builds add the settings and simulated-walk buttons. */
+/** Top bar: only the status-bar fade in release builds. Dev builds add the connection settings button. */
 export const TOP_BAR = __DEV__;
-export function TopBar({ simOn, onSim, onDev }: { simOn: boolean; onSim: () => void; onDev: () => void }) {
+export function TopBar({ onDev }: { onDev: () => void }) {
   const insets = useSafeAreaInsets();
   const st = useStyles(make);
   const { C, blur } = useTheme();
@@ -35,17 +35,22 @@ export function TopBar({ simOn, onSim, onDev }: { simOn: boolean; onSim: () => v
     </View>
     {TOP_BAR && (
       <View pointerEvents="box-none" style={[st.top, { top: insets.top + 6 }]}>
-        <GlassButton icon="dots-horizontal" label="Walk and connection settings" onPress={onDev} />
-        <View style={{ flex: 1 }} />
-        <GlassButton icon={simOn ? "walk" : "navigation-variant-outline"} label={simOn ? "Stop simulated walk" : "Start simulated walk"}
-          onPress={onSim} tint={simOn ? C.accent : undefined} />
+        <GlassButton icon="dots-horizontal" label="Connection settings" onPress={onDev} />
       </View>
     )}
     </>
   );
 }
 
-export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { visible: boolean; onClose: () => void; speed: number; setSpeed: (n: number) => void; onRestart: () => void }) {
+export function DevSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  return (
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+      {visible ? <DevSheetBody onClose={onClose} /> : null}
+    </Modal>
+  );
+}
+
+function DevSheetBody({ onClose }: { onClose: () => void }) {
   const log = useStore((s) => s.log);
   const conn = useStore((s) => s.conn);
   const tileId = useStore((s) => s.tileId);
@@ -55,39 +60,28 @@ export function DevSheet({ visible, onClose, speed, setSpeed, onRestart }: { vis
   const st = useStyles(make);
   const { C } = useTheme();
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: C.bg, padding: S.gutter }}>
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text style={st.devH}>Walk & connection</Text>
-          <View style={{ flex: 1 }} />
-          <Pressable onPress={onClose} hitSlop={10}><Text style={{ fontSize: 17, color: C.accent, fontWeight: "600" }}>Done</Text></Pressable>
-        </View>
-        <Text style={st.devRow}>Server: {conn} · {serverUrl.replace(/^wss?:\/\//, "")}</Text>
-        <ServerRow />
-        <Text style={st.devRow}>Current block: {tileId ?? "—"}</Text>
-        <VoiceRow />
-        {__DEV__ && <LevelRow />}
-        <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Simulated walk speed</Text>
-        <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
-          {[1, 3, 10].map((x) => (
-            <Pressable key={x} onPress={() => setSpeed(x)} style={[st.chip, speed === x && { backgroundColor: C.ink }]}>
-              <Text style={{ color: speed === x ? C.onInk : C.ink, fontWeight: "600" }}>{x}×</Text>
-            </Pressable>
-          ))}
-          <Pressable onPress={onRestart} style={st.chip}><Text style={{ color: C.ink, fontWeight: "600" }}>Restart route</Text></Pressable>
-        </View>
-        <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Blocks ({known.length})</Text>
-        <ScrollView style={{ marginTop: 6 }}>
-          {known.map(([id, t]) => (
-            <Text key={id} style={st.mono}>
-              {id === tileId ? "▶ " : "  "}{id.padEnd(12)} {t.guide ? (t.guide.draft ? "quick" : "full ") : "—    "} {t.state ?? ""}{t.guide?.generated_ms ? ` ${(t.guide.generated_ms / 1000).toFixed(1)}s` : ""}
-            </Text>
-          ))}
-          <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Events</Text>
-          {log.map((l, i) => <Text key={i} style={st.mono}>{l}</Text>)}
-        </ScrollView>
+    <View style={{ flex: 1, backgroundColor: C.bg, padding: S.gutter }}>
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <Text style={st.devH}>Connection & diagnostics</Text>
+        <View style={{ flex: 1 }} />
+        <Pressable onPress={onClose} hitSlop={10}><Text style={{ fontSize: 17, color: C.accent, fontWeight: "600" }}>Done</Text></Pressable>
       </View>
-    </Modal>
+      <Text style={st.devRow}>Server: {conn} · {serverUrl.replace(/^wss?:\/\//, "")}</Text>
+      <ServerRow />
+      <Text style={st.devRow}>Current block: {tileId ?? "—"}</Text>
+      <VoiceRow />
+      {__DEV__ && <LevelRow />}
+      <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Blocks ({known.length})</Text>
+      <ScrollView style={{ marginTop: 6 }}>
+        {known.map(([id, t]) => (
+          <Text key={id} style={st.mono}>
+            {id === tileId ? "▶ " : "  "}{id.padEnd(12)} {t.guide ? (t.guide.draft ? "quick" : "full ") : "—    "} {t.state ?? ""}{t.guide?.generated_ms ? ` ${(t.guide.generated_ms / 1000).toFixed(1)}s` : ""}
+          </Text>
+        ))}
+        <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Events</Text>
+        {log.map((l, i) => <Text key={i} style={st.mono}>{l}</Text>)}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -96,17 +90,29 @@ export function ServerRow({ onConnected }: { onConnected?: () => void }) {
   const [draft, setDraft] = useState(() => getSavedServerHost() ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const st = useStyles(make);
   const { C } = useTheme();
   const apply = async (value: string | null) => {
+    if (busy) return;
     setBusy(true);
     setError(null);
-    const res = await saveServerHost(value);
-    setBusy(false);
-    if (!res.ok) { setError(res.error ?? "Could not connect"); return; }
-    if (value == null) setDraft("");
-    reconnect();
-    onConnected?.();
+    try {
+      const res = await saveServerHost(value);
+      if (!mounted.current) return;
+      if (!res.ok) { setError(res.error || "Could not connect"); return; }
+      if (value == null) setDraft("");
+      reconnect();
+      onConnected?.();
+    } catch (e) {
+      if (mounted.current) setError(String(e) || "Could not connect");
+    } finally {
+      if (mounted.current) setBusy(false);
+    }
   };
   return (
     <View style={{ marginTop: 10 }}>
@@ -131,7 +137,7 @@ export function ServerRow({ onConnected }: { onConnected?: () => void }) {
           </Pressable>
         )}
       </View>
-      {error && <Text style={[st.devRow, { color: C.accent, fontSize: 13 }]}>{error}</Text>}
+      {Boolean(error) && <Text style={[st.devRow, { color: C.accent, fontSize: 13 }]}>{error}</Text>}
     </View>
   );
 }

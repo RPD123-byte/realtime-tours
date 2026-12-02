@@ -1,5 +1,6 @@
 // bun run prewarm [lat lng]  -> caches OSM for the 1 km areas around a point (default: central Copenhagen route)
-import { COPENHAGEN_ROUTE, tileIdAt } from "@shared/geo";
+import { tileIdAt } from "@shared/geo";
+import { COPENHAGEN_ROUTE } from "./route";
 import { ensureArea } from "../src/geo/places";
 import { TourStore } from "../src/storage/db";
 
