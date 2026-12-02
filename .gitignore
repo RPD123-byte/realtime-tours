@@ -30,3 +30,6 @@ __pycache__/
 server/tts/.venv/
 server/tts/probe/
 server/tts/__pycache__/
+
+# experiments, design rigs, retired assets (the old Sprinter): kept on this Mac only
+experimentation/
