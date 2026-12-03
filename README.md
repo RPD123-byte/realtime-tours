@@ -8,7 +8,7 @@ Your **Mac** runs the Bun server (Apple MapKit place discovery, OpenStreetMap st
 setup.sh     One-command first-time Mac setup (deps, Swift helpers, tsnet proxy, Kokoro venv, LaunchAgents)
 app/         Expo iOS app: GPS/barometer/compass → WebSocket → Reader UI + Lantern + audio playback
 server/      Bun server: SQLite cache, street blocks, Apple MapKit (native/), OSM/Wikipedia, Claude queue, Mac Kokoro TTS, Tailscale proxy (tsproxy/)
-app/shared/  Tile & street-block geometry, relevance/direction math, wire types (symlinked at ./shared)
+app/shared/  Tile & street-block geometry, relevance/direction math, wire types
 scripts/     Mac LaunchAgents manager (server + virtual realtime-tours Tailscale node) and connectivity check
 ```
 

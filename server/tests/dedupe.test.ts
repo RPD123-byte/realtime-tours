@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { isNew, noteHeld, type Held } from "../src/ws/dedupe";
-import { guideHash } from "../../shared/guideHash";
+import { guideHash } from "@shared/guideHash";
 
 const guide = (draft: number) => ({ draft, content_version: 1, places: [{ id: "a", name: "A" }], story: [] }) as any;
 const ready = (tile_id: string, g: any) => ({ t: "tile_ready", tile_id, guide: g }) as any;
