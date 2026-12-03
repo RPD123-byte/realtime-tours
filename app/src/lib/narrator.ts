@@ -1,4 +1,3 @@
-import { setAudioModeAsync } from "expo-audio";
 import { useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { getArea } from "../../shared/areas";
@@ -137,7 +136,12 @@ const set = (p: Partial<NState>) => {
   if (onScreen || Object.keys(p).some((k) => k !== "line" && k !== "pos")) notify();
 };
 const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };
-export const useNarrator = () => useSyncExternalStore(subscribe, () => s);
+/** Subscribe to narrator state (or a narrow primitive/stable slice so consumers don't re-render on every word). */
+export function useNarrator(): NState;
+export function useNarrator<T>(sel: (state: NState) => T): T;
+export function useNarrator<T>(sel?: (state: NState) => T): NState | T {
+  return useSyncExternalStore(subscribe, () => (sel ? sel(s) : s));
+}
 
 const pauseScope = createPauseScope();
 const spoken = new Map<string, number>();
@@ -202,7 +206,6 @@ export function initNarrator(createOutput?: AudioOutputFactory): () => void {
   };
   stopVoiceListeners = cleanup;
   void voice.load(createOutput);
-  void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "duckOthers" }).catch(() => {});
   return cleanup;
 }
 
@@ -682,10 +685,10 @@ function noteHistory(item: Item) {
 
 /** A story as the reader shows it: its parts as they're said (handoff in the words used). */
 export type ReaderStory = { id: string; title: string; tileId?: string; parts: string[]; part: number; streaming: boolean; story: boolean };
-export function readerStory(item: Item | null = s.now ?? s.last): ReaderStory | null {
+export function readerStory(item: Item | null = s.now ?? s.last, guide?: TileGuide): ReaderStory | null {
   if (!item) return null;
   if (item.story && item.tileId) {
-    const g = guides.get(item.tileId);
+    const g = guide ?? guides.get(item.tileId);
     const items = g ? storyItems(g) : [item];
     return {
       id: `story:${item.tileId}`,

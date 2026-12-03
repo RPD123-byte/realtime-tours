@@ -19,6 +19,7 @@ import { useStyles, useTheme, type Theme } from "../theme";
 
 export const LINE_INSET = 38; // her bike and her streaming scarf reach ~30 pt either side of her centre
 const TAP_MS = 450;
+const SAD_MS = 900; // how long Lantern looks back sad after a VoiceOver step-back
 const DRAG_PX = 10;
 const lift = Easing.bezier(0.34, 1.56, 0.64, 1);
 const glide = Easing.bezier(0.32, 0.72, 0, 1);
@@ -36,12 +37,14 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
   const [held, setHeld] = useState(false);
   const [back, setBack] = useState(false);
   const [sad, setSad] = useState(false);
+  const [dragSeq, setDragSeq] = useState(0);
   const dragging = useRef(false);
 
   // While the voice plays she walks at its pace, steadily, to the end of the sentence it's saying: each word report
   // only re-aims her (same place, same pace) instead of starting a little dash of its own, so there are no lurches and
   // stops. Paused, a seek or another story: she glides to where the story is.
   useEffect(() => {
+    void dragSeq;
     if (dragging.current) return;
     if (reduce || tl.total <= 0) { prog.set(target); return; }
     const off = Math.abs(target - prog.get()) * tl.total; // seconds of story between her and the voice
@@ -54,13 +57,16 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
     // she reaches the sentence's end when the voice does: the time left is the voice's, not her distance
     const secs = Math.max(0.15, ((end - target) * tl.total) / Math.max(0.1, rate));
     prog.set(end > prog.get() ? withTiming(end, { duration: secs * 1000, easing: Easing.linear }) : prog.get());
-  }, [target, playing, finished, rate, tl, pos.part, pos.sentence, reduce, prog]);
+  }, [target, playing, finished, rate, tl, pos.part, pos.sentence, reduce, prog, dragSeq]);
 
   const mode: Mode = held ? (back ? "back" : "held") : sad ? "back" : !playing ? (riding ? "bikeStill" : "stand") : riding ? "bike" : "sprint";
 
   // lifted when pressed, a little squash when he lands
   const y = useSharedValue(0), sx = useSharedValue(1), sy = useSharedValue(1);
-  const g = useRef({ x0: 0, lastX: 0, p0: 0, moved: false, down: 0, holding: false, preview: null as Pos | null, timer: null as ReturnType<typeof setTimeout> | null });
+  const g = useRef({
+    touchId: null as number | null, x0: 0, lastX: 0, p0: 0, moved: false, down: 0, holding: false,
+    preview: null as Pos | null, timer: null as ReturnType<typeof setTimeout> | null,
+  });
   const sadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tlRef = useRef(tl);
   useEffect(() => { tlRef.current = tl; }, [tl]);
@@ -91,26 +97,30 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
       const s = g.current;
       if (s.timer) clearTimeout(s.timer);
       s.timer = null;
+      s.touchId = null;
+      const wasDragging = dragging.current;
       dragging.current = false;
       s.holding = false;
       setHeld(false); setBack(false);
+      if (wasDragging) setDragSeq((n) => n + 1);
       land();
     };
     return {
       runOnJS: true,
-      onTouchesDown: (e: { allTouches: { absoluteX: number }[]; handlerTag: number }) => {
+      onTouchesDown: (e: { allTouches: { id: number; absoluteX: number }[]; handlerTag: number }) => {
         const t = e.allTouches[0], s = g.current;
-        if (!t || e.allTouches.length > 1) return;
+        if (!t || e.allTouches.length > 1 || s.touchId !== null) return;
         GestureStateManager.activate(e.handlerTag);
         if (s.timer) clearTimeout(s.timer);
-        Object.assign(s, { x0: t.absoluteX, lastX: t.absoluteX, p0: prog.get(), moved: false, down: Date.now(), holding: false, preview: null, timer: null });
+        Object.assign(s, { touchId: t.id, x0: t.absoluteX, lastX: t.absoluteX, p0: prog.get(), moved: false, down: Date.now(), holding: false, preview: null, timer: null });
         setHeld(true); setBack(false); up();
         void Haptics.selectionAsync();
         // held past a tap: the audio waits while he's up (nothing is paused)
         s.timer = setTimeout(() => { s.timer = null; s.holding = true; scrubBegin(); }, TAP_MS);
       },
-      onTouchesMove: (e: { allTouches: { absoluteX: number }[] }) => {
-        const t = e.allTouches[0], s = g.current;
+      onTouchesMove: (e: { allTouches: { id: number; absoluteX: number }[] }) => {
+        const s = g.current;
+        const t = s.touchId !== null ? e.allTouches.find((x) => x.id === s.touchId) : e.allTouches[0];
         if (!t) return;
         const dx = t.absoluteX - s.x0;
         if (!s.moved && Math.abs(dx) < DRAG_PX) return;
@@ -124,8 +134,9 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
         s.preview = next;
         if (!prev || prev.part !== next.part || prev.sentence !== next.sentence) state.current.onPreview(next);
       },
-      onTouchesUp: (e: { handlerTag: number }) => {
+      onTouchesUp: (e: { changedTouches?: { id: number }[]; numberOfTouches?: number; handlerTag: number }) => {
         const s = g.current;
+        if (s.touchId !== null && e.changedTouches && !e.changedTouches.some((x) => x.id === s.touchId) && (e.numberOfTouches ?? 0) > 0) return;
         // a press that never moved is a tap however long it took: timed on a busy JS thread, a quick tap could come out
         // longer than TAP_MS, count as a hold, and the story carried on when she was put down
         const tap = !s.moved;
@@ -162,13 +173,13 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
   }, [prog, sx, sy, y]);
   const gesture = useManualGesture(gestureConfig);
 
-  const boy = useAnimatedStyle(() => ({ transform: [{ translateX: LINE_INSET + prog.value * tw - LANTERN_W / 2 }] }));
-  const lifted = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }, { scaleX: sx.value }, { scaleY: sy.value }] }));
+  const boy = useAnimatedStyle(() => ({ transform: [{ translateX: LINE_INSET + prog.value * tw - LANTERN_W / 2 }] }), [tw]);
+  const lifted = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }, { scaleX: sx.value }, { scaleY: sy.value }] }), []);
   const shadow = useAnimatedStyle(() => {
     const u = Math.min(1, Math.max(0, -y.value / 18));
     return { opacity: 1 - 0.45 * u, transform: [{ scale: 1 - 0.45 * u }] };
-  });
-  const fill = useAnimatedStyle(() => ({ width: prog.value * tw }));
+  }, []);
+  const fill = useAnimatedStyle(() => ({ transform: [{ scaleX: prog.value }] }), []);
 
   const { C } = useTheme();
   const st = useStyles(make);
@@ -181,7 +192,7 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
     if (name === "decrement") {
       setSad(true);
       if (sadTimer.current) clearTimeout(sadTimer.current);
-      sadTimer.current = setTimeout(() => { sadTimer.current = null; setSad(false); }, 900);
+      sadTimer.current = setTimeout(() => { sadTimer.current = null; setSad(false); }, SAD_MS);
     }
     seekTo(to);
   };
@@ -224,7 +235,7 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
 const make = ({ C, R }: Theme) => StyleSheet.create({
   bar: { position: "absolute", left: 0, bottom: 0, height: 200 },
   track: { position: "absolute", height: 2, borderRadius: 2, backgroundColor: C.line },
-  fill: { position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 2, backgroundColor: C.ink },
+  fill: { position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderRadius: 2, backgroundColor: C.ink, transformOrigin: "0% 50%" },
   boyAt: { position: "absolute", left: 0, width: LANTERN_W, height: LANTERN_H },
   shadow: { position: "absolute", left: LANTERN_W / 2 - 11, bottom: -1, width: 22, height: 6, borderRadius: 3, backgroundColor: R.shadow },
   shadowRide: { width: 30, left: LANTERN_W / 2 - 8 },

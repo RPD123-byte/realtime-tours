@@ -6,7 +6,6 @@ import { cacheGuide, cachedGuides, deviceId } from "./cache";
 import { useSyncExternalStore } from "react";
 import { tilesWanted, TRIGGER, RESEARCH_TIME_S, researchTimeSeconds, type Fix } from "../../shared/geo";
 import type { RouteStep, ServerMsg, TileGuide, TileState } from "../../shared/types";
-import { MAP_SOURCE } from "./mapSource";
 
 import { getHttpBase, getServerUrl, resolveServerUrl } from "./serverUrl";
 export { getServerUrl };
@@ -28,6 +27,7 @@ const RE_REQUEST_MS = 10 * 60 * 1000;
 export type Conn = "connecting" | "open" | "closed";
 export type TileInfo = { guide?: TileGuide; state?: TileState; detail?: string; requestedAt?: number; readyAt?: number; eta_s?: number };
 
+export type LogEntry = { id: number; text: string };
 type State = {
   conn: Conn;
   fix: Fix | null;
@@ -36,10 +36,11 @@ type State = {
   tileId: string | null;
   enteredAt: number | null;
   tiles: Record<string, TileInfo>;
-  log: string[];
+  log: LogEntry[];
 };
 
 let state: State = { conn: "connecting", fix: null, tileId: null, enteredAt: null, tiles: {}, log: [] };
+let logSeq = 0;
 const subs = new Set<() => void>();
 function set(p: Partial<State>) {
   state = { ...state, ...p };
@@ -51,14 +52,27 @@ function patchTile(id: string, p: Partial<TileInfo>) {
 function log(line: string) {
   recordDiagnostic("app.log", { line, fix: state.fix, tileId: state.tileId });
   const t = new Date().toLocaleTimeString("en-GB");
-  set({ log: [`${t} ${line}`, ...state.log].slice(0, 60) });
+  set({ log: [{ id: ++logSeq, text: `${t} ${line}` }, ...state.log].slice(0, 60) });
 }
 
 const subscribe = (cb: () => void) => { subs.add(cb); return () => { subs.delete(cb); }; };
+/** Subscribe to a slice of store state. `sel` must return a primitive or a referentially stable value (never a fresh object/array). */
 export function useStore<T>(sel: (s: State) => T): T {
   return useSyncExternalStore(subscribe, () => sel(state));
 }
 export const getState = () => state;
+/** Called synchronously whenever the active block's guide changes (runs even while backgrounded). */
+export function onGuide(fn: (fix: Fix | null, guide: TileGuide | undefined) => void): () => void {
+  let last = state.tileId ? state.tiles[state.tileId]?.guide : undefined;
+  const check = () => {
+    const cur = state.tileId ? state.tiles[state.tileId]?.guide : undefined;
+    if (cur === last) return;
+    last = cur;
+    fn(state.fix, cur);
+  };
+  subs.add(check);
+  return () => { subs.delete(check); };
+}
 
 // ---------------------------------------------------------------- socket
 let ws: WebSocket | null = null;
@@ -121,7 +135,7 @@ export function connect() {
       backoff = 1000;
       set({ conn: "open" });
       supportsPlans = false; catalogReady = false; lastPlan = [];
-      send({ t: "hello", tile_plan: true, device_id: DEVICE_ID, app_version: "0.1.0", map_source: MAP_SOURCE, tile_id: state.tileId ?? undefined });
+      send({ t: "hello", tile_plan: true, device_id: DEVICE_ID, app_version: "0.1.0", tile_id: state.tileId ?? undefined });
       sentAt.clear(); // re-ask for anything not final after a reconnect
       if (state.fix) {
         send({ t: "fix", ...state.fix });
@@ -186,14 +200,13 @@ function onMessage(m: ServerMsg) {
     return;
   }
   if (m.t === "tile_ready") {
-    if ((m.guide.place_source ?? "osm") !== MAP_SOURCE) return;
     if (m.guide.area) registerAreas([m.guide.area]);
     const prev = state.tiles[m.tile_id]?.guide;
     // a guide update sent mid-stream (the quick guide re-sent) doesn't carry the parts streamed so far: keep them
     if (prev?.streaming && !m.guide.story?.length && prev.story?.length) {
       m = { ...m, guide: { ...m.guide, story: prev.story, streaming: true } };
     }
-    if (prev && (prev.place_source ?? "osm") === (m.guide.place_source ?? "osm") && (prev.content_version ?? 0) >= (m.guide.content_version ?? 0) && !prev.draft && m.guide.draft) return;
+    if (prev && (prev.content_version ?? 0) >= (m.guide.content_version ?? 0) && !prev.draft && m.guide.draft) return;
     try { cacheGuide(m.guide); } catch { /* online guide remains usable */ }
     const req = state.tiles[m.tile_id]?.requestedAt;
     patchTile(m.tile_id, { guide: m.guide, state: m.guide.draft ? state.tiles[m.tile_id]?.state : "cached", readyAt: Date.now() });

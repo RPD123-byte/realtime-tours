@@ -5,6 +5,7 @@
   "scripts": {
     "start": "bun run src/index.ts",
     "build:native": "swift build --package-path native -c release",
+    "build:tsproxy": "cd tsproxy && CGO_ENABLED=0 go build -o bin/tsproxy .",
     "typecheck": "bun ../app/node_modules/typescript/bin/tsc -p tsconfig.json",
     "lint": "oxlint",
     "test": "bun test",

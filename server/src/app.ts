@@ -36,8 +36,8 @@ export function createServer(overrides: Partial<ServerConfig> = {}): RunningServ
     limits: { ...base.limits, ...overrides.limits },
   };
 
-  const audit = new AuditLogger(config.logsDir);
-  if (config.captureConsole) audit.captureConsole();
+  const audit = new AuditLogger(config.logsDir, 50, config.loggingEnabled);
+  if (config.loggingEnabled && config.captureConsole) audit.captureConsole();
 
   const store = new TourStore({ dbPath: config.dbPath, speechDir: config.speechDir, audit });
   const limits = new RateLimiter(config.limits);

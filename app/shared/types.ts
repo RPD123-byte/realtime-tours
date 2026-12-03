@@ -1,5 +1,4 @@
 // Wire + data types shared by server and app.
-import type { ProviderId } from "./providers";
 export const GUIDE_VERSION = 9; // 3: notability tiers + [[icon]] reading markers; 4: block stories replace per-place narration and the "take"; 5: streamed stories, new story spec, [[id:words]] markers; 6: one researched narrative per block, no place research; 7: told as a story in threads, not ranked; 8: as long as the block deserves, may hand off to a nearby place; 9: street areas, fast opening, deeper narratives
 
 export type Icon =
@@ -40,7 +39,6 @@ export type TileGuide = {
   /** Building outlines around the block (OpenStreetMap), each ring flattened [lat, lng, lat, lng, …]: only to tell
    * whether walls stand between you and a place, never what you can see. Attached when sent to the phone. */
   walls?: number[][];
-  place_source?: ProviderId; // which places adapter discovered this block (missing = "osm", from before adapters)
   content_version?: number;
   discovery_complete?: boolean; // false when cached/landmark fallback could not refresh full map coverage
   tile_id: string;
@@ -67,7 +65,7 @@ export const HANDOFF_PREFIX = "There will be more action at ";
 export type RouteStep = { lat: number; lng: number; distance_m: number; toward_lat: number; toward_lng: number }; // toward: ~25 m in, for the step's starting direction
 
 export type ClientMsg =
-  | { t: "hello"; device_id: string; app_version?: string; tile_id?: string; map_source?: ProviderId; tile_plan?: boolean }
+  | { t: "hello"; device_id: string; app_version?: string; tile_id?: string; tile_plan?: boolean }
   | { t: "fix"; lat: number; lng: number; acc?: number | null; heading?: number | null; speed?: number | null; ts: number }
   | { t: "tile_plan"; tile_ids: string[]; /** guideHash of the guides the phone already holds, so they aren't sent again */ have?: Record<string, string> }
   | { t: "tile_request"; tile_id: string; priority: "high" | "normal" }

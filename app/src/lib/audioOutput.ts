@@ -63,7 +63,6 @@ let configuredSystem = false;
 
 /** Creates a live native `AudioOutput` backed by `react-native-audio-api`. */
 export function createNativeAudioOutput(): AudioOutput {
-  /* eslint-disable-next-line @typescript-eslint/no-require-imports -- native module, absent in Expo Go */
   const audio: typeof import("react-native-audio-api") = require("react-native-audio-api");
   const { AudioContext, AudioManager } = audio;
   if (!configuredSystem) {

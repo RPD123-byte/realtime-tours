@@ -4,19 +4,18 @@ const db = new Database(':memory:');
 mock.module('react-native', () => ({ Platform: { OS: 'ios' } }));
 mock.module('react', () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
 mock.module('expo-constants', () => ({ default: { expoConfig: { extra: { serverUrl: 'ws://test/ws', token: 'test' } } } }));
+mock.module('../modules/tailscale-dns', () => ({ resolveTailscaleHost: async () => null }));
 mock.module('expo-sqlite', () => ({ openDatabaseSync: () => ({ execSync: sql => db.exec(sql),
   runSync: (sql, ...args) => db.query(sql).run(...args), getAllSync: (sql, ...args) => db.query(sql).all(...args),
   getFirstSync: (sql, ...args) => db.query(sql).get(...args) }) }));
 const cache = await import('../src/lib/cache');
-const guide = (source, draft = false) => ({ tile_id: '3945:30992', content_version: 9, place_source: source, draft, places: [], blocks: [], summary: '', tile_narration: '', theme: { accent: '#112233', highlight: '#EEEEEE' } });
-test('iPhone cache drops OpenStreetMap guides and accepts a fresh Apple draft over an old OSM full guide', () => {
-  cache.cacheGuide(guide('osm'));
-  expect(cache.cachedGuides()).toHaveLength(0);
-  cache.cacheGuide(guide('apple', true));
-  expect(cache.cachedGuides()[0].place_source).toBe('apple');
+const guide = (draft = false) => ({ tile_id: '3945:30992', content_version: 9, draft, places: [], blocks: [], summary: '', tile_narration: '', theme: { accent: '#112233', highlight: '#EEEEEE' } });
+test('iPhone cache lets a full guide replace a draft, and never lets a draft overwrite a full guide', () => {
+  cache.cacheGuide(guide(true));
   expect(cache.cachedGuides()[0].draft).toBe(true);
-  cache.cacheGuide(guide('apple'));
-  cache.cacheGuide(guide('apple', true));
+  cache.cacheGuide(guide(false));
+  expect(cache.cachedGuides()[0].draft).toBe(false);
+  cache.cacheGuide(guide(true));
   expect(cache.cachedGuides()[0].draft).toBe(false);
 });
 class Socket {
@@ -28,33 +27,22 @@ class Socket {
 }
 globalThis.WebSocket = Socket;
 const store = await import('../src/lib/store');
-test('iPhone explicitly requests Apple search and ignores wrong-provider results', () => {
-  store.connect(); const socket = Socket.sockets.at(-1);
-  socket.readyState = Socket.OPEN; socket.onopen();
-  expect(socket.sent.find(m => m.t === 'hello').map_source).toBe('apple');
-  const before = store.getState().tiles['3945:30992'].guide;
-  socket.onmessage({ data: JSON.stringify({ t: 'tile_ready', tile_id: '3945:30992', guide: { ...guide('osm'), summary: 'wrong source' } }) });
-  expect(store.getState().tiles['3945:30992'].guide).toBe(before);
-  socket.onmessage({ data: JSON.stringify({ t: 'tile_ready', tile_id: '3945:30992', guide: { ...guide('apple'), summary: 'Apple listing' } }) });
-  expect(store.getState().tiles['3945:30992'].guide.summary).toBe('Apple listing');
-  store.disconnect();
-});
 
-test('streamed story parts are added to the block, and a mid-stream guide update keeps them', () => {
-  store.connect(); const socket = Socket.sockets.at(-1);
+test('streamed story parts are added to the block, and a mid-stream guide update keeps them', async () => {
+  store.connect(); await Promise.resolve(); const socket = Socket.sockets.at(-1);
   socket.readyState = Socket.OPEN; socket.onopen();
   const say = (m) => socket.onmessage({ data: JSON.stringify(m) });
-  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide('apple', true), tile_id: '3945:30993' } });
+  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide(true), tile_id: '3945:30993' } });
   say({ t: 'story_part', tile_id: '3945:30993', index: 0, part: { text: 'First.' } });
   say({ t: 'story_part', tile_id: '3945:30993', index: 1, part: { text: 'Second.' } });
   let g = store.getState().tiles['3945:30993'].guide;
   expect(g.story.map((p) => p.text)).toEqual(['First.', 'Second.']);
   expect(g.streaming).toBe(true);
-  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide('apple', true), tile_id: '3945:30993', summary: 'quick guide again' } });
+  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide(true), tile_id: '3945:30993', summary: 'quick guide again' } });
   g = store.getState().tiles['3945:30993'].guide;
   expect(g.summary).toBe('quick guide again');
   expect(g.story.map((p) => p.text)).toEqual(['First.', 'Second.']);
-  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide('apple'), tile_id: '3945:30993', story: [{ text: 'First.' }, { text: 'Second.' }, { text: 'Third.' }] } });
+  say({ t: 'tile_ready', tile_id: '3945:30993', guide: { ...guide(false), tile_id: '3945:30993', story: [{ text: 'First.' }, { text: 'Second.' }, { text: 'Third.' }] } });
   g = store.getState().tiles['3945:30993'].guide;
   expect(g.story).toHaveLength(3);
   expect(g.streaming).toBeUndefined();
@@ -74,7 +62,7 @@ test('a street catalog replaces grid requests and keeps one block active across 
   expect(socket.sent.some(m=>m.t==='tile_request' && m.tile_id===area.id && m.priority==='high')).toBe(true);
   store.handleFix({lat:48.862,lng:2.353,acc:5,speed:0,ts:Date.now()});
   expect(store.getState().tileId).toBe(area.id);
-  socket.onmessage({data:JSON.stringify({t:'tile_ready',tile_id:area.id,guide:{...guide('apple'),tile_id:area.id,area}})});
+  socket.onmessage({data:JSON.stringify({t:'tile_ready',tile_id:area.id,guide:{...guide(),tile_id:area.id,area}})});
   expect(cache.cachedGuides().find(g=>g.tile_id===area.id).area).toEqual(area);
   store.disconnect();
 });
@@ -127,7 +115,7 @@ test('updated phones replace a bounded plan on turns and refill it when a guide 
   expect(second).toHaveLength(3);expect(second[0]).toBe(first[0]);expect(second.slice(1)).not.toEqual(first.slice(1));
   expect(socket.sent.filter(m=>m.t==='tile_request')).toHaveLength(0);
   const done=second[1];
-  socket.onmessage({data:JSON.stringify({t:'tile_ready',tile_id:done,guide:{...guide('apple'),tile_id:done}})});
+  socket.onmessage({data:JSON.stringify({t:'tile_ready',tile_id:done,guide:{...guide(),tile_id:done}})});
   const third=socket.sent.filter(m=>m.t==='tile_plan').at(-1).tile_ids;
   expect(third).not.toContain(done);expect(third).toHaveLength(3);
   store.disconnect();

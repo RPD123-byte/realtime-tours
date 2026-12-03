@@ -4,28 +4,25 @@ globalThis.__DEV__ = false;
 const events = [], synthesized = [];
 mock.module("../modules/tailscale-dns", () => ({ resolveTailscaleHost: async () => null }));
 mock.module("../src/lib/diagnostics", () => ({ recordDiagnostic: (event, data) => events.push({ event, data }), startDiagnostics() {} }));
-mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws", placeProvider: "apple" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
+mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
 mock.module("react", () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
 mock.module("react-native", () => ({ AppState: { currentState: "background" } }));
-mock.module("expo-audio", () => ({ setAudioModeAsync: async () => {} }));
-const systemSpeech = mock(() => {
-  throw new Error("expected Kokoro");
-});
-mock.module("expo-speech", () => ({ speak: systemSpeech, stop: async () => {}, pause: async () => {}, resume: async () => {}, getAvailableVoicesAsync: async () => [] }));
 mock.module("../src/lib/location", () => ({ getCompassHeading: () => null }));
 const settings = new Map();
 mock.module("../src/lib/cache", () => ({ cacheGuide() {}, cachedGuides: () => [], deviceId: () => "playback-test", getSetting: (k) => settings.get(k) ?? null, setSetting: (k, v) => { if (v == null) settings.delete(k); else settings.set(k, v); } }));
-mock.module("react-native-executorch", () => ({
-  models: { textToSpeech: { KOKORO: { EN_US: { XNNPACK_FP32: {} } } } },
-  download: async () => ({}),
-  setTelemetryEnabled() {},
-  createKokoroTextToSpeech: async () => ({ synthesizeStop() {}, async* synthesize(text) {
-    synthesized.push(text);
-    yield { audio: new Float32Array(960), sampleRate: 24000, duration: 0.04, chunkIndex: 0, words: [{ start: 0, offset: 0 }] };
-  } })
-}));
 mock.module("react-native-audio-api", () => ({ AudioContext: class {
 }, AudioManager: { setSystemOptions() {} } }));
+globalThis.fetch = async (_url, init) => {
+  const { texts } = JSON.parse(init.body);
+  const speech = texts.map((text) => ({
+    text,
+    duration: 0.04,
+    skip: 0,
+    words: [{ offset: 0, start: 0 }],
+    mp3: btoa(`mp3:${text}`),
+  }));
+  return { ok: true, status: 200, json: async () => ({ speech }) };
+};
 
 class Socket {
   static OPEN = 1;
@@ -47,7 +44,15 @@ class Socket {
 globalThis.WebSocket = Socket;
 const voice = await import("../src/lib/voice"), narrator = await import("../src/lib/narrator"), store = await import("../src/lib/store");
 const { tileIdAt } = await import("../shared/geo");
-await voice.loadVoice(withMutedOutput(createTestAudioOutput));
+await voice.loadVoice(withMutedOutput(() => {
+  const base = createTestAudioOutput();
+  const origDecode = base.decodeAudioData;
+  base.decodeAudioData = async (bytes, sr) => {
+    synthesized.push(new TextDecoder().decode(bytes).replace(/^mp3:/, ""));
+    return origDecode(bytes, sr);
+  };
+  return base;
+}));
 async function until(fn) {
   const end = Date.now() + 2000;
   while (!fn()) {
@@ -69,7 +74,7 @@ async function setup() {
   Socket.current.onopen?.();
   store.handleFix(fix);
   const id = tileIdAt(fix.lat, fix.lng);
-  const guide = { content_version: 9, place_source: "apple", tile_id: id, draft: true, places: [], blocks: [], theme: { accent: "#000", highlight: "#fff" }, summary: "", tile_narration: "" };
+  const guide = { content_version: 9, tile_id: id, draft: true, places: [], blocks: [], theme: { accent: "#000", highlight: "#fff" }, summary: "", tile_narration: "" };
   const render = () => {
     const s = store.getState();
     narrator.narrateFor(s.fix, s.tileId ? s.tiles[s.tileId]?.guide : undefined);

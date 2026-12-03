@@ -7,6 +7,6 @@ import { Reader } from "../reader/Reader";
  * `onDev` (dev builds) puts the walk and connection settings in the reader's free top-left corner.
  */
 export function SunPlayer({ onDev }: { onDev?: () => void }) {
-  const n = useNarrator();
-  return <Reader visible={!!(n.now ?? n.last)} onDev={onDev} />;
+  const visible = useNarrator((n) => !!(n.now ?? n.last));
+  return <Reader visible={visible} onDev={onDev} />;
 }

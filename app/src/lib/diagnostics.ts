@@ -1,11 +1,19 @@
+import Constants from "expo-constants";
 import { appendDiagnostic, pendingDiagnostics, acknowledgeDiagnostics, deviceId } from "./cache";
 const session = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+let loggingEnabled = Boolean((Constants.expoConfig?.extra as { enableLogging?: boolean } | undefined)?.enableLogging);
 let endpoint: string | undefined;
 let busy = false;
 let started = false;
 let failures = 0;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 const BATCH_BYTES = 900_000;
+
+export const isLoggingEnabled = () => loggingEnabled;
+export function setLoggingEnabled(enabled: boolean) {
+  loggingEnabled = enabled;
+  if (!enabled && flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+}
 // Logging every send, fix and sentence cost a SQLite write each and kept an upload going every few seconds (the phone's
 // radio never slept). Only faults and each new guide for a block are kept now; the call sites stay, as test hooks.
 const FAULT = /fail|error|stall|repair|unavailable|lost|no_fix|_cut|invalid|denied/;
@@ -24,6 +32,7 @@ export function standIn(json: string): string {
   } catch { return JSON.stringify({ ts: new Date().toISOString(), event: "diagnostic.unreadable", data: { chars: json.length } }); }
 }
 export function recordDiagnostic(event: string, data: unknown) {
+  if (!loggingEnabled) return;
   if (typeof __DEV__ !== "undefined" && __DEV__ && /^playback\.(pause_toggle|seek|history|replay)/.test(event)) console.log(`[control] ${event} ${JSON.stringify(data, (k, v) => (k === "fix" ? undefined : v))}`);
   if (!kept(event, data)) return;
   try { appendDiagnostic(JSON.stringify({ ts: new Date().toISOString(), session, event, data })); }
@@ -31,6 +40,7 @@ export function recordDiagnostic(event: string, data: unknown) {
   scheduleFlush(SEND_AFTER_MS);
 }
 export function startDiagnostics(base: string) {
+  if (!loggingEnabled) return;
   endpoint = `${base}/api/telemetry`;
   if (!started) { started = true; void flushDiagnostics(); } // whatever is left from last time
 }

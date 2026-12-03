@@ -4,7 +4,7 @@ globalThis.__DEV__ = false;
 const events = [], synthesized = [];
 mock.module("../modules/tailscale-dns", () => ({ resolveTailscaleHost: async () => null }));
 mock.module("../src/lib/diagnostics", () => ({ recordDiagnostic: (event, data) => events.push({ event, data }), startDiagnostics() {} }));
-mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws", placeProvider: "apple" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
+mock.module("expo-constants", () => ({ default: { expoConfig: { extra: { serverUrl: "ws://test/ws" } } }, ExecutionEnvironment: { StoreClient: "storeClient" } }));
 mock.module("react", () => ({ useSyncExternalStore: (_subscribe, get) => get() }));
 mock.module("react-native", () => ({ AppState: { currentState: "background" } }));
 mock.module("expo-audio", () => ({ setAudioModeAsync: async () => {} }));
@@ -69,7 +69,7 @@ async function setup() {
   Socket.current.onopen?.();
   store.handleFix(fix);
   const id = tileIdAt(fix.lat, fix.lng);
-  const guide = { content_version: 9, place_source: "apple", tile_id: id, draft: true, places: [], blocks: [], theme: { accent: "#000", highlight: "#fff" }, summary: "", tile_narration: "" };
+  const guide = { content_version: 9, tile_id: id, draft: true, places: [], blocks: [], theme: { accent: "#000", highlight: "#fff" }, summary: "", tile_narration: "" };
   const render = () => {
     const s = store.getState();
     narrator.narrateFor(s.fix, s.tileId ? s.tiles[s.tileId]?.guide : undefined);

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { appleToPlace } from "../src/providers/apple-places";
+import { appleToPlace } from "../src/geo/apple-places";
 import { buildDraft } from "../src/pipeline/guide";
 import { researchPrompt } from "../src/pipeline/story";
 const apple = { id: "apple:test", name: "Local restaurant", lat: 55.682, lng: 12.574, category: "Restaurant", website: "https://example.com/menu", phone: "+45 12345678", address: "Example Street 1", mapURL: "https://maps.apple.com/?q=Local+restaurant" };
@@ -21,7 +21,7 @@ test("Apple categories preserve useful icons rather than treating every POI as a
 });
 
 test("Apple landmarks borrow Wikidata links from a same-named OSM feature nearby, never from far away", async () => {
-  const { borrowOsmLinks, appleToPlace } = await import("../src/providers/apple-places");
+  const { borrowOsmLinks, appleToPlace } = await import("../src/geo/apple-places");
   const castle = appleToPlace({ id: "apple:I1", name: "Rosenborg Castle", lat: 55.6857, lng: 12.5773, category: "Castle", mapURL: "https://maps.apple.com/" });
   const garden = appleToPlace({ id: "apple:I2", name: "The King's Garden", lat: 55.6852, lng: 12.5800, category: "Park", mapURL: "https://maps.apple.com/" });
   const shop = appleToPlace({ id: "apple:I3", name: "Kongens Have", lat: 55.70, lng: 12.60, category: "Store", mapURL: "https://maps.apple.com/" });

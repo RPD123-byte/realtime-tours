@@ -1,0 +1,14 @@
+diff --git a/ios/TaskConsumers/EXLocationTaskConsumer.m b/ios/TaskConsumers/EXLocationTaskConsumer.m
+--- a/ios/TaskConsumers/EXLocationTaskConsumer.m
++++ b/ios/TaskConsumers/EXLocationTaskConsumer.m
+@@ -74,7 +74,9 @@
+     locationManager.showsBackgroundLocationIndicator = [self numberToBool:options[@"showsBackgroundLocationIndicator"] defaultValue:false];
+ 
+     [locationManager startUpdatingLocation];
+-    [locationManager startMonitoringSignificantLocationChanges];
++    // realtime-tours: never register significant location changes, or iOS relaunches
++    // the app after the user swipes it away. Clear any prior registration too.
++    [locationManager stopMonitoringSignificantLocationChanges];
+   }];
+ }
+ 

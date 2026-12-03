@@ -106,8 +106,10 @@ export function inlineDirection(you: LatLng & { acc?: number | null }, places: S
 const distance = (m: number) => (m < 150 ? `about ${Math.max(10, Math.round(m / 10) * 10)} metres` : `about ${Math.max(1, Math.round(m / 200))} block${Math.round(m / 200) > 1 ? "s" : ""}`);
 
 /**
- * "To get to Kultorvet, turn to your right and walk about 2 blocks, then turn left and walk about 80 metres."
- * From Apple Maps' walking steps and which way you face now. Legs that keep roughly the same direction are merged.
+ * Formats Apple Maps walking steps to a destination `name` into spoken turn-by-turn
+ * directions relative to the user's current position and `heading` (or compass direction
+ * if `heading` is unknown). Merges gentle curves (< 35°) and short jogs (< 15 m), and
+ * returns "" when the destination is already within 40 m.
  */
 export function routeSentence(name: string, steps: RouteStep[], you: LatLng, heading: number | null): string {
   const legs: { bearing: number; m: number }[] = [];

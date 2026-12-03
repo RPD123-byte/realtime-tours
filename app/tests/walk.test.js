@@ -46,7 +46,7 @@ const location = await import('../src/lib/location');
 const narrator = await import('../src/lib/narrator');
 const fix = { lat: 55.6858, lng: 12.5773, heading: 90, speed: 1.4, ts: Date.now() };
 const place = (id, distance, importance = 4, icon = 'food') => ({ id, name: id, lat: fix.lat, lng: fix.lng + distance / 62700, category: 'landmark', icon, tags: [], one_liner: '', description: '', narration: `Story of ${id}`, images: [], sources: [], importance });
-const guide = (id, places) => ({ content_version: 9, place_source: 'apple', tile_id: id, draft: false, tile_narration: '', summary: '', theme: { accent: '#FF6400', highlight: '#FFF000' }, blocks: [], places });
+const guide = (id, places) => ({ content_version: 9, tile_id: id, draft: false, tile_narration: '', summary: '', theme: { accent: '#FF6400', highlight: '#FFF000' }, blocks: [], places });
 test('GPS still emits foreground fixes when background permission is denied', async () => {
   let received;
   const unsubscribe = location.onFix(f => { received = f; });

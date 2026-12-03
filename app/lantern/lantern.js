@@ -820,17 +820,41 @@
 
     const api = {
       svg,
+      _state: st,
       set(o) {
         if (o.mode && o.mode !== st.mode) {
-          // turning round while held (dragged forward or back) is instant and quick, or a fast drag back shows her
-          // still facing forward; other changes ease over 0.28 s and swap drawings halfway
-          const turn = (st.mode === 'held' || st.mode === 'back') && (o.mode === 'held' || o.mode === 'back');
-          st.blendDur = turn ? 0.1 : 0.28; st.cut = turn ? 0 : 0.5;
-          st.prev = poseFor(st.mode, st.time, st.ph, EX); st.blend = 0; st.mode = o.mode;
+          if (o.instant) {
+            st.mode = o.mode; st.prev = null; st.blend = 1;
+          } else {
+            // turning round while held (dragged forward or back) is instant and quick, or a fast drag back shows her
+            // still facing forward; other changes ease over 0.28 s and swap drawings halfway
+            const turn = (st.mode === 'held' || st.mode === 'back') && (o.mode === 'held' || o.mode === 'back');
+            st.blendDur = turn ? 0.1 : 0.28; st.cut = turn ? 0 : 0.5;
+            st.prev = poseFor(st.mode, st.time, st.ph, EX); st.blend = 0; st.mode = o.mode;
+          }
           if (o.mode === 'held' || o.mode === 'back') st.ph.kick = 0;
         }
         if ('bones' in o) st.bones = !!o.bones;
         if ('playing' in o) st.playing = !!o.playing;
+      },
+      syncFrom(other) {
+        const s = other && other._state;
+        if (!s) return;
+        st.mode = s.mode;
+        st.prev = null;
+        st.blend = 1;
+        st.time = s.time;
+        st.ph.walk = s.ph.walk;
+        st.ph.bike = s.ph.bike;
+        st.ph.idle = s.ph.idle;
+        st.ph.kick = s.ph.kick;
+        st.wind = s.wind;
+        st.glow = s.glow;
+        st.blinkAt = s.blinkAt;
+        st.hipPrevY = null; st.hipV = 0;
+        st.pivPrev = null; st.pivV = [0, 0];
+        st.th = s.th; st.thV = s.thV;
+        api.tick(0);
       },
       get mode() { return st.mode; },
       tick(dt, scale) {
@@ -871,14 +895,14 @@
   const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => es.forEach(e => { e.target.__lrVisible = e.isIntersecting; }), { rootMargin: '120px' }) : null;
   function loop(t) {
     const dt = last ? (t - last) / 1000 : 0.016; last = t;
-    live.forEach(r => { if (r.svg.__lrVisible !== false) r.tick(reduce ? 0 : dt, timeScale); });
+    live.forEach(r => { if (r.svg.style.display !== 'none' && r.svg.__lrVisible !== false) r.tick(reduce ? 0 : dt, timeScale); });
     raf = requestAnimationFrame(loop);
   }
   function start() { if (!running && !halted) { running = true; last = 0; raf = requestAnimationFrame(loop); } }
   window.LanternRig = {
     create(svg, opts) {
       const r = create(svg, opts); live.add(r);
-      if (io) { svg.__lrVisible = true; io.observe(svg); }
+      if (io && !(opts && opts.alwaysVisible)) { svg.__lrVisible = true; io.observe(svg); }
       start();
       return r;
     },
@@ -889,7 +913,7 @@
       halted = !on;
       if (on) start(); else if (running) { running = false; cancelAnimationFrame(raf); }
     },
-    settle() { live.forEach(r => { for (let i = 0; i < 80; i++) r.tick(0.05, 1); }); },
+    settle() { live.forEach(r => { if (r.svg.style.display !== 'none') { for (let i = 0; i < 80; i++) r.tick(0.05, 1); } }); },
     colors: C
   };
 })();

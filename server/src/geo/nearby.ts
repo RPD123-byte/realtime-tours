@@ -1,8 +1,8 @@
 import { distanceM, tileBounds, tileCenter, tileIdAt } from "@shared/geo";
 import { HANDOFF_PREFIX, type Handoff } from "@shared/types";
 import { notability } from "../pipeline/notability";
-import { appleToPlace } from "../providers/apple-places";
 import type { TourStore } from "../storage/db";
+import { appleToPlace } from "./apple-places";
 import { toPlace, UA } from "./osm";
 
 export const RINGS = 3;
@@ -70,12 +70,11 @@ async function wikiAround(lat: number, lng: number): Promise<Wiki[]> {
  * the rest come from Wikipedia.
  */
 export async function nearbyPlaces(
-  tileKey: string,
-  gridId: string,
+  tileId: string,
   own: string[] = [],
   { store, wiki = wikiAround }: { store: Pick<TourStore, "placesInBox">; wiki?: typeof wikiAround },
 ): Promise<Nearby[]> {
-  const prefix = tileKey.slice(0, tileKey.length - gridId.length);
+  let gridId = tileId;
   if (gridId.startsWith("block-")) {
     const c = tileCenter(gridId);
     gridId = tileIdAt(c.lat, c.lng);
@@ -83,26 +82,24 @@ export async function nearbyPlaces(
   const ownNames = new Set(own.map((n) => n.toLowerCase()));
   const c = tileCenter(gridId);
   const pages = await wiki(c.lat, c.lng);
-  const apple = prefix.startsWith("apple");
   const [sw, ne] = [
     tileBounds(`${+gridId.split(":")[0] - RINGS}:${+gridId.split(":")[1] - RINGS}`),
     tileBounds(`${+gridId.split(":")[0] + RINGS}:${+gridId.split(":")[1] + RINGS}`),
   ];
   const byBlock = new Map<string, { name: string; about: string; lat: number; lng: number; score: number }[]>();
   for (const r of store.placesInBox(sw.south, sw.west, ne.north, ne.east)) {
-    if (r.id.startsWith("apple:") !== apple) continue;
-    const place =
-      apple && r.tags.apple_category
-        ? appleToPlace({
-            id: r.id,
-            name: r.name,
-            lat: r.lat,
-            lng: r.lng,
-            category: r.tags.apple_category,
-            website: r.tags.website,
-            mapURL: r.tags.apple_maps_url ?? "",
-          })
-        : toPlace({ id: r.id, lat: r.lat, lng: r.lng, tags: r.tags });
+    if (!r.id.startsWith("apple:")) continue;
+    const place = r.tags.apple_category
+      ? appleToPlace({
+          id: r.id,
+          name: r.name,
+          lat: r.lat,
+          lng: r.lng,
+          category: r.tags.apple_category,
+          website: r.tags.website,
+          mapURL: r.tags.apple_maps_url ?? "",
+        })
+      : toPlace({ id: r.id, lat: r.lat, lng: r.lng, tags: r.tags });
     const block = tileIdAt(r.lat, r.lng);
     const enriched = r.enriched as { description?: string } | undefined;
     const about = [enriched?.description, place.kind?.replace(/^apple=/, "")].find(Boolean) ?? "";

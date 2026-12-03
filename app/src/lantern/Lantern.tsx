@@ -8,7 +8,7 @@
  * scarf in the app's yellow and her lantern lit while she goes, throwing a pool of light on the line under her.
  * No touch handling here: the reader's ground line wraps her.
  */
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { WebView } from "react-native-webview";
 import { useTheme } from "../theme";
@@ -32,16 +32,45 @@ export const LANTERN_W = 60;
 // Set before she is made: the rig builds its dot patterns once.
 const NIGHT_ROBE = { robe: "#987284", robeEdge: "#866272", robeTint: "#6C4B5B", dotA: "#3A2030" };
 
-function page(mode: string, dark: boolean) {
+function page() {
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-user-select:none}svg{position:absolute;inset:0;width:100%;height:100%}</style></head>
-<body><svg id="s"></svg><script>${LANTERN_JS.replace(/<\/script/gi, "<\\/script")}
-${dark ? `Object.assign(LanternRig.colors, ${JSON.stringify(NIGHT_ROBE)});` : ""}
-var rig = LanternRig.create(document.getElementById('s'), { mode: ${JSON.stringify(mode)}${dark ? ", outfit: 'robe', pool: true" : ""} });
-document.getElementById('s').setAttribute('viewBox', '${VB.x} ${VB.y} ${VB.w} ${VB.h}');
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden;-webkit-user-select:none}svg{position:absolute;inset:0;width:100%;height:100%;display:none}</style></head>
+<body><svg id="s-light"></svg><svg id="s-dark"></svg><script>${LANTERN_JS.replace(/<\/script/gi, "<\\/script")}
+Object.assign(LanternRig.colors, ${JSON.stringify(NIGHT_ROBE)});
+var svgL = document.getElementById('s-light'), svgD = document.getElementById('s-dark');
+var rigL = LanternRig.create(svgL, { mode: 'sit', alwaysVisible: true });
+var rigD = LanternRig.create(svgD, { mode: 'sit', outfit: 'robe', pool: true, alwaysVisible: true });
+svgL.setAttribute('viewBox', '${VB.x} ${VB.y} ${VB.w} ${VB.h}');
+svgD.setAttribute('viewBox', '${VB.x} ${VB.y} ${VB.w} ${VB.h}');
+svgL.__lrVisible = false;
+svgD.__lrVisible = false;
+LanternRig.run(false);
+var cur = null;
 window.lanternApply = function (o) {
-  rig.set({ mode: o.mode });
-  if (o.running) LanternRig.run(true); else { LanternRig.run(false); LanternRig.settle(); }
+  var next = o.dark ? rigD : rigL;
+  if (!cur) {
+    next.set({ mode: o.mode, instant: true });
+    next.svg.style.display = 'block';
+    next.svg.__lrVisible = true;
+    cur = next;
+    if (o.running) { next.tick(0); LanternRig.run(true); }
+    else { LanternRig.run(false); LanternRig.settle(); }
+    return;
+  }
+  if (next !== cur) {
+    next.syncFrom(cur);
+    if (o.mode && o.mode !== next.mode) next.set({ mode: o.mode, instant: !o.running });
+    else next.tick(0);
+    cur.svg.style.display = 'none';
+    cur.svg.__lrVisible = false;
+    next.svg.style.display = 'block';
+    next.svg.__lrVisible = true;
+    cur = next;
+  } else {
+    cur.set({ mode: o.mode });
+  }
+  if (o.running) LanternRig.run(true);
+  else { LanternRig.run(false); LanternRig.settle(); }
 };
 </script></body></html>`;
 }
@@ -51,30 +80,29 @@ export type LanternProps = { mode: Mode; active: boolean; still?: boolean };
 /** The figure, LANTERN_W × LANTERN_H points; her drawing reaches past that box (bike, hat brim, binoculars) without clipping. */
 export function LanternFigure({ mode, active, still = false }: LanternProps) {
   const web = useRef<WebView<object>>(null);
-  const loadedDark = useRef<boolean | null>(null);
+  const loaded = useRef(false);
   const pose = POSE[mode];
   const running = active && !still;
   const { dark } = useTheme();
-  // One static HTML page per outfit; live pose/running are applied on load and on every subsequent change.
-  const source = useMemo(() => ({ html: page("sit", dark) }), [dark]);
+  // One static HTML page holding both outfits; light/dark swaps SVG layers in place with continuous animation phase.
+  const source = useMemo(() => ({ html: page() }), []);
   const latest = useRef({ mode: pose, running, dark });
-  const send = () => {
-    const cur = latest.current;
-    if (loadedDark.current === cur.dark) {
-      web.current?.injectJavaScript(`window.lanternApply(${JSON.stringify({ mode: cur.mode, running: cur.running })});true;`);
+  const send = useCallback(() => {
+    if (loaded.current) {
+      web.current?.injectJavaScript(`window.lanternApply(${JSON.stringify(latest.current)});true;`);
     }
-  };
+  }, []);
   useEffect(() => {
     latest.current = { mode: pose, running, dark };
     send();
-  }, [pose, running, dark]);
+  }, [pose, running, dark, send]);
 
   const w = VB.w * K, h = VB.h * K;
   return (
     <View pointerEvents="none" style={{ width: LANTERN_W, height: LANTERN_H, overflow: "visible" }}>
       <View style={{ position: "absolute", left: LANTERN_W / 2 - (CENTRE_X - VB.x) * K, top: LANTERN_H - (GROUND_Y - VB.y) * K, width: w, height: h }}>
-        <WebView<object> key={dark ? "dark" : "light"} ref={web} source={source} originWhitelist={["*"]}
-          onLoadEnd={() => { loadedDark.current = dark; send(); }}
+        <WebView<object> ref={web} source={source} originWhitelist={["*"]}
+          onLoadEnd={() => { loaded.current = true; send(); }}
           style={{ flex: 1, backgroundColor: "transparent" }} containerStyle={{ backgroundColor: "transparent" }}
           scrollEnabled={false} bounces={false} showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}
           automaticallyAdjustContentInsets={false} contentInsetAdjustmentBehavior="never" javaScriptEnabled

@@ -107,6 +107,12 @@ export class TourStore {
     this.speechFiles = opts.speechFiles ?? new SpeechFileStore(opts.speechDir || DEFAULT_SPEECH_DIR);
     this.auditLogger = opts.audit;
     this.db.exec(SCHEMA_SQL);
+    // Migrate legacy provider-prefixed tile IDs ("apple/<id>") to bare IDs so existing cached guides stay usable.
+    this.db.exec(`
+      UPDATE OR IGNORE tiles SET tile_id = substr(tile_id, 7) WHERE tile_id LIKE 'apple/%';
+      DELETE FROM tiles WHERE tile_id LIKE 'apple/%';
+      UPDATE places SET tile_id = substr(tile_id, 7) WHERE tile_id LIKE 'apple/%';
+    `);
   }
 
   close() {

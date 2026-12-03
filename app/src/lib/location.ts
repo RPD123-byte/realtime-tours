@@ -1,10 +1,39 @@
+import { useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import * as Location from "expo-location";
 import * as TaskManager from "expo-task-manager";
 import { Pedometer } from "expo-sensors";
 import { recordDiagnostic } from "./diagnostics";
 import { createPaceTracker, RATES, type Pace } from "./pace";
-import type { Fix } from "../../shared/geo";
+import { TRIGGER, type Fix } from "../../shared/geo";
+
+export type GpsStatus = { error: string | null; slowFix: boolean };
+let gpsStatus: GpsStatus = { error: null, slowFix: false };
+const statusSubs = new Set<() => void>();
+const subscribeGpsStatus = (cb: () => void) => { statusSubs.add(cb); return () => { statusSubs.delete(cb); }; };
+const getGpsStatus = () => gpsStatus;
+/** Live GPS startup error and slow-fix watchdog state, owned by location.ts without React timer loops. */
+export const useGpsStatus = () => useSyncExternalStore(subscribeGpsStatus, getGpsStatus);
+function setGpsStatus(patch: Partial<GpsStatus>) {
+  const next = { ...gpsStatus, ...patch };
+  if (next.error === gpsStatus.error && next.slowFix === gpsStatus.slowFix) return;
+  gpsStatus = next;
+  statusSubs.forEach((f) => f());
+}
+
+const NO_FIX_MS = 15_000;
+let hasUsableFix = false;
+let lastRoughAcc: number | null = null;
+let noFixRestarts = 0;
+let noFixTimer: ReturnType<typeof setTimeout> | null = null;
+function clearNoFixTimer() {
+  if (noFixTimer) clearTimeout(noFixTimer);
+  noFixTimer = null;
+}
+function isUsableFix(f: Fix): boolean {
+  return Number.isFinite(f.lat) && Number.isFinite(f.lng) && Math.abs(f.lat) < 90 && Math.abs(f.lng) <= 180
+    && (f.acc == null || (Number.isFinite(f.acc) && f.acc <= TRIGGER.maxAccM));
+}
 
 type FixListener = (f: Fix) => void;
 const listeners = new Set<FixListener>();
@@ -18,6 +47,14 @@ let firstFixAt = 0, gpsStartedAt = 0;
 const emit = (f: Fix) => {
   if (lastDelivered && lastDelivered.ts === f.ts && lastDelivered.lat === f.lat && lastDelivered.lng === f.lng) return;
   if (!latest || f.ts >= latest.ts) latest = f;
+  if (isUsableFix(f)) {
+    hasUsableFix = true;
+    clearNoFixTimer();
+    noFixRestarts = 0;
+    setGpsStatus({ error: null, slowFix: false });
+  } else if (!hasUsableFix && f.acc != null && Number.isFinite(f.acc)) {
+    lastRoughAcc = Math.round(f.acc);
+  }
   if (!firstFixAt && gpsStartedAt) { firstFixAt = Date.now(); recordDiagnostic("gps.first_fix", { ms: firstFixAt - gpsStartedAt, acc: f.acc, listeners: listeners.size }); }
   if (!listeners.size) return; // kept in `latest`; not marked delivered
   lastDelivered = f;
@@ -97,13 +134,21 @@ function stopCompass() {
   compassSub = null;
   compass = null;
 }
-AppState.addEventListener?.("change", (s) => {
-  if (s === "active") {
-    if (!gpsOn) return;
-    pace.wake("opened"); // looking at the app: a precise fix now, not a rough one
-    void startCompass().catch((e) => recordDiagnostic("gps.compass_failed", { error: String(e).slice(0, 200) }));
-  } else if (s === "background") stopCompass();
-});
+let appStateSub: { remove(): void } | null = null;
+function watchAppState() {
+  appStateSub?.remove();
+  appStateSub = AppState.addEventListener?.("change", (s) => {
+    if (s === "active") {
+      if (!gpsOn) return;
+      pace.wake("opened"); // looking at the app: a precise fix now, not a rough one
+      void startCompass().catch((e) => recordDiagnostic("gps.compass_failed", { error: String(e).slice(0, 200) }));
+    } else if (s === "background") stopCompass();
+  }) ?? null;
+}
+function stopAppState() {
+  appStateSub?.remove();
+  appStateSub = null;
+}
 
 // ---------------------------------------------------------------- real GPS (works in background too)
 const TASK = "tours-location";
@@ -163,7 +208,22 @@ async function startWatcher(generation: number) {
 
 function dropWatcher() { foregroundSub?.remove(); foregroundSub = null; }
 
+function armNoFixWatchdog(generation: number) {
+  clearNoFixTimer();
+  if (hasUsableFix || !gpsOn || generation !== gpsGeneration) return;
+  noFixTimer = setTimeout(() => {
+    noFixTimer = null;
+    if (hasUsableFix || !gpsOn || generation !== gpsGeneration) return;
+    noFixRestarts++;
+    recordDiagnostic("gps.no_fix", { restarts: noFixRestarts, roughAcc: lastRoughAcc });
+    setGpsStatus({ slowFix: true });
+    const stoppedGen = gpsGeneration + 1;
+    void stopGps().then(() => { if (gpsGeneration === stoppedGen) return startGps(); });
+  }, NO_FIX_MS);
+}
+
 export function startGps(): Promise<string | null> {
+  clearNoFixTimer();
   const generation = ++gpsGeneration;
   const work = gpsWork.then(async () => {
     foregroundSub?.remove();
@@ -171,15 +231,23 @@ export function startGps(): Promise<string | null> {
     const fg = await Location.requestForegroundPermissionsAsync();
     if (generation !== gpsGeneration) return null;
     recordDiagnostic("gps.start", { foreground: fg.status });
-    if (fg.status !== "granted") { recordDiagnostic("gps.permission_denied", { foreground: fg.status }); return "Location permission was denied. Turn it on in Settings."; }
+    if (fg.status !== "granted") {
+      recordDiagnostic("gps.permission_denied", { foreground: fg.status });
+      const msg = "Location permission was denied. Turn it on in Settings.";
+      setGpsStatus({ error: msg, slowFix: false });
+      return msg;
+    }
+    setGpsStatus({ error: null });
     gpsStartedAt = Date.now(); firstFixAt = 0;
     gpsOn = true;
+    watchAppState();
     pace.wake("gps started"); // a start (or restart) wants a precise fix
     lastDelivered = null; // a restarted watcher re-reports the last position: that one must get through
     await startCompass().catch((e) => recordDiagnostic("gps.compass_failed", { error: String(e).slice(0, 200) }));
     await startWatcher(generation);
     if (generation !== gpsGeneration) return null;
     armQuiet();
+    armNoFixWatchdog(generation);
     // Standing still, the watcher may say nothing until you move: start from where the phone last knew it was,
     // then ask once for where it is now.
     const seed = (get: () => Promise<Location.LocationObject | null>, what: string) => {
@@ -208,6 +276,10 @@ export function startGps(): Promise<string | null> {
       if (!backgroundTask) recordDiagnostic("gps.background_unavailable", { running: false });
     } catch (e) { recordDiagnostic("gps.background_unavailable", { error: String(e).slice(0, 200) }); } // the foreground watcher stays
     return null;
+  }).catch((e) => {
+    const msg = String(e);
+    if (generation === gpsGeneration) setGpsStatus({ error: msg, slowFix: false });
+    return msg;
   });
   gpsWork = work.catch(() => {});
   return work;
@@ -216,6 +288,8 @@ export function startGps(): Promise<string | null> {
 export function stopGps() {
   ++gpsGeneration;
   gpsOn = false;
+  clearNoFixTimer();
+  stopAppState();
   foregroundSub?.remove();
   foregroundSub = null;
   if (quietTimer) clearTimeout(quietTimer);

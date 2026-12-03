@@ -2,29 +2,24 @@ import { recordDiagnostic } from "./diagnostics";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import { useSyncExternalStore } from "react";
 import type { AudioBuffer, AudioBufferSourceNode } from "react-native-audio-api";
-import type { KokoroTextToSpeech } from "react-native-executorch";
 import { sentences, SPEECH_BATCH, SPEECH_MAX_CHARS, SPEECH_SAMPLE_RATE, SPEECH_VOICE, type Speech } from "../../shared/speech";
 import { createNativeAudioOutput, type AudioOutput, type AudioOutputFactory } from "./audioOutput";
 import { getHttpBase } from "./serverUrl";
 
 /**
- * The narrator's voice: Kokoro, American English, rendered on the Mac (server/src/speech.ts) and sent as MP3 with the
- * time each word starts. Each sentence is scheduled straight after the audio already queued, so they play back to back
- * without a gap, and words are reported as the audio reaches them (for the transcript and for building the next piece
- * in time). The sentences of a story part are asked for together when it starts, so they're here before they're needed.
- *
- * The phone's own Kokoro is the fallback, for a sentence the Mac can't send in time (offline, server down): it's
- * loaded only then. Running it took about 1.3 CPU cores for as long as the narration lasted; playing MP3 takes a sliver.
+ * The narrator's voice: Kokoro, American English, rendered on the Mac (server/src/media/speech.ts) and sent as MP3 with
+ * the time each word starts. Each sentence is scheduled straight after the audio already queued, so they play back to
+ * back without a gap, and words are reported as the audio reaches them (for the transcript and for building the next
+ * piece in time). The sentences of a story part are asked for together when it starts, so they're here before needed.
  *
  * Speed is a playback setting, not a synthesis one: the audio is always made at 1×, and the audio API's
  * pitch-preserving time stretch (WSOLA, `pitchCorrection`) plays it faster. A playback rate changes at once, on audio
  * already made, and lands within 1% of the speed asked for.
  *
  * Hardware audio output is composed via `AudioOutput` (`audioOutput.ts`). Production uses the live native speaker
- * output by default; tests can pass a wrapped `AudioOutputFactory` (e.g. a 0-gain sink or software output) so the full
+ * output by default; tests and the iOS Simulator pass a wrapped `AudioOutputFactory` (e.g. a 0-gain sink) so the full
  * voice engine runs without emitting sound.
  */
-const VOICE = "af_heart"; // American, the best-rated Kokoro voice
 export const VOICE_LABEL = "Kokoro · Heart (American)";
 
 export type VoiceStatus = { state: "off" | "downloading" | "loading" | "ready" | "failed"; progress: number; error?: string };
@@ -52,9 +47,9 @@ const setStatus = (s: VoiceStatus) => {
 };
 export const voiceStatus = () => status;
 export function onVoiceStatus(f: (s: VoiceStatus) => void) { watchers.add(f); return () => { watchers.delete(f); }; }
-export const useVoiceStatus = () => useSyncExternalStore(onVoiceStatus, voiceStatus);
+const subscribeVoiceStatus = (cb: () => void) => onVoiceStatus(() => cb());
+export const useVoiceStatus = () => useSyncExternalStore(subscribeVoiceStatus, voiceStatus);
 
-let tts: KokoroTextToSpeech<string> | null = null; // the phone's own Kokoro, once it was needed
 let output: AudioOutput | null = null;
 let makeOutput: AudioOutputFactory | null = null; // to rebuild the output when iOS leaves it dead
 
@@ -87,32 +82,6 @@ export async function loadVoice(createOutput?: AudioOutputFactory) {
     setStatus({ state: "failed", progress: 0, error: String(e).slice(0, 300) });
     if (__DEV__) console.log(`[voice] unavailable: ${String(e).slice(0, 120)}`);
   }
-}
-
-/** The phone's own Kokoro, downloaded (first time only) and loaded the first time a sentence needs it. */
-let onDevice: Promise<KokoroTextToSpeech<string> | null> | null = null;
-let onDeviceFailedAt = 0;
-const ON_DEVICE_RETRY_MS = 60_000;
-function onDeviceVoice(): Promise<KokoroTextToSpeech<string> | null> {
-  if (onDevice) return onDevice;
-  if (Date.now() - onDeviceFailedAt < ON_DEVICE_RETRY_MS) return Promise.resolve(null);
-  onDevice = (async () => {
-    try {
-      /* eslint-disable-next-line @typescript-eslint/no-require-imports -- native module, absent in Expo Go */
-      const et: typeof import("react-native-executorch") = require("react-native-executorch");
-      et.setTelemetryEnabled(false);
-      const local = await et.download(et.models.textToSpeech.KOKORO.EN_US.XNNPACK_FP32);
-      tts = (await et.createKokoroTextToSpeech(local)) as KokoroTextToSpeech<string>;
-      if (__DEV__) console.log("[voice] the phone's own Kokoro is loaded (the Mac couldn't be reached)");
-      return tts;
-    } catch (e) {
-      onDevice = null;
-      onDeviceFailedAt = Date.now();
-      recordDiagnostic("voice.on_device_failed", { error: String(e).slice(0, 200) });
-      return null;
-    }
-  })();
-  return onDevice;
 }
 
 // ---------------------------------------------------------------- the audio session: held only while narrating
@@ -236,17 +205,12 @@ export function speakKokoro(text: string, o: { onWord: (at: number) => void; onD
     for (let i = 0; i < parts.length; i++) {
       if (gen !== generation) return;
       const s = got[i];
-      if (s && (await playMade(s, parts[i].at, gen, o.onWord))) continue;
-      // the sentences from here the Mac didn't send are said by the phone in one go, as one synthesis
-      let j = i;
-      while (j + 1 < parts.length && !got[j + 1]) j++;
-      const from = parts[i].at, to = parts[j].at + parts[j].text.length;
-      await sayOnDevice(text.slice(from, to), from, gen, o.onWord);
-      i = j;
+      if (!s || !(await playMade(s, parts[i].at, gen, o.onWord))) {
+        recordDiagnostic("voice.sentence_unavailable", { text: parts[i].text.slice(0, 80) });
+      }
     }
     cue(endContent, () => { spoke(gen); if (gen === generation) o.onDone(); });
   }).catch((e) => {
-    synthDone();
     spoke(gen);
     recordDiagnostic("voice.synthesis_failed", { error: String(e).slice(0, 200) });
     if (__DEV__) console.warn("[voice] couldn't say it", e);
@@ -255,7 +219,7 @@ export function speakKokoro(text: string, o: { onWord: (at: number) => void; onD
   return true;
 }
 
-/** Queues a sentence made on the Mac. False if its audio couldn't be decoded (the phone says it instead). */
+/** Queues a sentence made on the Mac. False if its audio couldn't be decoded. */
 async function playMade(s: Speech, base: number, gen: number, onWord: (at: number) => void): Promise<boolean> {
   if (!output) return false;
   const buffer = await decodeMade(s);
@@ -288,52 +252,6 @@ async function decodeMade(s: Speech): Promise<AudioBuffer | null> {
   }
 }
 
-/** Says a sentence with the phone's own Kokoro (loading it the first time). */
-async function sayOnDevice(text: string, base: number, gen: number, onWord: (at: number) => void) {
-  const model = await onDeviceVoice();
-  if (!model) throw new Error("no voice: the Mac's audio didn't come and the phone's Kokoro isn't available");
-  if (gen !== generation) return;
-  const t0 = Date.now();
-  let spoken = 0; // seconds of this text already synthesized: word times count from its first chunk
-  synthAlive();
-  // Kokoro keeps one "synthesizing" flag. After a repair abandoned a stuck synthesis, that one can still finish
-  // later and clear the flag under the next synthesis, which then stops early without an error: the rest of the
-  // text is never spoken. So the words reached are checked, and anything left is synthesized again.
-  const lastWord = lastWordOffset(text);
-  let from = 0, reached = -1, tries = 0, complete = false;
-  while (from <= lastWord && tries++ < 3) {
-    complete = false;
-    const slice = from;
-    for await (const chunk of model.synthesize(text.slice(slice), { voice: VOICE, speed: 1 })) {
-      synthAlive();
-      if (gen !== generation) return;
-      complete = !chunk.totalChunks || chunk.chunkIndex + 1 >= chunk.totalChunks; // the generator says how many it planned
-      const c0 = Math.max(contentAt(clock() + 0.03), endContent);
-      if (output) {
-        const buffer = output.createBuffer(1, chunk.audio.length, chunk.sampleRate);
-        buffer.copyToChannel(chunk.audio as Float32Array<ArrayBuffer>, 0);
-        const seg: Segment = { buffer, c0, d: chunk.duration, src: null };
-        segments.push(seg);
-        playSegment(seg, c0);
-      }
-      for (const w of chunk.words) {
-        const at = slice + w.offset;
-        reached = Math.max(reached, at);
-        cue(c0 + w.start - spoken, () => { if (gen === generation) onWord(base + at); });
-      }
-      spoken += chunk.duration;
-      endContent = c0 + chunk.duration;
-    }
-    if (gen !== generation || complete || reached >= lastWord) break;
-    from = nextWordAfter(text, reached);
-    if (from > lastWord || !text.slice(from).trim()) break;
-    recordDiagnostic("voice.synthesis_cut", { reached, length: text.length });
-    spoken = 0; // word times of the rest count from its own first chunk
-  }
-  synthDone();
-  if (__DEV__) console.log(`[voice] on the phone: ${spoken.toFixed(1)}s of speech in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-}
-
 let speaking = 0; // speech queued or playing
 /** One speech has been heard to its end (or failed). A stop or repair already set the count back to 0. */
 function spoke(gen: number) {
@@ -354,6 +272,10 @@ const SERVER_DOWN_MS = 30_000;
 const made = new Map<string, Speech>(); // most recently used last
 const asking = new Map<string, Promise<Speech | null>>();
 let serverDownUntil = 0;
+let speechDurationSnapshot: (text: string) => number | undefined = (text) => made.get(text.trim())?.duration;
+const speechWatchers = new Set<() => void>();
+const subscribeSpeech = (cb: () => void) => { speechWatchers.add(cb); return () => { speechWatchers.delete(cb); }; };
+const getSpeechDuration = () => speechDurationSnapshot;
 function keep(s: Speech) {
   made.delete(s.text);
   made.set(s.text, s);
@@ -381,7 +303,17 @@ async function fetchSpeech(texts: string[]): Promise<Map<string, Speech>> {
     });
     if (!r.ok) { recordDiagnostic("voice.server_failed", { status: r.status, sentences: texts.length }); return got; }
     const body = (await r.json()) as { speech?: Speech[] };
-    for (const s of body.speech ?? []) if (texts.includes(s.text)) { keep(s); got.set(s.text, s); }
+    let changed = false;
+    for (const s of body.speech ?? []) {
+      if (!texts.includes(s.text)) continue;
+      if (made.get(s.text)?.duration !== s.duration) changed = true;
+      keep(s);
+      got.set(s.text, s);
+    }
+    if (changed) {
+      speechDurationSnapshot = (text: string) => made.get(text.trim())?.duration;
+      speechWatchers.forEach((f) => f());
+    }
   } catch (e) {
     // out of reach (not just slow): the phone says its sentences itself for a while instead of waiting on each
     if (!controller.signal.aborted) serverDownUntil = Date.now() + SERVER_DOWN_MS;
@@ -406,14 +338,8 @@ async function speechFor(text: string): Promise<Speech | null> {
 export const madeSpeech = () => [...made.keys()];
 /** How long the Mac's audio for this sentence lasts at 1× (undefined until it's here). For the reader's time left. */
 export const speechDuration = (text: string): number | undefined => made.get(text.trim())?.duration;
-
-function lastWordOffset(text: string) { let at = -1; for (const m of text.matchAll(/\S+/g)) at = m.index!; return at; }
-/** Where the word after the one at `at` starts (0 when nothing was reached). */
-function nextWordAfter(text: string, at: number) {
-  if (at < 0) return 0;
-  const m = /\s+\S/.exec(text.slice(at));
-  return m ? at + m.index + m[0].length - 1 : text.length;
-}
+/** Subscribes to newly fetched Mac speech durations so the reader's timeline updates immediately without polling. */
+export const useSpeechDuration = (): ((text: string) => number | undefined) => useSyncExternalStore(subscribeSpeech, getSpeechDuration);
 
 /** Test seam: whether the word-report timer is running. */
 export const voiceTimerRunning = () => ticker !== null;
@@ -424,8 +350,6 @@ export function stopKokoro() {
   speaking = 0;
   wantPaused = false;
   stopTicker();
-  synthDone();
-  tts?.synthesizeStop();
   segments.forEach((x) => { try { x.src?.stop(); } catch { /* already ended */ } });
   segments = [];
   cues = [];
@@ -470,8 +394,6 @@ export async function resumeKokoro() {
 let wantPaused = false; // the listener asked for a pause: a held clock is expected
 let lastClockAt = -1, lastMoveAt = Date.now();
 const CLOCK_STALL_MS = 4000; // audio due but the clock hasn't moved for this long
-const SYNTH_STALL_MS = 25_000; // no new chunk from a running synthesis for this long
-let synthTimer: ReturnType<typeof setTimeout> | null = null;
 let repairing: Promise<void> | null = null;
 let lostWatcher: ((why: string) => void) | null = null;
 /** Called after the voice was repaired: whatever was being said was dropped and should be said again. */
@@ -479,12 +401,6 @@ export function onVoiceLost(f: (why: string) => void) {
   lostWatcher = f;
   return () => { if (lostWatcher === f) lostWatcher = null; };
 }
-
-function synthAlive() {
-  if (synthTimer) clearTimeout(synthTimer);
-  synthTimer = setTimeout(() => { synthTimer = null; void repair("synthesis stalled"); }, SYNTH_STALL_MS);
-}
-function synthDone() { if (synthTimer) clearTimeout(synthTimer); synthTimer = null; }
 
 function watchClock(now: number) {
   if (now !== lastClockAt) { lastClockAt = now; lastMoveAt = Date.now(); return; }
@@ -518,8 +434,6 @@ function repair(why: string): Promise<void> {
     if (__DEV__) console.warn(`[voice] repairing: ${why}`);
     generation++;
     speaking = 0;
-    synthDone();
-    try { tts?.synthesizeStop(); } catch { /* not synthesizing */ }
     segments.forEach((x) => { try { x.src?.stop(); } catch { /* already ended */ } });
     segments = []; cues = [];
     work = Promise.resolve(); // a synthesis that never returned must not block the next one

@@ -7,7 +7,7 @@ import type { AuditLogger } from "../storage/audit";
 import type { SpeechRow, TourStore } from "../storage/db";
 
 const DEFAULT_PYTHON = resolve(new URL("../../tts/.venv/bin/python", import.meta.url).pathname);
-const DEFAULT_SCRIPT = resolve(new URL("../../tts/speak.py", import.meta.url).pathname);
+const DEFAULT_SCRIPT = resolve(new URL("./speak.py", import.meta.url).pathname);
 const RENDER_TIMEOUT_MS = 30_000;
 const RESTART_MS = 5_000;
 
@@ -33,7 +33,7 @@ export interface SpeechServiceOptions {
 }
 
 /**
- * Manages the long-lived Kokoro TTS worker (`tts/speak.py`), with urgent vs. background pre-rendering queues,
+ * Manages the long-lived Kokoro TTS worker (`src/media/speak.py`), with urgent vs. background pre-rendering queues,
  * in-flight deduplication, file-backed MP3 caching, and clean shutdown via `close()`.
  */
 export class SpeechService {

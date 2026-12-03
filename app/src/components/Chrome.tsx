@@ -1,22 +1,24 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useState, type ComponentProps } from "react";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useVoiceStatus, VOICE_LABEL } from "../lib/voice";
 import { pinLevel, pinnedLevel } from "../lib/levelSensor";
-import { DEFAULT_TAILSCALE_HOST, getSavedServerHost, saveServerHost, useServerUrl } from "../lib/serverUrl";
-import { reconnect, useStore } from "../lib/store";
+import { useServerUrl } from "../lib/serverUrl";
+import { useStore } from "../lib/store";
 import { S, useStyles, useTheme, type Theme } from "../theme";
 
-export function GlassButton({ icon, onPress, label, tint }: { icon: string; onPress: () => void; label: string; tint?: string }) {
+type IconName = ComponentProps<typeof MaterialCommunityIcons>["name"];
+
+export function GlassButton({ icon, onPress, label, tint }: { icon: IconName; onPress: () => void; label: string; tint?: string }) {
   const st = useStyles(make);
   const { C, blur } = useTheme();
   return (
-    <Pressable accessibilityLabel={label} onPress={() => { Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [st.glassBtn, pressed && { transform: [{ scale: 0.94 }] }]}>
+    <Pressable accessibilityLabel={label} onPress={() => { void Haptics.selectionAsync(); onPress(); }} style={({ pressed }) => [st.glassBtn, pressed && { transform: [{ scale: 0.94 }] }]}>
       <BlurView intensity={40} tint={blur} style={StyleSheet.absoluteFill} />
-      <MaterialCommunityIcons name={icon as any} size={20} color={tint ?? C.ink} />
+      <MaterialCommunityIcons name={icon} size={20} color={tint ?? C.ink} />
     </Pressable>
   );
 }
@@ -67,7 +69,6 @@ function DevSheetBody({ onClose }: { onClose: () => void }) {
         <Pressable onPress={onClose} hitSlop={10}><Text style={{ fontSize: 17, color: C.accent, fontWeight: "600" }}>Done</Text></Pressable>
       </View>
       <Text style={st.devRow}>Server: {conn} · {serverUrl.replace(/^wss?:\/\//, "")}</Text>
-      <ServerRow />
       <Text style={st.devRow}>Current block: {tileId ?? "—"}</Text>
       <VoiceRow />
       {__DEV__ && <LevelRow />}
@@ -79,65 +80,8 @@ function DevSheetBody({ onClose }: { onClose: () => void }) {
           </Text>
         ))}
         <Text style={[st.devRow, { marginTop: 16, fontWeight: "600", color: C.ink }]}>Events</Text>
-        {log.map((l, i) => <Text key={i} style={st.mono}>{l}</Text>)}
+        {log.map((l) => <Text key={l.id} style={st.mono}>{l.text}</Text>)}
       </ScrollView>
-    </View>
-  );
-}
-
-/** Tailscale Mac name (e.g. "macbook-pro-5") or full wss:// URL; empty resets to automatic discovery. */
-export function ServerRow({ onConnected }: { onConnected?: () => void }) {
-  const [draft, setDraft] = useState(() => getSavedServerHost() ?? "");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => { mounted.current = false; };
-  }, []);
-  const st = useStyles(make);
-  const { C } = useTheme();
-  const apply = async (value: string | null) => {
-    if (busy) return;
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await saveServerHost(value);
-      if (!mounted.current) return;
-      if (!res.ok) { setError(res.error || "Could not connect"); return; }
-      if (value == null) setDraft("");
-      reconnect();
-      onConnected?.();
-    } catch (e) {
-      if (mounted.current) setError(String(e) || "Could not connect");
-    } finally {
-      if (mounted.current) setBusy(false);
-    }
-  };
-  return (
-    <View style={{ marginTop: 10 }}>
-      <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-        <TextInput
-          value={draft}
-          onChangeText={(t) => { setDraft(t); setError(null); }}
-          placeholder={`Tailscale Mac name (auto: ${DEFAULT_TAILSCALE_HOST})`}
-          placeholderTextColor={C.gray}
-          autoCapitalize="none"
-          autoCorrect={false}
-          returnKeyType="go"
-          onSubmitEditing={() => void apply(draft)}
-          style={st.input}
-        />
-        <Pressable disabled={busy} onPress={() => void apply(draft)} style={[st.chip, { backgroundColor: C.ink }]}>
-          <Text style={{ color: C.onInk, fontWeight: "600" }}>{busy ? "…" : "Save"}</Text>
-        </Pressable>
-        {!!draft && (
-          <Pressable disabled={busy} onPress={() => void apply(null)} style={st.chip}>
-            <Text style={{ color: C.ink, fontWeight: "600" }}>Auto</Text>
-          </Pressable>
-        )}
-      </View>
-      {Boolean(error) && <Text style={[st.devRow, { color: C.accent, fontSize: 13 }]}>{error}</Text>}
     </View>
   );
 }
@@ -180,6 +124,5 @@ const make = ({ C }: Theme) => StyleSheet.create({
   devH: { fontSize: 22, fontWeight: "700", color: C.ink },
   devRow: { fontSize: 15, color: C.gray, marginTop: 8 },
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
-  input: { flex: 1, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, color: C.ink, fontSize: 14 },
   mono: { fontFamily: "Menlo", fontSize: 11.5, color: C.ink, marginTop: 3 },
 });

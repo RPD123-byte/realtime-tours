@@ -4,7 +4,7 @@ const path = require('path');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
-const localRulesPath = path.join(__dirname, 'eslint-rules', 'react-safety.js');
+const localRulesPath = path.join(__dirname, 'eslint-rules', 'react-safety', 'index.js');
 const reactSafety = fs.existsSync(localRulesPath) ? require(localRulesPath) : null;
 
 module.exports = defineConfig([
@@ -14,6 +14,9 @@ module.exports = defineConfig([
   },
   {
     files: ['**/*.{ts,tsx}'],
+    linterOptions: {
+      noInlineConfig: true,
+    },
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -25,8 +28,12 @@ module.exports = defineConfig([
       'react-hooks/exhaustive-deps': 'error',
       ...(reactSafety
         ? {
+            'local/no-eslint-disable': 'error',
             'local/effect-async-cleanup': 'warn',
             'local/async-start-needs-guard': 'warn',
+            'local/prefer-sync-external-store': 'warn',
+            'local/no-effect-store-bridge': 'warn',
+            'local/no-hack-timeout': 'warn',
           }
         : {}),
       'no-restricted-syntax': [
@@ -50,6 +57,13 @@ module.exports = defineConfig([
             'Pass a module-level style factory to useStyles; an inline function misses the WeakMap cache on every render.',
         },
       ],
+    },
+  },
+  {
+    // Synchronous lazy require for native audio module absent in Expo Go
+    files: ['src/lib/audioOutput.ts'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
 ]);

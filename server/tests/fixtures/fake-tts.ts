@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Stands in for tts/speak.py in tests: answers each sentence with made-up audio, and logs what it was asked, in order.
+// Stands in for src/media/speak.py in tests: answers each sentence with made-up audio, and logs what it was asked, in order.
 import { appendFileSync } from "node:fs";
 
 const logFlagIdx = process.argv.indexOf("--log");

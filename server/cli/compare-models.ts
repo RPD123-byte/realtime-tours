@@ -1,5 +1,5 @@
 // Dev tool: write one saved block's narrative with each model and put the results side by side.
-//   bun run compare apple/3948:30989 haiku sonnet > ../model-comparison.md
+//   bun run compare 3948:30989 haiku sonnet > ../model-comparison.md
 import { registerAreas } from "@shared/areas";
 import type { StoryPart, TileGuide } from "@shared/types";
 import type { OsmPlace } from "../src/geo/osm";
@@ -7,13 +7,13 @@ import type { Enriched } from "../src/pipeline/enrich";
 import { writeNarrative } from "../src/pipeline/story";
 import { TourStore } from "../src/storage/db";
 
-const [tileKey = "apple/3948:30989", ...models] = process.argv.slice(2);
+const [tileId = "3948:30989", ...models] = process.argv.slice(2);
 const MODELS = models.length ? models : ["haiku", "sonnet"];
 
 const store = new TourStore();
 try {
-  const raw = store.db.query<{ guide_json?: string }>("SELECT guide_json FROM tiles WHERE tile_id = ?").get(tileKey);
-  if (!raw?.guide_json) throw new Error(`no saved guide for ${tileKey}`);
+  const raw = store.db.query<{ guide_json?: string }>("SELECT guide_json FROM tiles WHERE tile_id = ?").get(tileId);
+  if (!raw?.guide_json) throw new Error(`no saved guide for ${tileId}`);
   const guide = JSON.parse(raw.guide_json) as TileGuide;
   if (guide.area) registerAreas([guide.area]);
 
@@ -52,7 +52,7 @@ try {
   }
 
   const out = [
-    `# Model comparison: narrative for ${tileKey} (${Math.min(osm.length, 70)} places)`,
+    `# Model comparison: narrative for ${tileId} (${Math.min(osm.length, 70)} places)`,
     "",
     "| Model | First part ready | Done | Parts | Words | Web searches | Cost |",
     "|---|---|---|---|---|---|---|",

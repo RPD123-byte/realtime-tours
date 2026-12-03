@@ -40,3 +40,6 @@ for late.md
 scripts/dev/
 app/eslint-rules/
 app/tests/eslint-rules.test.js
+
+# promo/launch videos (local only)
+videos/

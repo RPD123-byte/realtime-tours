@@ -1,7 +1,6 @@
 import { openDatabaseSync, type SQLiteDatabase } from "expo-sqlite";
 import type { TileGuide } from "../../shared/types";
 import { GUIDE_VERSION } from "../../shared/types";
-import { MAP_SOURCE } from "./mapSource";
 
 const TTL = 30 * 24 * 3600 * 1000;
 let db: SQLiteDatabase | undefined;
@@ -23,7 +22,7 @@ export function cachedGuides(): TileGuide[] {
   const d = database();
   d.runSync("DELETE FROM guides WHERE updated_at < ?", Date.now() - TTL);
   return d.getAllSync<{ json: string }>("SELECT json FROM guides ORDER BY updated_at DESC")
-    .flatMap((row) => { try { const guide = JSON.parse(row.json) as TileGuide; return guide.content_version === GUIDE_VERSION && (guide.place_source ?? "osm") === MAP_SOURCE ? [guide] : []; } catch { return []; } });
+    .flatMap((row) => { try { const guide = JSON.parse(row.json) as TileGuide; return guide.content_version === GUIDE_VERSION ? [guide] : []; } catch { return []; } });
 }
 
 export function cacheGuide(guide: TileGuide) {
@@ -32,8 +31,7 @@ export function cacheGuide(guide: TileGuide) {
     ON CONFLICT(tile_id) DO UPDATE SET draft = excluded.draft, json = excluded.json, updated_at = excluded.updated_at
     WHERE COALESCE(json_extract(guides.json, '$.content_version'), 0) < COALESCE(json_extract(excluded.json, '$.content_version'), 0)
       OR (COALESCE(json_extract(guides.json, '$.content_version'), 0) = COALESCE(json_extract(excluded.json, '$.content_version'), 0)
-        AND (COALESCE(json_extract(guides.json, '$.place_source'), 'osm') != COALESCE(json_extract(excluded.json, '$.place_source'), 'osm')
-          OR guides.draft >= excluded.draft))`, guide.tile_id, Number(guide.draft), JSON.stringify(guide), Date.now());
+        AND guides.draft >= excluded.draft)`, guide.tile_id, Number(guide.draft), JSON.stringify(guide), Date.now());
 }
 
 /** A small saved value (null removes it). Kept across launches, unlike everything held in memory. */

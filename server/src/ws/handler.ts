@@ -1,5 +1,4 @@
 import type { TourArea } from "@shared/areas";
-import type { ProviderId } from "@shared/providers";
 import type { ClientMsg, ServerMsg } from "@shared/types";
 import { partSentences } from "@shared/speech";
 import type { ServerConfig } from "../config";
@@ -10,7 +9,6 @@ import { isValidFix, isValidHello, isValidRouteRequest, isValidTilePlan, parseCl
 import { walkingRoute } from "../media/directions";
 import type { SpeechService } from "../media/speech";
 import type { Listener, TilePipeline } from "../pipeline/pipeline";
-import { parseTileKey, providerFor, tileKey } from "../providers";
 import type { AuditLogger } from "../storage/audit";
 import { isNew, noteHeld, type Held } from "./dedupe";
 
@@ -23,7 +21,6 @@ type BaseSession = {
 export type ReadySession = BaseSession & {
   phase: "ready";
   deviceId: string;
-  provider: ProviderId;
   requests: number;
   lastFix?: Extract<ClientMsg, { t: "fix" }>;
   sentAreas: Set<string>;
@@ -57,7 +54,6 @@ export function createWsHandler(ctx: WsContext) {
     ctx.audit.log("socket.send", {
       session: ws.data.connectedAt,
       device: ready?.deviceId,
-      provider: ready?.provider,
       fix: ready?.lastFix,
       message: msg,
     });
@@ -68,8 +64,7 @@ export function createWsHandler(ctx: WsContext) {
     idleTimeout: 120,
     maxPayloadLength: 16 * 1024,
     open(ws: WS) {
-      // The phone only knows grid ids; the provider prefix stays on the server.
-      ws.data.listener = (m) => send(ws, "tile_id" in m ? { ...m, tile_id: parseTileKey(m.tile_id).gridId } : m);
+      ws.data.listener = (m) => send(ws, m);
       ctx.sessions.add(ws);
     },
     message(ws: WS, raw: string | Buffer) {
@@ -85,7 +80,6 @@ export function createWsHandler(ctx: WsContext) {
           connectedAt: ws.data.connectedAt,
           listener: ws.data.listener,
           deviceId: msg.device_id,
-          provider: providerFor(msg.map_source, ctx.config.defaultProvider),
           requests: 0,
           sentAreas: new Set(),
         };
@@ -106,7 +100,6 @@ export function createWsHandler(ctx: WsContext) {
       ctx.audit.log("socket.receive", {
         session: session.connectedAt,
         device: session.deviceId,
-        provider: session.provider,
         message: msg,
       });
 
@@ -143,15 +136,14 @@ export function createWsHandler(ctx: WsContext) {
           noteHeld(session, ids, msg.have);
           const allowed: string[] = [];
           for (const id of ids) {
-            const key = tileKey(session.provider, id);
-            if (ctx.pipeline.needsWork(key) && !ctx.limits.allowNewTile(session.ip)) {
+            if (ctx.pipeline.needsWork(id) && !ctx.limits.allowNewTile(session.ip)) {
               send(ws, { t: "tile_status", tile_id: id, state: "failed", detail: "busy" });
             } else {
-              allowed.push(key);
+              allowed.push(id);
             }
           }
           session.requests++;
-          ctx.pipeline.replaceTilePlan(allowed, session.listener, ids[0] ? tileKey(session.provider, ids[0]) : undefined);
+          ctx.pipeline.replaceTilePlan(allowed, session.listener, ids[0]);
           return;
         }
         case "tile_request":

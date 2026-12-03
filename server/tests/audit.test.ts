@@ -1,8 +1,20 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { loadConfig } from "../src/config";
 import { AuditLogger } from "../src/storage/audit";
+
+test("server logging is disabled by default and opt-in via ENABLE_LOGGING", async () => {
+  expect(loadConfig({}).loggingEnabled).toBe(false);
+  expect(loadConfig({ ENABLE_LOGGING: "1" }).loggingEnabled).toBe(true);
+  const dir = join(mkdtempSync(`${tmpdir()}/audit-off-`), "logs");
+  const logger = new AuditLogger(dir, 10, false);
+  logger.log("test.disabled", { secret: "not written" });
+  await logger.flush();
+  logger.close();
+  expect(existsSync(dir)).toBe(false);
+});
 
 test("archive appends exact text and full UTC timestamps without overwriting history", async () => {
   const dir = mkdtempSync(`${tmpdir()}/audit-`);

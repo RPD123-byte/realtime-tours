@@ -1,6 +1,5 @@
 import { tileBounds, tileCenter, tileIdAt, type Bounds } from "@shared/geo";
-import type { TourStore } from "../storage/db";
-import { fetchOsmArea as defaultFetchOsmArea, placesInTile, UA, type OsmPlace, type RawOsm } from "./osm";
+import { fetchOsmArea as defaultFetchOsmArea, type RawOsm } from "./osm";
 
 const AREA_TILES = 5; // 5×5 tiles ≈ 1 km × 1 km per Overpass call
 const pending = new Map<string, Promise<void>>();
@@ -15,8 +14,6 @@ export interface PlacesStore {
 export interface PlacesOptions {
   store: PlacesStore;
   fetchOsmArea?: (b: Bounds) => Promise<RawOsm[]>;
-  fetchFn?: typeof fetch;
-  wikipediaDelayMs?: number;
 }
 
 function areaOf(tileId: string) {
@@ -38,12 +35,13 @@ function areaOf(tileId: string) {
   return { areaId: `all-venues-v2:${ax}:${ay}`, bounds };
 }
 
+/** Fetches and caches raw OSM features for the 1 km area so Apple Maps places can borrow Wikidata/Wikipedia links. */
 export async function ensureArea(tileId: string, opts: Pick<PlacesOptions, "store" | "fetchOsmArea">) {
   const fetchOsmArea = opts.fetchOsmArea ?? defaultFetchOsmArea;
   const { areaId, bounds } = areaOf(tileId);
   if (opts.store.areaFetched(areaId)) return { areaId, cached: true };
   if ((retryAfter.get(areaId) ?? 0) > Date.now()) {
-    throw new Error("Place source is temporarily unavailable; retrying shortly");
+    throw new Error("OSM area cache is temporarily unavailable; retrying shortly");
   }
   if (!pending.has(areaId)) {
     pending.set(
@@ -64,65 +62,3 @@ export async function ensureArea(tileId: string, opts: Pick<PlacesOptions, "stor
   await pending.get(areaId);
   return { areaId, cached: false };
 }
-
-async function wikipediaPlaces(b: Bounds, fetchFn: typeof fetch = fetch): Promise<RawOsm[]> {
-  const lat = (b.south + b.north) / 2;
-  const lng = (b.west + b.east) / 2;
-  const url = new URL("https://en.wikipedia.org/w/api.php");
-  url.search = new URLSearchParams({
-    action: "query",
-    format: "json",
-    list: "geosearch",
-    gscoord: `${lat}|${lng}`,
-    gsradius: "250",
-    gslimit: "50",
-    gsnamespace: "0",
-  }).toString();
-  const response = await fetchFn(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error(`Wikipedia geosearch ${response.status}`);
-  const result = (await response.json()) as {
-    query?: { geosearch?: { pageid: number; title: string; lat: number; lon: number }[] };
-  };
-  if (!result.query?.geosearch) throw new Error("Wikipedia geosearch unavailable");
-  return result.query.geosearch.map((p) => ({
-    id: `wiki:en:${p.pageid}`,
-    lat: p.lat,
-    lng: p.lon,
-    tags: { name: p.title, wikipedia: `en:${p.title}`, tourism: "attraction" },
-  }));
-}
-
-export async function placesForTile(
-  tileId: string,
-  opts: PlacesOptions,
-): Promise<{ places: OsmPlace[]; areaCached: boolean; complete: boolean }> {
-  const fetchFn = opts.fetchFn ?? fetch;
-  const wikipediaDelayMs = opts.wikipediaDelayMs ?? 2000;
-  const b = tileBounds(tileId);
-  const cached = placesInTile(opts.store.rawInBounds(b), b);
-  if (cached.length && opts.store.areaFetched(areaOf(tileId).areaId)) {
-    void ensureArea(tileId, opts).catch(() => {});
-    return { places: cached, areaCached: true, complete: true };
-  }
-  const fromOverpass = ensureArea(tileId, opts).then(({ cached: areaCached }) => ({
-    places: placesInTile(opts.store.rawInBounds(b), b),
-    areaCached,
-    complete: true,
-  }));
-  const fromWikipedia = (async () => {
-    await Bun.sleep(wikipediaDelayMs);
-    if (cached.length) return { places: cached, areaCached: false, complete: false };
-    const raw = await wikipediaPlaces(b, fetchFn);
-    const places = placesInTile(raw, b);
-    if (!places.length) throw new Error("No Wikipedia landmarks inside this tile");
-    opts.store.saveArea(`wiki:${tileId}`, raw, false);
-    return { places, areaCached: false, complete: false };
-  })();
-  try {
-    return await Promise.any([fromOverpass, fromWikipedia]);
-  } catch {
-    throw new Error("Place sources are temporarily unavailable. Saved guides still work; retrying shortly.");
-  }
-}
-
-export type { TourStore };

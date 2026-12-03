@@ -1,6 +1,6 @@
 import { tileBounds } from "@shared/geo";
 import type { Icon } from "@shared/types";
-import { toPlace, type OsmPlace } from "../geo/osm";
+import { toPlace, type OsmPlace } from "./osm";
 import { runNativeHelper } from "../media/native-runner";
 
 export type ApplePlace = {

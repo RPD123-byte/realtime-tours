@@ -19,6 +19,7 @@ export class AuditLogger {
   constructor(
     public readonly directory: string = DEFAULT_LOGS_DIR,
     private readonly flushIntervalMs: number = 50,
+    public readonly enabled: boolean = true,
   ) {}
 
   private ensureDir() {
@@ -28,6 +29,7 @@ export class AuditLogger {
   }
 
   log(event: string, data: unknown) {
+    if (!this.enabled) return;
     const ts = new Date().toISOString();
     const file = join(this.directory, `${ts.slice(0, 10)}.jsonl`);
     const line = JSON.stringify({ ts, event, data }) + "\n";
@@ -81,6 +83,7 @@ export class AuditLogger {
   }
 
   captureConsole(): () => void {
+    if (!this.enabled) return () => {};
     if (this.restoreConsole) return this.restoreConsole;
     const originals = new Map<string, (...args: unknown[]) => void>();
     for (const level of ["log", "info", "warn", "error", "debug"] as const) {

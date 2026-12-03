@@ -10,15 +10,15 @@ usage() {
 Usage: ./setup.sh [options]
 
 First-time Mac setup for Realtime Tours:
-  1. Checks required Mac tools (Xcode CLT, Bun, Claude CLI, Python 3, FFmpeg, Tailscale)
+  1. Checks required Mac tools (Xcode CLT, Bun, Go, Claude CLI, Python 3, FFmpeg)
   2. Installs server and app dependencies
-  3. Builds the native Apple MapKit Swift helpers
+  3. Builds the native Apple MapKit Swift helpers and dedicated Tailscale proxy (tsnet)
   4. Sets up the Mac Kokoro TTS Python environment (server/tts/.venv)
-  5. Installs the macOS LaunchAgent, enables Tailscale Serve, and verifies connectivity
+  5. Installs the macOS LaunchAgents (server + virtual realtime-tours Tailscale node) and verifies connectivity
 
 Options:
-  --skip-tts      Skip the Mac Kokoro Python venv (phone falls back to on-device Kokoro)
-  --no-services   Install dependencies and build helpers only; skip LaunchAgent & Tailscale
+  --skip-tts      Skip setting up the Mac Kokoro Python venv (server/tts/.venv)
+  --no-services   Install dependencies and build helpers only; skip LaunchAgents & Tailscale proxy
   -h, --help      Show this help message
 EOF
 }
@@ -75,8 +75,8 @@ if [[ "$SKIP_TTS" -eq 0 ]] && ! command -v ffmpeg >/dev/null 2>&1; then
   missing=1
 fi
 
-if [[ "$NO_SERVICES" -eq 0 ]] && ! command -v tailscale >/dev/null 2>&1 && [[ ! -x "/Applications/Tailscale.app/Contents/MacOS/Tailscale" ]]; then
-  echo "  [missing] Tailscale — install from https://tailscale.com/download/mac (or re-run with --no-services)" >&2
+if [[ "$NO_SERVICES" -eq 0 ]] && ! command -v go >/dev/null 2>&1; then
+  echo "  [missing] Go (required for the dedicated Tailscale proxy) — run: brew install go (or re-run with --no-services)" >&2
   missing=1
 fi
 
@@ -97,6 +97,11 @@ step "Installing app dependencies"
 step "Building native Apple MapKit helpers"
 (cd "$ROOT/server" && bun run build:native)
 
+if [[ "$NO_SERVICES" -eq 0 ]]; then
+  step "Building dedicated Tailscale proxy (tsnet)"
+  (cd "$ROOT/server" && bun run build:tsproxy)
+fi
+
 if [[ "$SKIP_TTS" -eq 0 ]]; then
   VENV="$ROOT/server/tts/.venv"
   step "Setting up Mac Kokoro TTS environment ($VENV)"
@@ -114,20 +119,29 @@ else
 fi
 
 if [[ "$NO_SERVICES" -eq 0 ]]; then
-  step "Starting Mac server LaunchAgent & Tailscale Serve"
+  step "Starting Mac server & dedicated 'realtime-tours' Tailscale node"
   python3 "$ROOT/scripts/mac-services.py"
 
   step "Verifying server over Tailscale"
-  # Give the freshly started LaunchAgent a moment to listen on :8787.
+  PORT=8787
+  if [[ -f "$ROOT/server/.env" ]]; then
+    env_port="$(grep -E '^PORT=' "$ROOT/server/.env" | tail -n 1 | cut -d= -f2 | tr -d '[:space:]' || true)"
+    if [[ "$env_port" =~ ^[0-9]+$ ]]; then PORT="$env_port"; fi
+  fi
+  # Give the freshly started LaunchAgents a moment to listen.
   for _ in $(seq 1 20); do
-    if curl -fsS http://127.0.0.1:8787/health >/dev/null 2>&1; then
+    if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then
       break
     fi
     sleep 0.5
   done
-  bun "$ROOT/scripts/verify-tailscale.ts"
+  if command -v tailscale >/dev/null 2>&1 && tailscale status >/dev/null 2>&1; then
+    bun "$ROOT/scripts/verify-tailscale.ts"
+  else
+    echo "  Server is running locally and exposed to your tailnet at $(cat "$HOME/.config/realtime-tours/tsnet/dns-name" 2>/dev/null || echo 'realtime-tours.<tailnet>.ts.net')."
+  fi
 else
-  step "Skipping LaunchAgent and Tailscale Serve (--no-services)"
+  step "Skipping LaunchAgents (--no-services)"
 fi
 
 cat <<'EOF'
@@ -136,8 +150,7 @@ Setup complete!
 
 Next steps on your iPhone:
   1. Make sure Tailscale is installed, signed into the same account, and toggled ON.
-  2. Install the iOS app over USB from this Mac:
-       cd app && bunx expo run:ios --device
+  2. Install Realtime Tours from your TestFlight invite link.
   3. Open Realtime Tours and allow Location (Always) and Motion & Fitness.
   4. If you haven't signed into Claude Code yet, run:
        claude login

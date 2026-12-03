@@ -3,16 +3,28 @@ import { expect, mock, test } from 'bun:test';
 // for a batch, and as the oldest unsent row it left every later batch empty. Oversized rows now go as a stand-in.
 let pending = [];
 const acknowledged = [];
+mock.module('expo-constants', () => ({ default: { expoConfig: { extra: {} } } }));
+let appended = 0;
 mock.module('../src/lib/cache', () => ({
-  appendDiagnostic() {}, deviceId: () => 'phone-test',
+  appendDiagnostic() { appended++; }, deviceId: () => 'phone-test',
   pendingDiagnostics: () => pending.filter((r) => !acknowledged.includes(r.id)).slice(0, 50),
   acknowledgeDiagnostics: (ids) => acknowledged.push(...ids),
 }));
 const posted = [];
 globalThis.fetch = async (_url, init) => { posted.push(JSON.parse(init.body)); return { ok: true, status: 200 }; };
-const { startDiagnostics } = await import('../src/lib/diagnostics');
+const { isLoggingEnabled, recordDiagnostic, setLoggingEnabled, startDiagnostics } = await import('../src/lib/diagnostics');
+
+test('logging is disabled by default: records and uploads nothing', async () => {
+  expect(isLoggingEnabled()).toBe(false);
+  recordDiagnostic('guide.ready', { tile_id: '1:1' });
+  startDiagnostics('http://test');
+  await Bun.sleep(20);
+  expect(appended).toBe(0);
+  expect(posted).toHaveLength(0);
+});
 
 test('an event too big for a batch is sent as a short stand-in, and the ones after it still go', async () => {
+  setLoggingEnabled(true);
   const guide = { t: 'tile_ready', tile_id: '3150:26187', guide: { places: 'x'.repeat(240_000) } };
   const row = (id, data, event = 'socket.receive') => ({ id, json: JSON.stringify({ ts: '2026-11-24T13:09:23.452Z', session: 's', event, data }) });
   pending = [row(1, guide), row(2, { key: 'place:a' }, 'playback.start'), row(3, { t: 'fix' }, 'socket.send')];
@@ -23,6 +35,7 @@ test('an event too big for a batch is sent as a short stand-in, and the ones aft
   expect(big).toMatchObject({ id: 1, event: 'socket.receive', data: { truncated: true, t: 'tile_ready', tile_id: '3150:26187' } });
   expect(big.data.chars).toBeGreaterThan(240_000);
   expect(rest.map((e) => e.event)).toEqual(['playback.start', 'socket.send']);
+  setLoggingEnabled(false);
 });
 
 test('only faults and new block guides are kept; the chatter is not', async () => {
