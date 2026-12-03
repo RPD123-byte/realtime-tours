@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import type { AudioBuffer, AudioBufferSourceNode } from "react-native-audio-api";
 import { sentences, SPEECH_BATCH, SPEECH_MAX_CHARS, SPEECH_SAMPLE_RATE, SPEECH_VOICE, type Speech } from "../../shared/speech";
 import { createNativeAudioOutput, type AudioOutput, type AudioOutputFactory } from "./audioOutput";
-import { getHttpBase } from "./serverUrl";
+import { ensureServerUrl, getHttpBase, onServerUrlChange } from "./serverUrl";
 
 /**
  * The narrator's voice: Kokoro, American English, rendered on the Mac (server/src/media/speech.ts) and sent as MP3 with
@@ -36,6 +36,7 @@ export interface VoiceEngine {
   resume(): Promise<void>;
   setRate(r: number): void;
   prefetch(texts: string[]): void;
+  clearBackoff(): void;
   check(why: string): Promise<void>;
 }
 let status: VoiceStatus = { state: "off", progress: 0 };
@@ -197,11 +198,17 @@ export function speakKokoro(text: string, o: { onWord: (at: number) => void; onD
   if (status.state !== "ready") return false;
   const gen = generation;
   speaking++;
+  lastMoveAt = Date.now();
+  lastClockAt = -1;
   if (!wantAudio || idleTimer || !sessionOn) void setAudible(true, "speech");
   const parts = sentences(text);
   prefetchSpeech(parts.map((p) => p.text)); // asked for together, played as each comes
   work = work.then(async () => {
     const got = await Promise.all(parts.map((p) => speechFor(p.text))); // one request: they come together
+    await sessionWork; // ensure the audio session and context are running before scheduling buffers
+    if (gen !== generation) return;
+    lastMoveAt = Date.now();
+    lastClockAt = -1;
     for (let i = 0; i < parts.length; i++) {
       if (gen !== generation) return;
       const s = got[i];
@@ -272,6 +279,9 @@ const SERVER_DOWN_MS = 30_000;
 const made = new Map<string, Speech>(); // most recently used last
 const asking = new Map<string, Promise<Speech | null>>();
 let serverDownUntil = 0;
+onServerUrlChange(() => { serverDownUntil = 0; });
+/** Clear any transient speech server backoff (e.g. when the user manually taps play or scrubs). */
+export function clearSpeechBackoff() { serverDownUntil = 0; }
 let speechDurationSnapshot: (text: string) => number | undefined = (text) => made.get(text.trim())?.duration;
 const speechWatchers = new Set<() => void>();
 const subscribeSpeech = (cb: () => void) => { speechWatchers.add(cb); return () => { speechWatchers.delete(cb); }; };
@@ -294,6 +304,7 @@ export function prefetchSpeech(texts: string[]) {
 }
 async function fetchSpeech(texts: string[]): Promise<Map<string, Speech>> {
   const got = new Map<string, Speech>();
+  await ensureServerUrl();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_MS);
   try {

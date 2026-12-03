@@ -108,6 +108,7 @@ const voice: VoiceEngine = {
   resume: () => voiceModule.resumeKokoro(),
   setRate: (r) => voiceModule.setKokoroRate(r),
   prefetch: (texts) => voiceModule.prefetchSpeech(texts),
+  clearBackoff: () => voiceModule.clearSpeechBackoff?.(),
   check: (why) => voiceModule.checkVoice(why),
 };
 
@@ -303,6 +304,7 @@ function play(item: Item, manual = false, from = item.startFrom ?? 0) {
     lead = sentences(opening).length;
     pieces[0] = `${opening} ${pieces[0]}`.trim();
   }
+  if (manual) voice.clearBackoff();
   if (handoffPiece) askRoute(item);
   voice.prefetch(sentences(pieces.join("")).map((x) => x.text));
   if (item.story) voice.prefetch(restOfStory(item));
@@ -737,7 +739,8 @@ export function replayStory() {
 let scrubResume = false;
 export function scrubBegin() {
   if (s.scrubbing) return;
-  scrubResume = !!s.now && !!s.line && !s.paused;
+  // Finished stories aren't paused: dragging back from the end plays from where you drop Lantern.
+  scrubResume = !s.paused && ((!!s.now && !!s.line) || (!s.now && !!s.last));
   if (__DEV__) console.log(`[control] hold (audio waits; was ${scrubResume ? "playing" : "not playing"})`);
   set({ scrubbing: true });
   void audioFollow();
@@ -750,7 +753,7 @@ export function scrubCancel() {
   void audioFollow();
 }
 export function scrubCommit(to: { part: number; sentence: number }) {
-  const resume = s.scrubbing ? scrubResume : !!s.now && !s.paused;
+  const resume = s.scrubbing ? scrubResume : !s.paused && (!!s.now || !!s.last);
   seekTo(to, resume);
 }
 

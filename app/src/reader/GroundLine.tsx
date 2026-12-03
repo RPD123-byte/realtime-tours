@@ -120,7 +120,8 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
       },
       onTouchesMove: (e: { allTouches: { id: number; absoluteX: number }[] }) => {
         const s = g.current;
-        const t = s.touchId !== null ? e.allTouches.find((x) => x.id === s.touchId) : e.allTouches[0];
+        if (s.touchId === null) return;
+        const t = e.allTouches.find((x) => x.id === s.touchId);
         if (!t) return;
         const dx = t.absoluteX - s.x0;
         if (!s.moved && Math.abs(dx) < DRAG_PX) return;
@@ -136,7 +137,8 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
       },
       onTouchesUp: (e: { changedTouches?: { id: number }[]; numberOfTouches?: number; handlerTag: number }) => {
         const s = g.current;
-        if (s.touchId !== null && e.changedTouches && !e.changedTouches.some((x) => x.id === s.touchId) && (e.numberOfTouches ?? 0) > 0) return;
+        if (s.touchId === null) return;
+        if (e.changedTouches && !e.changedTouches.some((x) => x.id === s.touchId) && (e.numberOfTouches ?? 0) > 0) return;
         // a press that never moved is a tap however long it took: timed on a busy JS thread, a quick tap could come out
         // longer than TAP_MS, count as a hold, and the story carried on when she was put down
         const tap = !s.moved;
@@ -154,20 +156,20 @@ export function GroundLine({ tl, pos, finished, playing, waiting, onRetry, ridin
       onTouchesCancel: (e: { handlerTag: number }) => {
         // a cancelled gesture undoes itself: no toggle, and a cancelled drag goes back to where the press began
         const s = g.current;
-        const moved = s.moved;
+        const moved = s.moved, wasHolding = s.holding;
         reset();
         if (moved) { state.current.onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
-        scrubCancel();
+        if (moved || wasHolding) scrubCancel();
         GestureStateManager.fail(e.handlerTag);
       },
       onFinalize: (e: { canceled: boolean }) => {
         if (!e.canceled) return;
         const s = g.current;
-        if (!dragging.current && !s.holding) return;
-        const moved = s.moved;
+        if (!dragging.current && !s.holding && s.touchId === null) return;
+        const moved = s.moved, wasHolding = s.holding;
         reset();
         if (moved) { state.current.onPreview(null); prog.set(withTiming(s.p0, { duration: 240 })); }
-        scrubCancel();
+        if (moved || wasHolding) scrubCancel();
       },
     };
   }, [prog, sx, sy, y]);

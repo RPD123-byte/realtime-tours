@@ -122,6 +122,20 @@ test("a drag let go while paused stands on that sentence; play continues from th
   store.disconnect();
 });
 
+test("dragging Lantern back from a finished story plays immediately from where she lands", async () => {
+  const { id, guide, send, complete } = await setup();
+  send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
+  await until(() => complete().length === 2);
+  expect(narrator.useNarrator().now).toBeNull();
+  synthesized.length = 0;
+  narrator.scrubBegin();
+  narrator.scrubCommit({ part: 0, sentence: 1 });
+  expect(narrator.useNarrator().paused).toBe(false);
+  await until(() => complete().length === 4);
+  expect(said()).toBe("It has a second sentence. And a third one here. " + story[1].text);
+  store.disconnect();
+});
+
 test("seeking into a later part skips the earlier ones and the position follows the voice", async () => {
   const { id, guide, send, complete } = await setup();
   send({ t: "tile_ready", tile_id: id, guide: { ...guide, draft: false, story } });
