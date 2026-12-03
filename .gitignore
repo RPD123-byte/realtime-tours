@@ -26,10 +26,8 @@ research/
 expo-go-qr.svg
 __pycache__/
 
-# Kokoro on the Mac: Python env and scratch files
-server/tts/.venv/
-server/tts/probe/
-server/tts/__pycache__/
+# Kokoro on the Mac (local only)
+server/tts/
 
 # experiments, design rigs, retired assets (the old Sprinter): kept on this Mac only
 experimentation/
